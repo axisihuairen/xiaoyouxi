@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#07071a">
+<title>霓虹跃迁 · NEON LEAP</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #07071a;
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #1e0a3c 0%, #0b0524 45%, #07071a 100%);
+  }
+  #gameCanvas {
+    display: block; width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0;
+  }
+
+  /* ===== HUD ===== */
+  #hud {
+    position: absolute; top: 0; left: 0; right: 0;
+    padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none; z-index: 10;
+  }
+  .hud-box {
+    background: rgba(10, 5, 30, 0.72);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 12px; padding: 8px 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  }
+  .hud-label { font-size: 10px; letter-spacing: 2px; color: #7dd3fc; text-transform: uppercase; }
+  .hud-value { font-size: 22px; font-weight: 700; text-shadow: 0 0 10px currentColor; }
+  #scoreValue { color: #67e8f9; }
+  #heightValue { color: #c4b5fd; }
+  #comboValue { color: #fbbf24; }
+  #livesValue { color: #f87171; }
+
+  /* ===== Overlays ===== */
+  .overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(4, 2, 15, 0.86);
+    backdrop-filter: blur(12px);
+    z-index: 100; padding: 20px; text-align: center;
+  }
+  .overlay.hidden { display: none; }
+  .game-title {
+    font-size: clamp(38px, 9vw, 78px); font-weight: 900;
+    background: linear-gradient(135deg, #22d3ee, #a78bfa, #f472b6, #fbbf24);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 4s ease infinite;
+    letter-spacing: 3px; margin-bottom: 6px;
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .game-subtitle {
+    font-size: clamp(11px, 2.6vw, 16px); color: #7dd3fc;
+    letter-spacing: 5px; text-transform: uppercase; margin-bottom: 30px;
+  }
+  .btn {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    color: #fff; border: none;
+    padding: 14px 48px; font-size: 18px; font-weight: 700;
+    border-radius: 50px; cursor: pointer; letter-spacing: 2px;
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
+    transition: transform .2s, box-shadow .2s; pointer-events: auto;
+  }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 0 42px rgba(34, 211, 238, 0.85); }
+  .btn:active { transform: scale(0.98); }
+  .instructions {
+    margin-top: 26px; text-align: center; color: #94a3b8;
+    font-size: clamp(12px, 2.6vw, 15px); line-height: 1.9; max-width: 480px;
+  }
+  .instructions strong { color: #e0f2fe; }
+  .instructions .t { color: #c4b5fd; }
+  .key-hint {
+    display: inline-block;
+    background: rgba(125, 211, 252, 0.14);
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    border-radius: 6px; padding: 2px 10px; margin: 2px;
+    font-size: 13px; color: #bae6fd;
+  }
+  .final-score { font-size: clamp(20px, 4vw, 28px); color: #67e8f9; margin-bottom: 6px; }
+  .final-best { font-size: clamp(14px, 2.6vw, 18px); color: #fbbf24; margin-bottom: 22px; }
+  .legend { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+  .legend span { font-size:12px; color:#cbd5e1; display:flex; align-items:center; gap:6px; }
+  .dot { width:12px; height:12px; border-radius:3px; display:inline-block; box-shadow:0 0 8px currentColor; }
+
+  /* ===== Cheat indicator ===== */
+  #cheatIndicator {
+    position: absolute; top: 84px; right: 18px;
+    background: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24;
+    border-radius: 10px; padding: 6px 14px; font-size: 12px; color: #fbbf24;
+    letter-spacing: 2px; z-index: 15; display: none; pointer-events: none;
+    animation: pulse 1.5s ease infinite;
+  }
+  #cheatIndicator.active { display: block; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  /* ===== Combo popup ===== */
+  .combo-popup {
+    position: absolute; pointer-events: none; font-weight: 900;
+    text-shadow: 0 0 18px currentColor;
+    animation: comboFloat 1s ease-out forwards; z-index: 30;
+  }
+  @keyframes comboFloat {
+    0% { transform: translate(-50%, -50%) scale(.5); opacity: 0; }
+    30% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+    100% { transform: translate(-50%, -130%) scale(1); opacity: 0; }
+  }
+
+  /* mobile touch hint */
+  #touchHint {
+    position:absolute; bottom:16px; left:0; right:0; text-align:center;
+    font-size:12px; color:#64748b; letter-spacing:2px; z-index:10; pointer-events:none;
+    opacity:0; transition:opacity .3s;
+  }
+  #touchHint.show { opacity:1; }
+  @media (max-width: 480px) {
+    .hud-box { padding: 6px 12px; }
+    .hud-value { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="hud">
+  <div class="hud-box"><div class="hud-label">分数 / SCORE</div><div class="hud-value" id="scoreValue">0</div></div>
+  <div class="hud-box"><div class="hud-label">高度 / M</div><div class="hud-value" id="heightValue">0</div></div>
+  <div class="hud-box"><div class="hud-label">连击 / COMBO</div><div class="hud-value" id="comboValue">0x</div></div>
+  <div class="hud-box"><div class="hud-label">生命 / LIVES</div><div class="hud-value" id="livesValue">♥♥♥</div></div>
+</div>
+
+<div id="cheatIndicator">★ 作弊模式 ★</div>
+<div id="touchHint">← 触摸屏幕左右两侧移动 →</div>
+
+<div class="overlay" id="startOverlay">
+  <div class="game-title">霓虹跃迁</div>
+  <div class="game-subtitle">NEON LEAP</div>
+  <button class="btn" id="startBtn">开始游戏</button>
+  <div class="instructions">
+    <p><strong>玩法：</strong>操控霓虹小球不断向上弹跳，攀爬无尽高塔！</p>
+    <p>收集 <span class="t">光球</span> 累积连击得分，躲避 <span style="color:#f87171">红色尖刺</span></p>
+    <p>掉出屏幕底部即结束，飞得越高分数越多</p>
+    <p style="margin-top:12px">
+      <span class="key-hint">← →</span> / <span class="key-hint">A D</span> 移动<br>
+      <span class="key-hint">鼠标 / 触摸拖动</span> 控制位置
+    </p>
+    <div class="legend">
+      <span><i class="dot" style="background:#22d3ee;color:#22d3ee"></i>普通</span>
+      <span><i class="dot" style="background:#60a5fa;color:#60a5fa"></i>移动</span>
+      <span><i class="dot" style="background:#c084fc;color:#c084fc"></i>易碎</span>
+      <span><i class="dot" style="background:#fbbf24;color:#fbbf24"></i>弹簧</span>
+      <span><i class="dot" style="background:#f87171;color:#f87171"></i>尖刺</span>
+    </div>
+    <p style="margin-top:14px;color:#7dd3fc">最高分：<span id="bestScoreDisplay">0</span></p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="gameOverOverlay">
+  <div class="game-title" style="background:linear-gradient(135deg,#f87171,#a78bfa);-webkit-background-clip:text;background-clip:text;">游戏结束</div>
+  <div class="final-score">本局得分：<span id="finalScore">0</span></div>
+  <div class="final-score" style="font-size:clamp(14px,3vw,18px);color:#c4b5fd;">攀升高度：<span id="finalHeight">0</span> m</div>
+  <div class="final-best">最高分：<span id="finalBest">0</span></div>
+  <button class="btn" id="restartBtn">再来一局</button>
+</div>
+
+<script>
+/* ========================================================
+   霓虹跃迁 NEON LEAP — 单文件 HTML 霓虹风格纵向跳跃游戏
+   玩法：自动弹跳平台 + 收集光球 + 躲避尖刺，爬得越高分越多
+   ======================================================== */
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+/* ---------- Constants ---------- */
+const CHEAT_CODE = 'axisihuairen';
+const LIVES_START = 3;
+const BALL_R = 16;
+const GRAVITY = 0.42;
+const JUMP_V = -13.2;      // 普通弹跳
+const SPRING_V = -22.5;    // 弹簧弹跳
+const MOVE_SPEED = 6.2;    // 键盘横向速度
+const PLAT_W = 78, PLAT_H = 13;
+
+/* 平台类型配色 */
+const PTYPES = {
+  normal:  { color:'#22d3ee', glow:'rgba(34,211,238,' },
+  moving:  { color:'#60a5fa', glow:'rgba(96,165,250,' },
+  fragile: { color:'#c084fc', glow:'rgba(192,132,252,' },
+  spring:  { color:'#fbbf24', glow:'rgba(251,191,36,' },
+  spike:   { color:'#f87171', glow:'rgba(248,113,113,' },
+};
+
+/* ---------- State ---------- */
+let W, H, DPR;
+let gameRunning = false;
+let score = 0, combo = 0, lives = LIVES_START;
+let startY = 0;              // 球初始世界 y（用于高度计算）
+let cameraY = 0;             // 相机顶部对应的世界 y（世界 y 向下为正）
+let ball, platforms, orbs, particles, stars;
+let keys = {};
+let targetX = null;          // 鼠标/触摸目标 x
+let spawnY = 0;              // 下一块平台生成位置（世界 y）
+let highestY = 0;            // 球到过的最高（最小）世界 y
+let gameTime = 0;
+let invuln = 0;              // 受击无敌时间 ms
+let shake = 0;
+let cheatMode = false;
+let bestScore = parseInt(localStorage.getItem('neonLeapBest') || '0');
+let cheatyBuffer = '';
+let lastTime = 0;
+let flashOpacity = 0, flashColor = '#fff';
+
+/* ---------- Init / Resize ---------- */
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ---------- World helpers ---------- */
+function worldToScreenY(wy) { return wy - cameraY; }
+
+function rand(a, b) { return a + Math.random() * (b - a); }
+
+/* ---------- Platform generation ---------- */
+function makePlatform(wy) {
+  const heightM = (startY - highestY) / 20;
+  const tier = Math.min(4, Math.floor(heightM / 280));
+  const r = Math.random();
+  let type;
+  // 难度随高度递增：普通变少，特殊/危险变多
+  const pSpike = 0.04 + tier * 0.035;
+  const pSpring = 0.07;
+  const pMoving = 0.10 + tier * 0.04;
+  const pFragile = 0.12 + tier * 0.03;
+  if (r < pSpike) type = 'spike';
+  else if (r < pSpike + pSpring) type = 'spring';
+  else if (r < pSpike + pSpring + pMoving) type = 'moving';
+  else if (r < pSpike + pSpring + pMoving + pFragile) type = 'fragile';
+  else type = 'normal';
+
+  const pw = type === 'spring' ? PLAT_W * 0.75 : PLAT_W;
+  const px = rand(pw / 2 + 6, W - pw / 2 - 6);
+  const p = {
+    x: px, y: wy, w: pw, h: PLAT_H, type,
+    vx: type === 'moving' ? (Math.random() < 0.5 ? -1 : 1) * rand(1.1, 2.2) : 0,
+    range: rand(40, 110), baseX: px,
+    broken: false, crack: 0, pulse: Math.random() * Math.PI * 2,
+  };
+  return p;
+}
+
+function generateUpTo(limitY) {
+  // 持续在 spawnY 之上生成平台，直到覆盖 limitY
+  while (spawnY > limitY) {
+    const gap = rand(58, 92);
+    spawnY -= gap;
+    const p = makePlatform(spawnY);
+    platforms.push(p);
+    // 偶尔在平台上方生成光球
+    if (p.type !== 'spike' && Math.random() < 0.45) {
+      orbs.push({
+        x: p.x + rand(-p.w*0.3, p.w*0.3),
+        y: p.y - rand(36, 70),
+        r: 9, pulse: Math.random() * Math.PI * 2,
+        taken: false,
+      });
+    }
+  }
+}
+
+/* ---------- Start / Reset ---------- */
+function startGame() {
+  gameRunning = true;
+  score = 0; combo = 0; lives = LIVES_START;
+  invuln = 0; shake = 0; cheatMode = false;
+  gameTime = 0; highestY = startY;
+  platforms = []; orbs = []; particles = [];
+  stars = [];
+  cheatyBuffer = '';
+
+  // 背景星星（视差）
+  for (let i = 0; i < 70; i++) {
+    stars.push({ x: Math.random()*W, y: Math.random()*H, s: Math.random()*1.6+0.3, a: Math.random()*0.6+0.2, sp: Math.random()*0.4+0.1 });
+  }
+
+  ball = { x: W/2, y: H*0.7, vx: 0, vy: 0, trail: [] };
+  startY = ball.y;
+  cameraY = ball.y - H*0.55;
+  highestY = ball.y;
+
+  // 起始保证：球下方一块普通平台
+  platforms.push({ x: W/2, y: ball.y + 60, w: PLAT_W, h: PLAT_H, type:'normal', vx:0, range:0, baseX:W/2, broken:false, crack:0, pulse:0 });
+  spawnY = ball.y + 60;
+
+  // 向上预生成
+  generateUpTo(cameraY - 200);
+
+  document.getElementById('cheatIndicator').classList.remove('active');
+  document.getElementById('livesValue').style.color = '#f87171';
+  document.getElementById('livesValue').textContent = '♥'.repeat(lives);
+  document.getElementById('startOverlay').classList.add('hidden');
+  document.getElementById('gameOverOverlay').classList.add('hidden');
+
+  if ('ontouchstart' in window) document.getElementById('touchHint').classList.add('show');
+
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+}
+
+function gameOver() {
+  gameRunning = false;
+  document.getElementById('touchHint').classList.remove('show');
+  const heightM = Math.max(0, Math.floor((startY - highestY) / 20));
+  if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem('neonLeapBest', bestScore);
+  }
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('finalHeight').textContent = heightM;
+  document.getElementById('finalBest').textContent = bestScore;
+  document.getElementById('gameOverOverlay').classList.remove('hidden');
+}
+
+/* ---------- Input ---------- */
+canvas.addEventListener('mousemove', e => { targetX = e.clientX; });
+canvas.addEventListener('mousedown', e => { targetX = e.clientX; });
+canvas.addEventListener('touchstart', e => {
+  e.preventDefault(); const t = e.touches[0]; targetX = t.clientX;
+}, { passive:false });
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault(); const t = e.touches[0]; targetX = t.clientX;
+}, { passive:false });
+canvas.addEventListener('touchend', e => { e.preventDefault(); targetX = null; }, { passive:false });
+
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k)) e.preventDefault();
+  // 作弊码缓冲
+  cheatyBuffer += k;
+  if (cheatyBuffer.length > CHEAT_CODE.length) cheatyBuffer = cheatyBuffer.slice(-CHEAT_CODE.length);
+  if (cheatyBuffer === CHEAT_CODE) activateCheat();
+});
+document.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+/* ---------- Cheat ---------- */
+function activateCheat() {
+  cheatMode = true;
+  lives = 99;
+  document.getElementById('cheatIndicator').classList.add('active');
+  const lv = document.getElementById('livesValue');
+  lv.textContent = '∞'; lv.style.color = '#fbbf24';
+  flashScreen('#fbbf24', 0.5);
+  cheatyBuffer = '';
+  // 作弊瞬间给一个高弹
+  if (ball) ball.vy = SPRING_V;
+}
+
+/* ---------- Update ---------- */
+function update(dt) {
+  const f = Math.min(2.2, dt / 16.667); // 帧因子，防止卡顿跳变
+  gameTime += dt;
+  if (invuln > 0) invuln -= dt;
+
+  /* 球水平控制 */
+  let usingKeys = keys['arrowleft']||keys['a']||keys['arrowright']||keys['d'];
+  if (usingKeys) {
+    let dir = 0;
+    if (keys['arrowleft']||keys['a']) dir -= 1;
+    if (keys['arrowright']||keys['d']) dir += 1;
+    ball.vx = dir * MOVE_SPEED;
+  } else if (targetX !== null) {
+    const dx = targetX - ball.x;
+    ball.vx = dx * 0.18;                       // 朝触摸/鼠标位置平滑移动
+    if (Math.abs(dx) < 2) ball.vx = 0;
+  } else {
+    ball.vx *= 0.85;
+  }
+
+  /* 重力 & 位移 */
+  ball.vy += GRAVITY * f;
+  ball.x += ball.vx * f;
+  ball.y += ball.vy * f;
+
+  /* 左右穿越（现代跳跃游戏常见，降低难度） */
+  if (ball.x < -BALL_R) ball.x = W + BALL_R;
+  else if (ball.x > W + BALL_R) ball.x = -BALL_R;
+
+  /* 轨迹 */
+  ball.trail.push({ x: ball.x, y: ball.y });
+  if (ball.trail.length > 12) ball.trail.shift();
+
+  /* 平台移动 & 碰撞（只在下落时检测） */
+  for (const p of platforms) {
+    p.pulse += 0.06;
+    if (p.type === 'moving' && !p.broken) {
+      p.x += p.vx * f;
+      if (p.x < p.baseX - p.range || p.x > p.baseX + p.range) p.vx *= -1;
+    }
+    if (p.broken) { p.crack += f; continue; }
+    // 尖刺碰撞：任意接触即受伤
+    if (p.type === 'spike') {
+      if (rectCircleHit(p, ball) && invuln <= 0 && !cheatMode) {
+        hitSpike(p);
+      }
+      continue;
+    }
+    // 普通弹跳：从上方落下时接触平台顶部
+    if (ball.vy > 0) {
+      const top = p.y - p.h/2;
+      if (ball.x + BALL_R*0.8 > p.x - p.w/2 && ball.x - BALL_R*0.8 < p.x + p.w/2) {
+        const prevBottom = (ball.y - ball.vy*f) + BALL_R;
+        const curBottom = ball.y + BALL_R;
+        if (prevBottom <= top + 2 && curBottom >= top) {
+          ball.y = top - BALL_R;
+          const power = (p.type === 'spring' || cheatMode) ? SPRING_V : JUMP_V;
+          ball.vy = power;
+          onLand(p);
+        }
+      }
+    }
+  }
+
+  /* 易碎平台：落地后延迟破碎 */
+  for (let i = platforms.length - 1; i >= 0; i--) {
+    const p = platforms[i];
+    if (p.broken && p.crack > 14) platforms.splice(i, 1);
+    // 清理屏幕下方很远的平台
+    if (worldToScreenY(p.y) > H + 120) platforms.splice(i, 1);
+  }
+
+  /* 光球收集 */
+  for (let i = orbs.length - 1; i >= 0; i--) {
+    const o = orbs[i];
+    if (o.taken) { orbs.splice(i,1); continue; }
+    o.pulse += 0.08;
+    const d = Math.hypot(o.x - ball.x, o.y - ball.y);
+    // 作弊模式自动吸附
+    if (cheatMode && d < 220) {
+      const ang = Math.atan2(ball.y - o.y, ball.x - o.x);
+      o.x += Math.cos(ang) * 6 * f;
+      o.y += Math.sin(ang) * 6 * f;
+    }
+    if (d < BALL_R + o.r) {
+      o.taken = true;
+      combo++;
+      const mult = cheatMode ? 10 : 1 + Math.floor(combo / 5) * 0.5;
+      const gain = Math.round(10 * mult);
+      score += gain;
+      spawnBurst(o.x, worldToScreenY(o.y), '#fde68a', 10);
+      showCombo(o.x, worldToScreenY(o.y), '+' + gain, '#fde68a');
+      flashScreen('#fde68a', 0.06);
+      orbs.splice(i, 1);
+      continue;
+    }
+    if (worldToScreenY(o.y) > H + 80) orbs.splice(i, 1);
+  }
+
+  /* 相机跟随（只向上） */
+  const targetCam = ball.y - H * 0.55;
+  if (targetCam < cameraY) cameraY += (targetCam - cameraY) * 0.12 * f;
+
+  /* 记录最高点 */
+  if (ball.y < highestY) {
+    highestY = ball.y;
+    score = Math.max(score, Math.floor((startY - highestY) / 20));
+  }
+
+  /* 持续生成上方平台 */
+  generateUpTo(cameraY - 300);
+
+  /* 掉出底部 → 结束 */
+  if (worldToScreenY(ball.y) > H + 40) {
+    if (cheatMode) {
+      // 作弊：救回，给一个高弹避免连续掉落
+      ball.y = cameraY + H * 0.4;
+      ball.vy = SPRING_V;
+      invuln = 800;
+    } else {
+      gameOver();
+      return;
+    }
+  }
+
+  /* 粒子 */
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx * f; pt.y += pt.vy * f;
+    pt.vy += 0.12 * f;
+    pt.life -= f;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+
+  /* 背景星星视差（随相机缓慢下移） */
+  for (const s of stars) {
+    s.y += s.sp * f * 0.5;
+    if (s.y > H) { s.y = 0; s.x = Math.random()*W; }
+  }
+
+  /* 屏幕震动衰减 */
+  if (shake > 0) shake *= 0.88;
+
+  /* HUD */
+  document.getElementById('scoreValue').textContent = score;
+  document.getElementById('heightValue').textContent = Math.floor((startY - highestY) / 20);
+  document.getElementById('comboValue').textContent = combo + 'x';
+  if (!cheatMode) document.getElementById('livesValue').textContent = '♥'.repeat(Math.max(0, lives));
+}
+
+function rectCircleHit(p, b) {
+  const cx = Math.max(p.x - p.w/2, Math.min(b.x, p.x + p.w/2));
+  const cy = Math.max(p.y - p.h/2 - 4, Math.min(b.y, p.y + p.h/2 + 4));
+  return Math.hypot(b.x - cx, b.y - cy) < BALL_R * 0.85;
+}
+
+function onLand(p) {
+  const sy = worldToScreenY(p.y);
+  spawnBurst(p.x, sy, PTYPES[p.type].color, p.type === 'spring' ? 16 : 8);
+  if (p.type === 'fragile') {
+    p.broken = true; p.crack = 0;
+  }
+}
+
+function hitSpike(p) {
+  lives--;
+  combo = 0;
+  invuln = 1500;
+  shake = 14;
+  ball.vy = SPRING_V * 0.8;
+  spawnBurst(ball.x, worldToScreenY(ball.y), '#f87171', 22);
+  showCombo(ball.x, worldToScreenY(ball.y), '-1 ♥', '#f87171');
+  flashScreen('#f87171', 0.35);
+  if (lives <= 0) { gameOver(); }
+}
+
+function spawnBurst(x, y, color, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = rand(1, 4.5);
+    particles.push({
+      x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 1,
+      life: rand(18, 36), color,
+    });
+  }
+}
+
+/* ---------- Render ---------- */
+function render() {
+  ctx.clearRect(0, 0, W, H);
+
+  /* 屏幕震动偏移 */
+  const sx = shake ? (Math.random()-0.5) * shake : 0;
+  const sy = shake ? (Math.random()-0.5) * shake : 0;
+  ctx.save();
+  ctx.translate(sx, sy);
+
+  /* 背景渐变 */
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#120631');
+  bg.addColorStop(0.5, '#0a0420');
+  bg.addColorStop(1, '#07071a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(-20, -20, W+40, H+40);
+
+  /* 远处光晕 */
+  const rg = ctx.createRadialGradient(W/2, H*0.3, 0, W/2, H*0.3, Math.max(W,H)*0.7);
+  rg.addColorStop(0, 'rgba(139, 92, 246, 0.18)');
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = rg;
+  ctx.fillRect(0,0,W,H);
+
+  /* 星星 */
+  for (const s of stars) {
+    ctx.globalAlpha = s.a;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* 平台 */
+  for (const p of platforms) {
+    const py = worldToScreenY(p.y);
+    if (py < -40 || py > H + 40) continue;
+    drawPlatform(p, py);
+  }
+
+  /* 光球 */
+  for (const o of orbs) {
+    const oy = worldToScreenY(o.y);
+    if (oy < -30 || oy > H + 30) continue;
+    drawOrb(o, oy);
+  }
+
+  /* 球 */
+  drawBall();
+
+  /* 粒子 */
+  for (const pt of particles) {
+    ctx.globalAlpha = Math.max(0, pt.life / 30);
+    ctx.fillStyle = pt.color;
+    ctx.shadowColor = pt.color; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.6, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+
+  ctx.restore();
+
+  /* 屏幕闪光 */
+  if (flashOpacity > 0) {
+    ctx.fillStyle = flashColor;
+    ctx.globalAlpha = flashOpacity;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    flashOpacity *= 0.86;
+    if (flashOpacity < 0.01) flashOpacity = 0;
+  }
+}
+
+function drawPlatform(p, py) {
+  const c = PTYPES[p.type];
+  const x = p.x, y = py;
+  ctx.save();
+  // 发光底
+  ctx.shadowColor = c.color; ctx.shadowBlur = p.type==='spring'?26:16;
+  if (p.broken) ctx.globalAlpha = Math.max(0, 1 - p.crack/14);
+  // 主体（圆角矩形）
+  roundRect(x - p.w/2, y - p.h/2, p.w, p.h, 6);
+  ctx.fillStyle = c.color;
+  ctx.fill();
+  // 顶部高光
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  roundRect(x - p.w/2 + 3, y - p.h/2 + 2, p.w - 6, 2.5, 2);
+  ctx.fill();
+
+  if (p.type === 'spring') {
+    // 弹簧：顶部画一个小三角指示
+    ctx.fillStyle = '#fff7d6';
+    ctx.beginPath();
+    ctx.moveTo(x, y - p.h/2 - 8 - Math.sin(p.pulse)*2);
+    ctx.lineTo(x - 6, y - p.h/2);
+    ctx.lineTo(x + 6, y - p.h/2);
+    ctx.closePath(); ctx.fill();
+  }
+  if (p.type === 'spike') {
+    // 尖刺：顶部锯齿
+    ctx.fillStyle = c.color;
+    ctx.shadowColor = c.color; ctx.shadowBlur = 14;
+    const n = 5, sw = p.w / n;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      ctx.moveTo(x - p.w/2 + i*sw, y - p.h/2);
+      ctx.lineTo(x - p.w/2 + i*sw + sw/2, y - p.h/2 - 11);
+      ctx.lineTo(x - p.w/2 + (i+1)*sw, y - p.h/2);
+    }
+    ctx.fill();
+  }
+  if (p.type === 'moving') {
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = '10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(p.vx > 0 ? '›' : '‹', x, y + 3);
+  }
+  if (p.type === 'fragile') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x - p.w/3, y - p.h/2); ctx.lineTo(x - p.w/6, y + p.h/2);
+    ctx.moveTo(x + p.w/6, y - p.h/2); ctx.lineTo(x + p.w/3, y + p.h/2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawOrb(o, oy) {
+  const r = o.r + Math.sin(o.pulse) * 2;
+  const g = ctx.createRadialGradient(o.x, oy, 0, o.x, oy, r*3);
+  g.addColorStop(0, 'rgba(253, 230, 138, 0.8)');
+  g.addColorStop(0.5, 'rgba(251, 191, 36, 0.25)');
+  g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(o.x, oy, r*3, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fde68a';
+  ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 18;
+  ctx.beginPath(); ctx.arc(o.x, oy, r, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.beginPath(); ctx.arc(o.x - r*0.3, oy - r*0.3, r*0.35, 0, Math.PI*2); ctx.fill();
+}
+
+function drawBall() {
+  const by = worldToScreenY(ball.y);
+  // 拖尾
+  for (let i = 0; i < ball.trail.length; i++) {
+    const t = ball.trail[i];
+    const ty = worldToScreenY(t.y);
+    const a = (i / ball.trail.length) * 0.4;
+    const r = BALL_R * (i / ball.trail.length) * 0.9;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = cheatMode ? '#fbbf24' : '#67e8f9';
+    ctx.beginPath(); ctx.arc(t.x, ty, r, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // 闪烁（受击无敌时）
+  if (invuln > 0 && Math.floor(invuln/90) % 2 === 0) ctx.globalAlpha = 0.4;
+
+  // 外发光
+  const col = cheatMode ? '#fbbf24' : '#67e8f9';
+  const g = ctx.createRadialGradient(ball.x, by, 0, ball.x, by, BALL_R*2.4);
+  g.addColorStop(0, cheatMode ? 'rgba(251,191,36,0.6)' : 'rgba(103,232,249,0.55)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(ball.x, by, BALL_R*2.4, 0, Math.PI*2); ctx.fill();
+
+  // 球体
+  ctx.shadowColor = col; ctx.shadowBlur = 22;
+  const bg2 = ctx.createRadialGradient(ball.x - 5, by - 5, 2, ball.x, by, BALL_R);
+  bg2.addColorStop(0, '#fff');
+  bg2.addColorStop(0.4, col);
+  bg2.addColorStop(1, cheatMode ? '#b45309' : '#0e7490');
+  ctx.fillStyle = bg2;
+  ctx.beginPath(); ctx.arc(ball.x, by, BALL_R, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 1;
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+
+/* ---------- Popups / Flash ---------- */
+function showCombo(x, y, text, color) {
+  const el = document.createElement('div');
+  el.className = 'combo-popup';
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.color = color;
+  el.style.fontSize = text.includes('-') ? '20px' : '26px';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+function flashScreen(color, intensity) { flashColor = color; flashOpacity = intensity; }
+
+/* ---------- Main loop ---------- */
+function loop(time) {
+  if (!gameRunning) return;
+  const dt = Math.min(50, time - lastTime);
+  lastTime = time;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Idle render (behind overlays) ---------- */
+function idleRender() {
+  if (gameRunning) return;
+  // 用一个静态漂亮的背景占位
+  ctx.clearRect(0,0,W,H);
+  const bg = ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#120631'); bg.addColorStop(1,'#07071a');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  // 浮动霓虹球装饰
+  const t = performance.now()/1000;
+  for (let i=0;i<6;i++){
+    const x = W/2 + Math.cos(t*0.5 + i)* (W*0.28);
+    const y = H/2 + Math.sin(t*0.7 + i*1.3)* (H*0.18);
+    const c = ['#22d3ee','#a78bfa','#f472b6','#fbbf24'][i%4];
+    ctx.shadowColor=c; ctx.shadowBlur=30;
+    ctx.fillStyle=c; ctx.globalAlpha=0.25;
+    ctx.beginPath(); ctx.arc(x,y,14,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1; ctx.shadowBlur=0;
+  requestAnimationFrame(idleRender);
+}
+
+/* ---------- Init UI ---------- */
+document.getElementById('bestScoreDisplay').textContent = bestScore;
+document.getElementById('startBtn').addEventListener('click', startGame);
+document.getElementById('restartBtn').addEventListener('click', startGame);
+idleRender();
+</script>
+</body>
+</html>
