@@ -8,5 +8,6 @@
 - [霓虹流变 · NEON FLUX](./neon-flux.html) —— 控制光球穿越彩色光门，切换颜色匹配通行，鼠标 / 键盘 / 触屏均可玩
 - [光谱漩涡 · Spectrum Vortex](./spectrum-vortex.html) —— 操控彩色漩涡吸收同色光点得分，躲避异色光点
 - [霓虹跃迁 · NEON LEAP](./neon-leap.html) —— 弹跳攀爬无尽高塔，收集光球、躲避尖刺，键盘 / 鼠标 / 触屏均可玩
+- [弦星回响 · ORBITAL CHORD](./orbital-chord.html) —— 按住外扩、松开内收，让双星用光束接住音符并躲开猩红裂隙
 
 > 🔓 所有游戏共用同一个隐藏作弊码：在游戏主页依次键入 `axisihuairen` 开启作弊模式（无敌 + 自动吸附 / 高分）
