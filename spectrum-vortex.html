@@ -682,7 +682,7 @@ function showCombo(x, y, text, color) {
   el.style.left = x + 'px';
   el.style.top = y + 'px';
   el.style.color = color;
-  el.style.fontSize = text.includes('-') ? '20px' : '28px';
+  el.style.fontSize = String(text).includes('-') ? '20px' : '28px';
   el.textContent = text;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1000);
@@ -711,11 +711,14 @@ render = function() {
 /* ---------- Main loop ---------- */
 function loop(time) {
   if (!gameRunning) return;
-  const dt = Math.min(time - lastTime, 50);
-  lastTime = time;
-  update(dt);
-  render();
-  requestAnimationFrame(loop);
+  try {
+    const dt = Math.min(time - lastTime, 50);
+    lastTime = time;
+    update(dt);
+    render();
+  } finally {
+    if (gameRunning) requestAnimationFrame(loop);
+  }
 }
 
 /* ---------- Game control ---------- */
