@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a0a1a">
-<title>NEON PULSE · 霓虹脉冲</title>
+<meta name="theme-color" content="#8f0f1c">
+<title>FIRECRACKER PULSE · 爆竹脉冲</title>
 <style>
   :root{
-    --bg-0:#05020f;
-    --bg-1:#0d0625;
-    --bg-2:#1a0b3d;
-    --pink:#ff2d95;
-    --cyan:#00f0ff;
-    --purple:#b14bff;
-    --yellow:#ffe74c;
-    --green:#39ff14;
-    --danger:#ff3366;
-    --text:#e8e8ff;
+    --bg-0:#140507;
+    --bg-1:#2c0d13;
+    --bg-2:#3c1018;
+    --pink:#ff5c6c;
+    --cyan:#ffd15c;
+    --purple:#ff8c42;
+    --yellow:#3fd1a5;
+    --green:#3fd1a5;
+    --danger:#c8102e;
+    --text:#fff3df;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
   html,body{
@@ -30,8 +30,8 @@
   .grid-bg{
     position:fixed;inset:0;z-index:0;pointer-events:none;
     background-image:
-      linear-gradient(rgba(255,45,149,.07) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px);
+      linear-gradient(rgba(255,92,108,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,209,92,.07) 1px,transparent 1px);
     background-size:40px 40px;
     animation:gridShift 8s linear infinite;
   }
@@ -55,12 +55,12 @@
     width:min(100vw - 20px,480px);
     aspect-ratio:9/16;
     max-height:calc(100vh - 120px);
-    background:linear-gradient(180deg,rgba(13,6,37,.9),rgba(5,2,15,.95));
+    background:linear-gradient(180deg,rgba(68,14,22,.9),rgba(5,2,15,.95));
     border-radius:16px;
-    border:1px solid rgba(0,240,255,.3);
+    border:1px solid rgba(255,209,92,.3);
     box-shadow:
-      0 0 30px rgba(0,240,255,.2),
-      inset 0 0 60px rgba(177,75,255,.15);
+      0 0 30px rgba(255,209,92,.2),
+      inset 0 0 60px rgba(230,57,70,.15);
     overflow:hidden;
   }
   canvas{display:block;width:100%;height:100%;}
@@ -103,45 +103,45 @@
     font-size:clamp(32px,8vw,52px);font-weight:900;letter-spacing:4px;
     background:linear-gradient(90deg,var(--pink),var(--cyan),var(--purple));
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 20px rgba(255,45,149,.5));
+    filter:drop-shadow(0 0 20px rgba(255,92,108,.5));
     margin-bottom:6px;
   }
   .subtitle{
-    font-size:clamp(12px,3vw,15px);color:rgba(232,232,255,.7);letter-spacing:3px;
+    font-size:clamp(12px,3vw,15px);color:rgba(255,225,160,.7);letter-spacing:3px;
     margin-bottom:28px;
   }
   .big-btn{
     padding:14px 42px;font-size:16px;font-weight:800;letter-spacing:2px;
-    border:2px solid var(--cyan);border-radius:12px;background:rgba(0,240,255,.08);
+    border:2px solid var(--cyan);border-radius:12px;background:rgba(255,209,92,.08);
     color:var(--cyan);cursor:pointer;
-    box-shadow:0 0 20px rgba(0,240,255,.3),inset 0 0 10px rgba(0,240,255,.15);
+    box-shadow:0 0 20px rgba(255,209,92,.3),inset 0 0 10px rgba(255,209,92,.15);
     transition:transform .15s,box-shadow .2s,background .2s;
     font-family:inherit;
   }
   .big-btn:hover,.big-btn:active{
     transform:scale(1.05);
-    background:rgba(0,240,255,.2);
-    box-shadow:0 0 35px rgba(0,240,255,.7),inset 0 0 15px rgba(0,240,255,.3);
+    background:rgba(255,209,92,.2);
+    box-shadow:0 0 35px rgba(255,209,92,.7),inset 0 0 15px rgba(255,209,92,.3);
   }
   .sm-btn{
     margin-top:14px;padding:8px 22px;font-size:12px;font-weight:600;letter-spacing:1px;
-    border:1px solid rgba(232,232,255,.3);border-radius:8px;background:transparent;
-    color:rgba(232,232,255,.7);cursor:pointer;font-family:inherit;
+    border:1px solid rgba(255,225,160,.3);border-radius:8px;background:transparent;
+    color:rgba(255,225,160,.7);cursor:pointer;font-family:inherit;
   }
   .sm-btn:active{background:rgba(255,255,255,.08);}
   .final-score{
     font-size:clamp(40px,10vw,72px);font-weight:900;color:var(--yellow);
     text-shadow:0 0 20px var(--yellow);margin:10px 0;
   }
-  .final-label{font-size:13px;letter-spacing:3px;color:rgba(232,232,255,.6);}
-  .hint{font-size:11px;color:rgba(232,232,255,.45);margin-top:20px;letter-spacing:1px;line-height:1.7;}
+  .final-label{font-size:13px;letter-spacing:3px;color:rgba(255,225,160,.6);}
+  .hint{font-size:11px;color:rgba(255,225,160,.45);margin-top:20px;letter-spacing:1px;line-height:1.7;}
   .diff-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center;}
   .diff-btn{
     padding:8px 18px;font-size:12px;font-weight:700;border-radius:20px;
-    border:1px solid var(--purple);background:rgba(177,75,255,.08);
+    border:1px solid var(--purple);background:rgba(230,57,70,.08);
     color:var(--purple);cursor:pointer;font-family:inherit;letter-spacing:1px;
   }
-  .diff-btn.active{background:rgba(177,75,255,.25);box-shadow:0 0 15px rgba(177,75,255,.5);}
+  .diff-btn.active{background:rgba(230,57,70,.25);box-shadow:0 0 15px rgba(230,57,70,.5);}
   /* 移动端方向按钮 */
   .dpad{
     position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
@@ -151,27 +151,63 @@
   .dpad.hidden{display:none;}
   .dbtn{
     width:64px;height:64px;border-radius:50%;
-    background:rgba(255,45,149,.12);border:2px solid var(--pink);
+    background:rgba(255,92,108,.12);border:2px solid var(--pink);
     color:var(--pink);font-size:26px;font-weight:900;
-    box-shadow:0 0 15px rgba(255,45,149,.3),inset 0 0 10px rgba(255,45,149,.15);
+    box-shadow:0 0 15px rgba(255,92,108,.3),inset 0 0 10px rgba(255,92,108,.15);
     display:flex;align-items:center;justify-content:center;
     cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   .dbtn:active{
-    background:rgba(255,45,149,.3);
-    box-shadow:0 0 25px rgba(255,45,149,.7);
+    background:rgba(255,92,108,.3);
+    box-shadow:0 0 25px rgba(255,92,108,.7);
     transform:scale(.92);
   }
   /* 底部提示 */
   .foot-tip{
-    margin-top:12px;font-size:10px;color:rgba(232,232,255,.35);
+    margin-top:12px;font-size:10px;color:rgba(255,225,160,.35);
     letter-spacing:2px;z-index:5;position:relative;
   }
   @media (min-width:768px){
     .dpad{display:none!important;}
   }
+
+/* ===== 新春主题装饰（纯装饰，pointer-events:none，不改变任何玩法与交互） ===== */
+.cny-deco{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cny-ribbon{position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#8f0f1c,#d9232e 18%,#f6c453 50%,#d9232e 82%,#8f0f1c);
+  box-shadow:0 2px 12px rgba(246,196,83,.45)}
+.cny-lantern{position:absolute;top:26%;width:48px;height:82px;transform-origin:50% 0;
+  animation:cnySwing 4.6s ease-in-out infinite alternate;opacity:.92}
+.cny-lantern.l{left:-15px}.cny-lantern.r{right:-15px;animation-delay:-2.3s}
+.cny-lantern svg{width:100%;height:100%;filter:drop-shadow(0 4px 16px rgba(230,57,70,.48))}
+@keyframes cnySwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cny-petals i{position:absolute;top:-18px;width:7px;height:7px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fff0c0,#f6c453);opacity:0;
+  animation:cnyFall linear infinite}
+.cny-petals i:nth-child(1){left:6%;animation-duration:11s;animation-delay:-2s}
+.cny-petals i:nth-child(2){left:14%;animation-duration:14s;animation-delay:-7s}
+.cny-petals i:nth-child(3){left:23%;animation-duration:12s;animation-delay:-4s}
+.cny-petals i:nth-child(4){left:31%;animation-duration:16s;animation-delay:-11s}
+.cny-petals i:nth-child(5){left:40%;animation-duration:13s;animation-delay:-1s}
+.cny-petals i:nth-child(6){left:49%;animation-duration:15s;animation-delay:-9s}
+.cny-petals i:nth-child(7){left:57%;animation-duration:11.5s;animation-delay:-5s}
+.cny-petals i:nth-child(8){left:65%;animation-duration:14.5s;animation-delay:-12s}
+.cny-petals i:nth-child(9){left:73%;animation-duration:12.5s;animation-delay:-3s}
+.cny-petals i:nth-child(10){left:82%;animation-duration:16.5s;animation-delay:-8s}
+.cny-petals i:nth-child(11){left:90%;animation-duration:13.5s;animation-delay:-6s}
+.cny-petals i:nth-child(12){left:97%;animation-duration:15.5s;animation-delay:-10s}
+@keyframes cnyFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}
+  10%{opacity:.45}
+  88%{opacity:.35}
+  100%{transform:translate3d(34px,105vh,0) rotate(540deg);opacity:0}
+}
+@media(max-width:520px){.cny-lantern{width:36px;height:62px;top:24%}.cny-lantern.l{left:-14px}.cny-lantern.r{right:-14px}}
+@media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
+
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -185,12 +221,12 @@
       <div class="combo" id="combo"></div>
       <div class="bs">BEST <span id="bs">0</span></div>
     </div>
-    <div class="cheat-badge" id="cheatBadge">⚡ 作弊模式激活</div>
+    <div class="cheat-badge" id="cheatBadge">✦ 财神模式激活</div>
 
     <!-- 开始界面 -->
     <div class="overlay" id="startOverlay">
-      <div class="title">NEON PULSE</div>
-      <div class="subtitle">霓虹脉冲 · 极速闪躲</div>
+      <div class="title">FIRECRACKER PULSE</div>
+      <div class="subtitle">爆竹脉冲 · 极速闪躲</div>
       <div class="final-label" style="margin-bottom:10px;">选择难度</div>
       <div class="diff-row">
         <button class="diff-btn" data-diff="easy">简单</button>
@@ -201,7 +237,7 @@
       <div class="hint">
         电脑：← → 或 A / D 控制<br>
         手机：左右滑动屏幕 或 下方按键<br>
-        收集晶体 ✦ | 躲避红色激光 | 坚持到最后！
+        收集金元宝 ✦ | 躲避爆竹与红激光 | 坚持到最后！
       </div>
     </div>
 
@@ -220,7 +256,7 @@
       <button class="big-btn" id="resumeBtn" style="margin-top:20px;">继续</button>
     </div>
   </div>
-  <div class="foot-tip">M · NEON PULSE · 2026</div>
+  <div class="foot-tip">M · FIRECRACKER PULSE · 2026</div>
 </div>
 
 <!-- 方向键（移动端） -->
@@ -231,8 +267,8 @@
 
 <script>
 /* =========================================================
-   NEON PULSE · 霓虹脉冲
-   赛博朋克风格躲避+收集小游戏
+   FIRECRACKER PULSE · 爆竹脉冲
+   春节风格躲避+收集小游戏
    ========================================================= */
 (function(){
   const cv = document.getElementById('cv');
@@ -561,12 +597,12 @@
         const gain = pts * diff.scoreMul * (1 + combo*0.1);
         score += gain;
         floaters.push({x:c.x, y:c.y, text:'+'+Math.round(gain), life:1,
-                       color:c.hue==='cyan'?'#00f0ff':'#ffe74c'});
+                       color:c.hue==='cyan'?'#ffd15c':'#3fd1a5'});
         combo++;
         comboTimer = 120;
-        explode(c.x,c.y,c.hue==='cyan'?'#00f0ff':'#ffe74c',12,3);
+        explode(c.x,c.y,c.hue==='cyan'?'#ffd15c':'#3fd1a5',12,3);
         playSfx('collect');
-        shockwaves.push({x:c.x,y:c.y,r:6,maxR:40,color:c.hue==='cyan'?'#00f0ff':'#ffe74c',life:1});
+        shockwaves.push({x:c.x,y:c.y,r:6,maxR:40,color:c.hue==='cyan'?'#ffd15c':'#3fd1a5',life:1});
         crystals.splice(i,1);
       }
     }
@@ -642,8 +678,8 @@
     // --- 障碍 ---
     for(const o of obstacles){
       const glow = 0.6 + 0.4*Math.sin(o.phase);
-      const color = o.hue==='danger' ? '#ff3366' : '#b14bff';
-      const shadow = o.hue==='danger' ? '#ff3366' : '#b14bff';
+      const color = o.hue==='danger' ? '#c8102e' : '#ff8c42';
+      const shadow = o.hue==='danger' ? '#c8102e' : '#ff8c42';
       ctx.save();
       ctx.shadowColor = shadow;
       ctx.shadowBlur = 18*glow;
@@ -668,7 +704,7 @@
       ctx.save();
       ctx.translate(c.x,c.y);
       ctx.rotate(c.spin);
-      const color = c.hue==='cyan' ? '#00f0ff' : '#ffe74c';
+      const color = c.hue==='cyan' ? '#ffd15c' : '#3fd1a5';
       const glow = c.hue==='cyan' ? 'rgba(0,240,255,' : 'rgba(255,231,76,';
       ctx.shadowColor = color;
       ctx.shadowBlur = 20;
@@ -699,9 +735,9 @@
       const alpha = t.life * 0.5;
       const size = player.w * 0.3 * t.life;
       ctx.save();
-      ctx.fillStyle = cheatActive ? '#ffe74c' : '#00f0ff';
+      ctx.fillStyle = cheatActive ? '#3fd1a5' : '#ffd15c';
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = cheatActive ? '#ffe74c' : '#00f0ff';
+      ctx.shadowColor = cheatActive ? '#3fd1a5' : '#ffd15c';
       ctx.shadowBlur = 10;
       ctx.beginPath();
       ctx.arc(t.x,t.y,size,0,Math.PI*2);
@@ -714,8 +750,8 @@
     ctx.save();
     ctx.translate(player.x + player.w/2, player.y + player.h/2);
     ctx.scale(pulseSize, pulseSize);
-    const col = cheatActive ? '#ffe74c' : (player.invincible ? '#39ff14' : '#ff2d95');
-    const col2 = cheatActive ? '#ff9900' : (player.invincible ? '#00ff88' : '#b14bff');
+    const col = cheatActive ? '#3fd1a5' : (player.invincible ? '#3fd1a5' : '#ff5c6c');
+    const col2 = cheatActive ? '#ff9424' : (player.invincible ? '#3fd1a5' : '#ff8c42');
     ctx.shadowColor = col;
     ctx.shadowBlur = 25;
     // 外六边形
@@ -781,15 +817,15 @@
       ctx.save();
       ctx.globalAlpha = a;
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#00f0ff';
-      ctx.shadowColor = '#00f0ff';
+      ctx.fillStyle = '#ffd15c';
+      ctx.shadowColor = '#ffd15c';
       ctx.shadowBlur = 14;
       ctx.font = 'bold 16px "PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText(coarse ? '滑动屏幕 或 按 ◀ ▶ 移动' : '← → 或 A / D 左右移动', W/2, H*0.40);
-      ctx.fillStyle = '#ffe74c';
-      ctx.shadowColor = '#ffe74c';
+      ctx.fillStyle = '#3fd1a5';
+      ctx.shadowColor = '#3fd1a5';
       ctx.font = 'bold 13px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText('躲开红色激光 · 收集晶体得分', W/2, H*0.40 + 26);
+      ctx.fillText('躲开红色激光 · 收集金元宝得分', W/2, H*0.40 + 26);
       ctx.restore();
     }
 
@@ -825,8 +861,8 @@
     state = STATE.END;
     shake = 20;
     player.invincible = true; // 死亡瞬间显示
-    explode(player.x+player.w/2, player.y+player.h/2, '#ff2d95', 32, 6);
-    explode(player.x+player.w/2, player.y+player.h/2, '#ffe74c', 20, 4);
+    explode(player.x+player.w/2, player.y+player.h/2, '#ff5c6c', 32, 6);
+    explode(player.x+player.w/2, player.y+player.h/2, '#3fd1a5', 20, 4);
     playSfx('hit');
     playSfx('gameover');
 
@@ -881,10 +917,10 @@
     cheatActive = !cheatActive;
     player.invincible = cheatActive || (state === STATE.START);
     playSfx('cheat');
-    explode(player.x+player.w/2, player.y+player.h/2, '#ffe74c', 40, 7);
+    explode(player.x+player.w/2, player.y+player.h/2, '#3fd1a5', 40, 7);
     if(cheatActive){
-      shockwaves.push({x:player.x+player.w/2, y:player.y+player.h/2, r:10, maxR:200, color:'#ffe74c', life:1});
-      shockwaves.push({x:player.x+player.w/2, y:player.y+player.h/2, r:10, maxR:150, color:'#00f0ff', life:1});
+      shockwaves.push({x:player.x+player.w/2, y:player.y+player.h/2, r:10, maxR:200, color:'#3fd1a5', life:1});
+      shockwaves.push({x:player.x+player.w/2, y:player.y+player.h/2, r:10, maxR:150, color:'#ffd15c', life:1});
     }
     updateHUD();
   }
@@ -1021,5 +1057,6 @@
 
 })();
 </script>
+<div class="cny-deco" aria-hidden="true"><div class="cny-ribbon"></div><div class="cny-lantern l"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-lantern r"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </body>
 </html>

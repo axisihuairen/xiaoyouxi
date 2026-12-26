@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#05060d" />
-<meta name="description" content="霓虹游戏厅 NEON ARCADE —— 7 款霓虹街机小游戏合集：霓虹叠塔、霓虹漂流、霓虹流变、霓虹脉冲、光谱漩涡、霓虹跃迁、弦星回响。手机 / 电脑直接开玩。" />
-<title>霓虹游戏厅 · NEON ARCADE</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060d'/%3E%3Crect x='12' y='13' width='17' height='17' rx='4' fill='%235ef2ff'/%3E%3Crect x='35' y='13' width='17' height='17' rx='4' fill='%23ff7ad9'/%3E%3Crect x='12' y='36' width='17' height='17' rx='4' fill='%23b79bff'/%3E%3Crect x='35' y='36' width='17' height='17' rx='4' fill='%236ee7b7'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#8f0f1c" />
+<meta name="description" content="新春游乐坊 SPRING FESTIVAL ARCADE —— 7 款春节主题小游戏合集：新春叠福塔、灯海漂流、年彩流变、爆竹脉冲、团圆漩涡、锦鲤跃春、双灯和鸣。手机 / 电脑直接开玩。" />
+<title>新春游乐坊 · SPRING FESTIVAL ARCADE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
-    --bg:#05060d;
-    --ink:#eaf3ff;
-    --muted:#8ea5c6;
-    --line:rgba(140,190,255,.14);
+    --bg:#180609;
+    --ink:#fff3df;
+    --muted:#e3c19f;
+    --line:rgba(255,209,92,.14);
     --font:ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
 
@@ -33,16 +33,16 @@
   .scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .bg{
     position:absolute;inset:0;
-    background:radial-gradient(120% 85% at 50% -10%, #12204a 0%, #080b18 48%, #04050a 100%);
+    background:radial-gradient(120% 85% at 50% -10%, #5c1420 0%, #240a10 48%, #140507 100%);
   }
   .blob{
     position:absolute;border-radius:50%;filter:blur(80px);
     mix-blend-mode:screen;opacity:.5;
     animation:float 22s ease-in-out infinite alternate;
   }
-  .b1{width:58vmax;height:58vmax;left:-20vmax;top:-24vmax;background:#1f56d6;opacity:.42}
-  .b2{width:52vmax;height:52vmax;right:-20vmax;bottom:-26vmax;background:#8b3dff;opacity:.38;animation-delay:-8s}
-  .b3{width:40vmax;height:40vmax;left:58%;top:34%;background:#00d9c0;opacity:.16;animation-delay:-14s}
+  .b1{width:58vmax;height:58vmax;left:-20vmax;top:-24vmax;background:#b81424;opacity:.42}
+  .b2{width:52vmax;height:52vmax;right:-20vmax;bottom:-26vmax;background:#b81424;opacity:.38;animation-delay:-8s}
+  .b3{width:40vmax;height:40vmax;left:58%;top:34%;background:#3fd1a5;opacity:.16;animation-delay:-14s}
   @keyframes float{
     0%{transform:translate3d(0,0,0) scale(1)}
     50%{transform:translate3d(4vmax,-3vmax,0) scale(1.08)}
@@ -51,8 +51,8 @@
   .grid{
     position:absolute;inset:0;
     background-image:
-      linear-gradient(rgba(120,180,255,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(120,180,255,.06) 1px, transparent 1px);
+      linear-gradient(rgba(255,209,92,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,209,92,.06) 1px, transparent 1px);
     background-size:46px 46px;
     -webkit-mask-image:radial-gradient(75% 65% at 50% 40%, #000 10%, transparent 80%);
     mask-image:radial-gradient(75% 65% at 50% 40%, #000 10%, transparent 80%);
@@ -73,12 +73,12 @@
   .badge{
     display:inline-flex;align-items:center;gap:9px;
     padding:7px 15px;border:1px solid var(--line);border-radius:999px;
-    background:rgba(10,16,32,.55);
-    font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9fb6d8;
+    background:rgba(65,14,22,.55);
+    font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d9b38e;
   }
   .badge .dot{
-    width:7px;height:7px;border-radius:50%;background:#5ef2ff;
-    box-shadow:0 0 12px #5ef2ff;animation:blink 2.2s ease-in-out infinite;
+    width:7px;height:7px;border-radius:50%;background:#ffd15c;
+    box-shadow:0 0 12px #ffd15c;animation:blink 2.2s ease-in-out infinite;
   }
   @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
   .hero h1{
@@ -87,7 +87,7 @@
     line-height:1.12;letter-spacing:-.02em;font-weight:800;
   }
   .grad{
-    background:linear-gradient(100deg,#5ef2ff,#7aa2ff 38%,#b79bff 68%,#ff7ad9);
+    background:linear-gradient(100deg,#ffd15c,#ffb84d 38%,#e63946 68%,#ff6b7a);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .hero .sub{
@@ -97,9 +97,9 @@
   .meta{
     display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
     gap:13px;margin-top:26px;
-    font-size:12px;letter-spacing:.06em;color:#8ea5c6;
+    font-size:12px;letter-spacing:.06em;color:#e3c19f;
   }
-  .meta i{width:3px;height:3px;border-radius:50%;background:#3f587c}
+  .meta i{width:3px;height:3px;border-radius:50%;background:#7a3b3e}
 
   /* ---------- cards ---------- */
   .games{
@@ -110,7 +110,7 @@
     position:relative;display:flex;flex-direction:column;overflow:hidden;
     flex:1 1 292px;max-width:364px;
     border:1px solid var(--line);border-radius:22px;
-    background:linear-gradient(180deg,rgba(16,23,42,.82),rgba(8,12,24,.88));
+    background:linear-gradient(180deg,rgba(71,14,22,.82),rgba(63,14,22,.88));
     color:inherit;text-decoration:none;
     transition:transform .35s cubic-bezier(.2,.7,.3,1), border-color .35s, box-shadow .35s;
     animation:rise .7s both;animation-delay:var(--d,0s);
@@ -152,19 +152,19 @@
     padding:4px 9px;border-radius:999px;
     border:1px solid var(--edge);background:rgba(255,255,255,.02);
   }
-  .idx{font-size:11px;letter-spacing:.12em;color:#4d6486;font-variant-numeric:tabular-nums}
+  .idx{font-size:11px;letter-spacing:.12em;color:#8f4548;font-variant-numeric:tabular-nums}
   .card h2{
     display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;
     margin:1px 0 0;font-size:21px;font-weight:700;letter-spacing:.01em;
   }
-  .card h2 small{font-size:10px;font-weight:600;letter-spacing:.2em;color:#6c84a8}
+  .card h2 small{font-size:10px;font-weight:600;letter-spacing:.2em;color:#b5706b}
   .card p{margin:0;flex:1;color:var(--muted);font-size:13.5px;line-height:1.75}
   .cta{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     margin-top:12px;padding-top:13px;
-    border-top:1px dashed rgba(140,190,255,.12);
+    border-top:1px dashed rgba(255,209,92,.12);
   }
-  .keys{font-size:11.5px;color:#6f88ac;letter-spacing:.03em}
+  .keys{font-size:11.5px;color:#b5706b;letter-spacing:.03em}
   .go{
     display:inline-flex;align-items:center;gap:7px;
     font-size:12.5px;font-weight:600;color:var(--accent);white-space:nowrap;
@@ -179,16 +179,16 @@
     display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;
     margin-bottom:20px;padding:9px 16px;
     border:1px solid var(--line);border-radius:999px;
-    background:rgba(10,16,32,.5);
-    color:#8ea5c6;font-size:12px;line-height:1.5;
+    background:rgba(65,14,22,.5);
+    color:#e3c19f;font-size:12px;line-height:1.5;
   }
   .cheat code{
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:12px;color:#ffd166;
+    font-size:12px;color:#ffd15c;
     background:rgba(255,209,102,.08);
     padding:2px 7px;border-radius:6px;
   }
-  .copy{margin:0;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#43597a}
+  .copy{margin:0;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a3b3e}
 
   @keyframes rise{
     from{opacity:0;transform:translateY(18px)}
@@ -203,6 +203,41 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+
+/* ===== 新春主题装饰（纯装饰，pointer-events:none，不改变任何玩法与交互） ===== */
+.cny-deco{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cny-ribbon{position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#8f0f1c,#d9232e 18%,#f6c453 50%,#d9232e 82%,#8f0f1c);
+  box-shadow:0 2px 12px rgba(246,196,83,.45)}
+.cny-lantern{position:absolute;top:26%;width:48px;height:82px;transform-origin:50% 0;
+  animation:cnySwing 4.6s ease-in-out infinite alternate;opacity:.92}
+.cny-lantern.l{left:-15px}.cny-lantern.r{right:-15px;animation-delay:-2.3s}
+.cny-lantern svg{width:100%;height:100%;filter:drop-shadow(0 4px 16px rgba(230,57,70,.48))}
+@keyframes cnySwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cny-petals i{position:absolute;top:-18px;width:7px;height:7px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fff0c0,#f6c453);opacity:0;
+  animation:cnyFall linear infinite}
+.cny-petals i:nth-child(1){left:6%;animation-duration:11s;animation-delay:-2s}
+.cny-petals i:nth-child(2){left:14%;animation-duration:14s;animation-delay:-7s}
+.cny-petals i:nth-child(3){left:23%;animation-duration:12s;animation-delay:-4s}
+.cny-petals i:nth-child(4){left:31%;animation-duration:16s;animation-delay:-11s}
+.cny-petals i:nth-child(5){left:40%;animation-duration:13s;animation-delay:-1s}
+.cny-petals i:nth-child(6){left:49%;animation-duration:15s;animation-delay:-9s}
+.cny-petals i:nth-child(7){left:57%;animation-duration:11.5s;animation-delay:-5s}
+.cny-petals i:nth-child(8){left:65%;animation-duration:14.5s;animation-delay:-12s}
+.cny-petals i:nth-child(9){left:73%;animation-duration:12.5s;animation-delay:-3s}
+.cny-petals i:nth-child(10){left:82%;animation-duration:16.5s;animation-delay:-8s}
+.cny-petals i:nth-child(11){left:90%;animation-duration:13.5s;animation-delay:-6s}
+.cny-petals i:nth-child(12){left:97%;animation-duration:15.5s;animation-delay:-10s}
+@keyframes cnyFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}
+  10%{opacity:.45}
+  88%{opacity:.35}
+  100%{transform:translate3d(34px,105vh,0) rotate(540deg);opacity:0}
+}
+@media(max-width:520px){.cny-lantern{width:36px;height:62px;top:24%}.cny-lantern.l{left:-14px}.cny-lantern.r{right:-14px}}
+@media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
+
 </style>
 </head>
 <body>
@@ -218,11 +253,11 @@
 
   <main class="wrap">
     <header class="hero">
-      <div class="badge"><span class="dot"></span>Neon Arcade · 霓虹游戏厅</div>
-      <h1>把夜晚点亮，<br /><span class="grad">开一局霓虹小游戏</span></h1>
-      <p class="sub">七款节奏明快的霓虹街机小游戏，手机与电脑都能即点即玩，无需下载。</p>
+      <div class="badge"><span class="dot"></span>Spring Festival · 新春游乐坊</div>
+      <h1>把年味点亮，<br /><span class="grad">开一局新春小游戏</span></h1>
+      <p class="sub">七款红红火火的新春小游戏，手机与电脑都能即点即玩，无需下载。</p>
       <div class="meta">
-        <span>7 款游戏</span><i></i>
+        <span>7 款新春游戏</span><i></i>
         <span>零安装</span><i></i>
         <span>触屏 / 键盘</span>
       </div>
@@ -230,33 +265,33 @@
 
     <section class="games" aria-label="游戏列表">
 
-      <a class="card" href="neon-stack.html" style="--accent:#5ef2ff;--glow:rgba(94,242,255,.32);--edge:rgba(94,242,255,.5);--d:0s">
+      <a class="card" href="neon-stack.html" style="--accent:#ffd15c;--glow:rgba(255,209,92,.32);--edge:rgba(255,209,92,.5);--d:0s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <defs>
               <linearGradient id="gStackA" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#5ef2ff"/><stop offset="1" stop-color="#7aa2ff"/>
+                <stop offset="0" stop-color="#ffd15c"/><stop offset="1" stop-color="#ffb84d"/>
               </linearGradient>
               <linearGradient id="gStackB" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#b79bff"/><stop offset="1" stop-color="#5ef2ff"/>
+                <stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#ffd15c"/>
               </linearGradient>
             </defs>
             <g transform="translate(160 152)">
               <rect x="-64" y="-20" width="128" height="20" rx="5" fill="url(#gStackA)" opacity=".95"/>
               <rect x="-46" y="-45" width="92" height="18" rx="5" fill="url(#gStackB)" opacity=".85"/>
               <rect x="-29" y="-69" width="58" height="17" rx="5" fill="url(#gStackA)" opacity=".75"/>
-              <rect x="-17" y="-91" width="34" height="15" rx="4" fill="#ff7ad9" opacity=".8"/>
-              <rect x="-5" y="-110" width="10" height="13" rx="3" fill="#eaf3ff" opacity=".9"/>
+              <rect x="-17" y="-91" width="34" height="15" rx="4" fill="#ff6b7a" opacity=".8"/>
+              <rect x="-5" y="-110" width="10" height="13" rx="3" fill="#fff3df" opacity=".9"/>
             </g>
-            <g stroke="#5ef2ff" stroke-width="1.2" opacity=".3" stroke-linecap="round">
+            <g stroke="#ffd15c" stroke-width="1.2" opacity=".3" stroke-linecap="round">
               <path d="M160 28v16"/><path d="M118 40v10"/><path d="M202 40v10"/>
             </g>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">节奏 · 堆叠</span><span class="idx">01</span></div>
-          <h2>霓虹叠塔 <small>NEON STACK</small></h2>
-          <p>点击或空格落块，在节奏里把光一层层堆成高塔，越准越稳。</p>
+          <div class="row"><span class="tag">叠福 · 节奏</span><span class="idx">01</span></div>
+          <h2>新春叠福塔 <small>FORTUNE STACK</small></h2>
+          <p>点击或空格落块，在节奏里把红包一层层堆成福塔，越准越稳。</p>
           <div class="cta">
             <span class="keys">点击 / 空格 · 落块</span>
             <span class="go">开始游戏
@@ -266,30 +301,30 @@
         </div>
       </a>
 
-      <a class="card" href="neon-drift.html" style="--accent:#8b9dff;--glow:rgba(139,157,255,.32);--edge:rgba(139,157,255,.5);--d:.05s">
+      <a class="card" href="neon-drift.html" style="--accent:#ffb84d;--glow:rgba(255,209,92,.32);--edge:rgba(255,209,92,.5);--d:.05s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <defs>
               <linearGradient id="gDrift" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#b79bff"/><stop offset="1" stop-color="#5ef2ff"/>
+                <stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#ffd15c"/>
               </linearGradient>
             </defs>
-            <circle cx="66" cy="44" r="2" fill="#eaf3ff" opacity=".7"/>
-            <circle cx="96" cy="88" r="2.4" fill="#5ef2ff" opacity=".7"/>
-            <circle cx="252" cy="118" r="2" fill="#eaf3ff" opacity=".55"/>
-            <circle cx="214" cy="38" r="2.2" fill="#ffd166" opacity=".7"/>
-            <circle cx="58" cy="126" r="1.6" fill="#eaf3ff" opacity=".4"/>
+            <circle cx="66" cy="44" r="2" fill="#fff3df" opacity=".7"/>
+            <circle cx="96" cy="88" r="2.4" fill="#ffd15c" opacity=".7"/>
+            <circle cx="252" cy="118" r="2" fill="#fff3df" opacity=".55"/>
+            <circle cx="214" cy="38" r="2.2" fill="#ffd15c" opacity=".7"/>
+            <circle cx="58" cy="126" r="1.6" fill="#fff3df" opacity=".4"/>
             <circle cx="262" cy="62" r="4" fill="#ff9f43" opacity=".9"/>
             <line x1="262" y1="62" x2="232" y2="94" stroke="#ff9f43" stroke-width="2" opacity=".35" stroke-linecap="round"/>
             <path d="M160 86l19 40-19-10-19 10z" fill="url(#gDrift)"/>
-            <path d="M160 120l9 17-9-6-9 6z" fill="#ff7ad9" opacity=".85"/>
-            <line x1="160" y1="136" x2="160" y2="158" stroke="#5ef2ff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <path d="M160 120l9 17-9-6-9 6z" fill="#ff6b7a" opacity=".85"/>
+            <line x1="160" y1="136" x2="160" y2="158" stroke="#ffd15c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">太空 · 躲避</span><span class="idx">02</span></div>
-          <h2>霓虹漂流 <small>NEON DRIFT</small></h2>
-          <p>驾驶霓虹飞船在星际漂流，一路收集能量，同时躲开迎面而来的陨石。</p>
+          <div class="row"><span class="tag">灯海 · 躲避</span><span class="idx">02</span></div>
+          <h2>灯海漂流 <small>LANTERN DRIFT</small></h2>
+          <p>放飞孔明灯在夜空漂流，一路收集福气，同时躲开迎面而来的星石。</p>
           <div class="cta">
             <span class="keys">鼠标 / 触摸 / 键盘</span>
             <span class="go">开始游戏
@@ -299,32 +334,32 @@
         </div>
       </a>
 
-      <a class="card" href="neon-flux.html" style="--accent:#ff7ad9;--glow:rgba(255,122,217,.3);--edge:rgba(255,122,217,.5);--d:.10s">
+      <a class="card" href="neon-flux.html" style="--accent:#ff6b7a;--glow:rgba(255,92,108,.3);--edge:rgba(255,92,108,.5);--d:.10s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <defs>
               <radialGradient id="gFluxBall" cx="35%" cy="30%" r="75%">
-                <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#5ef2ff"/><stop offset="1" stop-color="#7aa2ff"/>
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffd15c"/><stop offset="1" stop-color="#ffb84d"/>
               </radialGradient>
             </defs>
             <g opacity=".9">
-              <rect x="74" y="40" width="58" height="15" rx="4" fill="#5ef2ff" opacity=".9"/>
-              <rect x="132" y="40" width="56" height="15" rx="0" fill="#ff7ad9" opacity=".28"/>
-              <rect x="188" y="40" width="58" height="15" rx="4" fill="#ffd166" opacity=".9"/>
+              <rect x="74" y="40" width="58" height="15" rx="4" fill="#ffd15c" opacity=".9"/>
+              <rect x="132" y="40" width="56" height="15" rx="0" fill="#ff6b7a" opacity=".28"/>
+              <rect x="188" y="40" width="58" height="15" rx="4" fill="#ffd15c" opacity=".9"/>
             </g>
             <g opacity=".82">
-              <rect x="74" y="90" width="56" height="15" rx="4" fill="#b79bff" opacity=".85"/>
-              <rect x="130" y="90" width="58" height="15" rx="0" fill="#5ef2ff" opacity=".3"/>
-              <rect x="188" y="90" width="58" height="15" rx="4" fill="#ff7ad9" opacity=".85"/>
+              <rect x="74" y="90" width="56" height="15" rx="4" fill="#e63946" opacity=".85"/>
+              <rect x="130" y="90" width="58" height="15" rx="0" fill="#ffd15c" opacity=".3"/>
+              <rect x="188" y="90" width="58" height="15" rx="4" fill="#ff6b7a" opacity=".85"/>
             </g>
             <circle cx="161" cy="146" r="16" fill="url(#gFluxBall)" opacity=".22"/>
             <circle cx="161" cy="146" r="10" fill="url(#gFluxBall)"/>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">反应 · 配色</span><span class="idx">03</span></div>
-          <h2>霓虹流变 <small>NEON FLUX</small></h2>
-          <p>控制光球穿越彩色光门，切换颜色与光段匹配才能通行，顺路收集晶体加分。</p>
+          <div class="row"><span class="tag">年彩 · 反应</span><span class="idx">03</span></div>
+          <h2>年彩流变 <small>FESTIVE FLUX</small></h2>
+          <p>控制彩灯穿越年彩门，切换颜色与灯段匹配才能通行，顺路收集金元宝加分。</p>
           <div class="cta">
             <span class="keys">鼠标 / ← → · 点击切色</span>
             <span class="go">开始游戏
@@ -334,33 +369,33 @@
         </div>
       </a>
 
-      <a class="card" href="neon-pulse.html" style="--accent:#ff6b8a;--glow:rgba(255,107,138,.3);--edge:rgba(255,107,138,.5);--d:.15s">
+      <a class="card" href="neon-pulse.html" style="--accent:#f05a5a;--glow:rgba(255,92,108,.3);--edge:rgba(255,92,108,.5);--d:.15s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <defs>
               <linearGradient id="gPulse" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ff7ad9"/><stop offset="1" stop-color="#8b3dff"/>
+                <stop offset="0" stop-color="#ffdf96"/><stop offset=".5" stop-color="#ff6b7a"/><stop offset="1" stop-color="#b81424"/>
               </linearGradient>
               <linearGradient id="gLaser" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#ff2d55" stop-opacity="0"/>
-                <stop offset=".5" stop-color="#ff2d55"/>
-                <stop offset="1" stop-color="#ff2d55" stop-opacity="0"/>
+                <stop offset="0" stop-color="#c8102e" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#c8102e"/>
+                <stop offset="1" stop-color="#c8102e" stop-opacity="0"/>
               </linearGradient>
             </defs>
             <line x1="30" y1="30" x2="130" y2="60" stroke="url(#gLaser)" stroke-width="3" stroke-linecap="round"/>
             <line x1="190" y1="30" x2="290" y2="60" stroke="url(#gLaser)" stroke-width="3" stroke-linecap="round"/>
             <line x1="40" y1="142" x2="132" y2="116" stroke="url(#gLaser)" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="160" cy="94" r="34" fill="#ff7ad9" opacity=".14"/>
+            <circle cx="160" cy="94" r="34" fill="#ff6b7a" opacity=".14"/>
             <path d="M160 58l24 34-24 40-24-40z" fill="url(#gPulse)"/>
-            <path d="M160 70l13 21-13 22-13-22z" fill="#fff" opacity=".22"/>
-            <circle cx="82" cy="90" r="2.6" fill="#5ef2ff" opacity=".8"/>
-            <circle cx="240" cy="100" r="2" fill="#eaf3ff" opacity=".6"/>
+            <path d="M160 70l13 21-13 22-13-22z" fill="#fff4e0" opacity=".22"/>
+            <circle cx="82" cy="90" r="2.6" fill="#ffd15c" opacity=".8"/>
+            <circle cx="240" cy="100" r="2" fill="#fff3df" opacity=".6"/>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">赛博 · 收集</span><span class="idx">04</span></div>
-          <h2>霓虹脉冲 <small>NEON PULSE</small></h2>
-          <p>赛博朋克风格的极速闪躲：收集晶体、躲开红色激光，三档难度配上连击倍率。</p>
+          <div class="row"><span class="tag">爆竹 · 收集</span><span class="idx">04</span></div>
+          <h2>爆竹脉冲 <small>FIRECRACKER PULSE</small></h2>
+          <p>年味十足的极速闪躲：收集金元宝、躲开爆竹与红激光，三档难度配上连击倍率。</p>
           <div class="cta">
             <span class="keys">← → / A D · 滑动</span>
             <span class="go">开始游戏
@@ -370,26 +405,26 @@
         </div>
       </a>
 
-      <a class="card" href="spectrum-vortex.html" style="--accent:#6ee7b7;--glow:rgba(110,231,183,.28);--edge:rgba(110,231,183,.5);--d:.20s">
+      <a class="card" href="spectrum-vortex.html" style="--accent:#3fd1a5;--glow:rgba(255,209,92,.28);--edge:rgba(255,209,92,.5);--d:.20s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <g fill="none" stroke-linecap="round" transform="translate(160 90)">
-              <circle r="27" stroke="#6ee7b7" stroke-width="7" stroke-dasharray="92 62" transform="rotate(-18)"/>
-              <circle r="46" stroke="#5ef2ff" stroke-width="6" stroke-dasharray="74 92" transform="rotate(46)"/>
-              <circle r="64" stroke="#b79bff" stroke-width="5" stroke-dasharray="62 122" transform="rotate(-52)"/>
+              <circle r="27" stroke="#3fd1a5" stroke-width="7" stroke-dasharray="92 62" transform="rotate(-18)"/>
+              <circle r="46" stroke="#ffd15c" stroke-width="6" stroke-dasharray="74 92" transform="rotate(46)"/>
+              <circle r="64" stroke="#e63946" stroke-width="5" stroke-dasharray="62 122" transform="rotate(-52)"/>
             </g>
-            <circle cx="133" cy="63" r="4" fill="#6ee7b7"/>
-            <circle cx="207" cy="49" r="3.4" fill="#5ef2ff"/>
-            <circle cx="222" cy="132" r="3" fill="#b79bff"/>
-            <circle cx="96" cy="121" r="3.6" fill="#ffd166"/>
-            <circle cx="160" cy="90" r="6" fill="#eaf3ff" opacity=".9"/>
-            <circle cx="160" cy="90" r="13" fill="#6ee7b7" opacity=".16"/>
+            <circle cx="133" cy="63" r="4" fill="#3fd1a5"/>
+            <circle cx="207" cy="49" r="3.4" fill="#ffd15c"/>
+            <circle cx="222" cy="132" r="3" fill="#e63946"/>
+            <circle cx="96" cy="121" r="3.6" fill="#ffd15c"/>
+            <circle cx="160" cy="90" r="6" fill="#fff3df" opacity=".9"/>
+            <circle cx="160" cy="90" r="13" fill="#3fd1a5" opacity=".16"/>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">匹配 · 连击</span><span class="idx">05</span></div>
-          <h2>光谱漩涡 <small>SPECTRUM VORTEX</small></h2>
-          <p>操控彩色漩涡，吸收同色光点累积连击；碰到异色光点会扣分并损失生命。</p>
+          <div class="row"><span class="tag">团圆 · 匹配</span><span class="idx">05</span></div>
+          <h2>团圆漩涡 <small>REUNION VORTEX</small></h2>
+          <p>操控团圆漩涡，吸收同色汤圆累积连击；碰到异色会扣分并损失生命。</p>
           <div class="cta">
             <span class="keys">鼠标 / 触摸 · 1-4 切色</span>
             <span class="go">开始游戏
@@ -399,29 +434,29 @@
         </div>
       </a>
 
-      <a class="card" href="neon-leap.html" style="--accent:#ffd166;--glow:rgba(255,209,102,.28);--edge:rgba(255,209,102,.5);--d:.25s">
+      <a class="card" href="neon-leap.html" style="--accent:#ffd15c;--glow:rgba(255,209,102,.28);--edge:rgba(255,209,102,.5);--d:.25s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <defs>
               <linearGradient id="gLeap" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9f43"/>
+                <stop offset="0" stop-color="#ffdf96"/><stop offset="1" stop-color="#ff9f43"/>
               </linearGradient>
             </defs>
-            <rect x="110" y="32" width="100" height="10" rx="4" fill="#ffd166" opacity=".32"/>
+            <rect x="110" y="32" width="100" height="10" rx="4" fill="#ffd15c" opacity=".32"/>
             <circle cx="160" cy="82" r="16" fill="url(#gLeap)"/>
-            <circle cx="154" cy="76" r="4.5" fill="#fff" opacity=".55"/>
-            <rect x="104" y="118" width="112" height="13" rx="5" fill="#ffd166" opacity=".92"/>
-            <rect x="104" y="118" width="112" height="4" rx="2" fill="#fff" opacity=".3"/>
-            <circle cx="90" cy="64" r="3.5" fill="#5ef2ff" opacity=".9"/>
-            <circle cx="234" cy="58" r="3" fill="#6ee7b7" opacity=".85"/>
-            <path d="M64 132l11 17 11-17z" fill="#ff4d6d" opacity=".85"/>
-            <path d="M234 132l11 17 11-17z" fill="#ff4d6d" opacity=".85"/>
+            <circle cx="154" cy="76" r="4.5" fill="#fff4e0" opacity=".55"/>
+            <rect x="104" y="118" width="112" height="13" rx="5" fill="#ffd15c" opacity=".92"/>
+            <rect x="104" y="118" width="112" height="4" rx="2" fill="#fff4e0" opacity=".3"/>
+            <circle cx="90" cy="64" r="3.5" fill="#ffd15c" opacity=".9"/>
+            <circle cx="234" cy="58" r="3" fill="#3fd1a5" opacity=".85"/>
+            <path d="M64 132l11 17 11-17z" fill="#e02b3a" opacity=".85"/>
+            <path d="M234 132l11 17 11-17z" fill="#e02b3a" opacity=".85"/>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">跳跃 · 攀爬</span><span class="idx">06</span></div>
-          <h2>霓虹跃迁 <small>NEON LEAP</small></h2>
-          <p>弹跳攀爬无尽高塔，一路收集光球累积连击，同时躲开扎眼的红色尖刺。</p>
+          <div class="row"><span class="tag">跃春 · 攀爬</span><span class="idx">06</span></div>
+          <h2>锦鲤跃春 <small>KOI LEAP</small></h2>
+          <p>弹跳攀爬无尽福塔，一路收集福球累积连击，同时躲开扎眼的红色尖刺。</p>
           <div class="cta">
             <span class="keys">鼠标 / 触摸拖动</span>
             <span class="go">开始游戏
@@ -431,35 +466,35 @@
         </div>
       </a>
 
-      <a class="card" href="orbital-chord.html" style="--accent:#59e3c2;--glow:rgba(89,227,194,.28);--edge:rgba(89,227,194,.5);--d:.30s">
+      <a class="card" href="orbital-chord.html" style="--accent:#3fd1a5;--glow:rgba(255,209,92,.28);--edge:rgba(255,209,92,.5);--d:.30s">
         <div class="thumb">
           <svg viewBox="0 0 320 180" aria-hidden="true">
             <defs>
               <linearGradient id="gOrbital" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stop-color="#59e3c2"/><stop offset="1" stop-color="#ff9d8a"/>
+                <stop offset="0" stop-color="#3fd1a5"/><stop offset="1" stop-color="#ff8a72"/>
               </linearGradient>
             </defs>
             <g transform="translate(160 90)" fill="none">
-              <circle r="34" stroke="#59e3c2" stroke-width="1.4" stroke-dasharray="3 7" opacity=".34"/>
-              <circle r="63" stroke="#ff9d8a" stroke-width="1.4" stroke-dasharray="3 8" opacity=".3"/>
+              <circle r="34" stroke="#3fd1a5" stroke-width="1.4" stroke-dasharray="3 7" opacity=".34"/>
+              <circle r="63" stroke="#ff8a72" stroke-width="1.4" stroke-dasharray="3 8" opacity=".3"/>
             </g>
-            <circle cx="104" cy="126" r="19" fill="#59e3c2" opacity=".12"/>
-            <circle cx="216" cy="54" r="19" fill="#ff9d8a" opacity=".12"/>
+            <circle cx="104" cy="126" r="19" fill="#3fd1a5" opacity=".12"/>
+            <circle cx="216" cy="54" r="19" fill="#ff8a72" opacity=".12"/>
             <line x1="104" y1="126" x2="216" y2="54" stroke="url(#gOrbital)" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="104" cy="126" r="10" fill="#59e3c2"/>
-            <circle cx="216" cy="54" r="10" fill="#ff9d8a"/>
-            <circle cx="100" cy="122" r="3" fill="#fff" opacity=".65"/>
-            <circle cx="212" cy="50" r="3" fill="#fff" opacity=".65"/>
-            <circle cx="154" cy="99" r="5" fill="#f4d68a"/>
-            <path d="M159 99V73l15-4v8l-15 4" fill="none" stroke="#f4d68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="77" cy="54" r="2" fill="#eaf3ff" opacity=".55"/>
-            <circle cx="248" cy="126" r="2.4" fill="#f4d68a" opacity=".65"/>
+            <circle cx="104" cy="126" r="10" fill="#3fd1a5"/>
+            <circle cx="216" cy="54" r="10" fill="#ff8a72"/>
+            <circle cx="100" cy="122" r="3" fill="#fff4e0" opacity=".65"/>
+            <circle cx="212" cy="50" r="3" fill="#fff4e0" opacity=".65"/>
+            <circle cx="154" cy="99" r="5" fill="#ffdd8a"/>
+            <path d="M159 99V73l15-4v8l-15 4" fill="none" stroke="#ffdd8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="77" cy="54" r="2" fill="#fff3df" opacity=".55"/>
+            <circle cx="248" cy="126" r="2.4" fill="#ffdd8a" opacity=".65"/>
           </svg>
         </div>
         <div class="body">
-          <div class="row"><span class="tag">双星 · 节奏</span><span class="idx">07</span></div>
-          <h2>弦星回响 <small>ORBITAL CHORD</small></h2>
-          <p>按住荡向外轨、松开回到内轨，让双星用光束接住音符，并避开猩红裂隙。</p>
+          <div class="row"><span class="tag">双灯 · 节奏</span><span class="idx">07</span></div>
+          <h2>双灯和鸣 <small>LANTERN CHORD</small></h2>
+          <p>按住荡向外轨、松开回到内轨，让双灯用彩带接住年音，并避开猩红裂隙。</p>
           <div class="cta">
             <span class="keys">按住 / 松开 · 鼠标 / 空格</span>
             <span class="go">开始游戏
@@ -473,8 +508,9 @@
 
     <footer class="footer">
       <div class="cheat">隐藏彩蛋：依次键入 <code>axisihuairen</code> 开启作弊模式（无敌 + 自动吸附）</div>
-      <p class="copy">Neon Arcade · Built with HTML5 Canvas</p>
+      <p class="copy">新春游乐坊 · Built with HTML5 Canvas</p>
     </footer>
   </main>
+<div class="cny-deco" aria-hidden="true"><div class="cny-ribbon"></div><div class="cny-lantern l"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-lantern r"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </body>
 </html>

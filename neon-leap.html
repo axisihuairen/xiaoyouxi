@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#07071a">
-<title>霓虹跃迁 · NEON LEAP</title>
+<meta name="theme-color" content="#8f0f1c">
+<title>锦鲤跃春 · KOI LEAP</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #07071a;
+    background: #1e080d;
     font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    color: #fff;
+    color: #fff4e0;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
   }
   body {
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, #1e0a3c 0%, #0b0524 45%, #07071a 100%);
+      radial-gradient(ellipse 80% 60% at 50% 0%, #3c1018 0%, #22090e 45%, #1e080d 100%);
   }
   #gameCanvas {
     display: block; width: 100%; height: 100%;
@@ -33,32 +33,32 @@
     pointer-events: none; z-index: 10;
   }
   .hud-box {
-    background: rgba(10, 5, 30, 0.72);
-    border: 1px solid rgba(96, 165, 250, 0.35);
+    background: rgba(65,14,22,0.72);
+    border: 1px solid rgba(255,209,92,0.35);
     border-radius: 12px; padding: 8px 16px;
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 20px rgba(255,209,92,0.15);
   }
-  .hud-label { font-size: 10px; letter-spacing: 2px; color: #7dd3fc; text-transform: uppercase; }
+  .hud-label { font-size: 10px; letter-spacing: 2px; color: #f6c453; text-transform: uppercase; }
   .hud-value { font-size: 22px; font-weight: 700; text-shadow: 0 0 10px currentColor; }
-  #scoreValue { color: #67e8f9; }
-  #heightValue { color: #c4b5fd; }
-  #comboValue { color: #fbbf24; }
-  #livesValue { color: #f87171; }
+  #scoreValue { color: #ffd976; }
+  #heightValue { color: #ff8a8a; }
+  #comboValue { color: #ff9f43; }
+  #livesValue { color: #c8102e; }
 
   /* ===== Overlays ===== */
   .overlay {
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    background: rgba(4, 2, 15, 0.86);
+    background: rgba(4,2,15,0.86);
     backdrop-filter: blur(12px);
     z-index: 100; padding: 20px; text-align: center;
   }
   .overlay.hidden { display: none; }
   .game-title {
     font-size: clamp(38px, 9vw, 78px); font-weight: 900;
-    background: linear-gradient(135deg, #22d3ee, #a78bfa, #f472b6, #fbbf24);
+    background: linear-gradient(135deg, #ffd15c, #e63946, #ff7b85, #ff9f43);
     background-size: 300% 300%;
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -70,43 +70,43 @@
     50% { background-position: 100% 50%; }
   }
   .game-subtitle {
-    font-size: clamp(11px, 2.6vw, 16px); color: #7dd3fc;
+    font-size: clamp(11px, 2.6vw, 16px); color: #f6c453;
     letter-spacing: 5px; text-transform: uppercase; margin-bottom: 30px;
   }
   .btn {
-    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
-    color: #fff; border: none;
+    background: linear-gradient(135deg, #d9232e, #f6c453);
+    color: #fff4e0; border: none;
     padding: 14px 48px; font-size: 18px; font-weight: 700;
     border-radius: 50px; cursor: pointer; letter-spacing: 2px;
-    box-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 30px rgba(255,209,92,0.5);
     transition: transform .2s, box-shadow .2s; pointer-events: auto;
   }
-  .btn:hover { transform: scale(1.05); box-shadow: 0 0 42px rgba(34, 211, 238, 0.85); }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 0 42px rgba(255,209,92,0.85); }
   .btn:active { transform: scale(0.98); }
   .instructions {
-    margin-top: 26px; text-align: center; color: #94a3b8;
+    margin-top: 26px; text-align: center; color: #c9a88f;
     font-size: clamp(12px, 2.6vw, 15px); line-height: 1.9; max-width: 480px;
   }
-  .instructions strong { color: #e0f2fe; }
-  .instructions .t { color: #c4b5fd; }
+  .instructions strong { color: #ffe7c4; }
+  .instructions .t { color: #ff8a8a; }
   .key-hint {
     display: inline-block;
-    background: rgba(125, 211, 252, 0.14);
-    border: 1px solid rgba(125, 211, 252, 0.4);
+    background: rgba(255,209,92,0.14);
+    border: 1px solid rgba(255,209,92,0.4);
     border-radius: 6px; padding: 2px 10px; margin: 2px;
-    font-size: 13px; color: #bae6fd;
+    font-size: 13px; color: #ffe0a8;
   }
-  .final-score { font-size: clamp(20px, 4vw, 28px); color: #67e8f9; margin-bottom: 6px; }
-  .final-best { font-size: clamp(14px, 2.6vw, 18px); color: #fbbf24; margin-bottom: 22px; }
+  .final-score { font-size: clamp(20px, 4vw, 28px); color: #ffd976; margin-bottom: 6px; }
+  .final-best { font-size: clamp(14px, 2.6vw, 18px); color: #ff9f43; margin-bottom: 22px; }
   .legend { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
-  .legend span { font-size:12px; color:#cbd5e1; display:flex; align-items:center; gap:6px; }
+  .legend span { font-size:12px; color:#e8c9a8; display:flex; align-items:center; gap:6px; }
   .dot { width:12px; height:12px; border-radius:3px; display:inline-block; box-shadow:0 0 8px currentColor; }
 
   /* ===== Cheat indicator ===== */
   #cheatIndicator {
     position: absolute; top: 84px; right: 18px;
-    background: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24;
-    border-radius: 10px; padding: 6px 14px; font-size: 12px; color: #fbbf24;
+    background: rgba(251,191,36,0.2); border: 1px solid #ff9f43;
+    border-radius: 10px; padding: 6px 14px; font-size: 12px; color: #ff9f43;
     letter-spacing: 2px; z-index: 15; display: none; pointer-events: none;
     animation: pulse 1.5s ease infinite;
   }
@@ -136,7 +136,43 @@
     .hud-box { padding: 6px 12px; }
     .hud-value { font-size: 18px; }
   }
+
+/* ===== 新春主题装饰（纯装饰，pointer-events:none，不改变任何玩法与交互） ===== */
+.cny-deco{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cny-ribbon{position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#8f0f1c,#d9232e 18%,#f6c453 50%,#d9232e 82%,#8f0f1c);
+  box-shadow:0 2px 12px rgba(246,196,83,.45)}
+.cny-lantern{position:absolute;top:26%;width:48px;height:82px;transform-origin:50% 0;
+  animation:cnySwing 4.6s ease-in-out infinite alternate;opacity:.92}
+.cny-lantern.l{left:-15px}.cny-lantern.r{right:-15px;animation-delay:-2.3s}
+.cny-lantern svg{width:100%;height:100%;filter:drop-shadow(0 4px 16px rgba(230,57,70,.48))}
+@keyframes cnySwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cny-petals i{position:absolute;top:-18px;width:7px;height:7px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fff0c0,#f6c453);opacity:0;
+  animation:cnyFall linear infinite}
+.cny-petals i:nth-child(1){left:6%;animation-duration:11s;animation-delay:-2s}
+.cny-petals i:nth-child(2){left:14%;animation-duration:14s;animation-delay:-7s}
+.cny-petals i:nth-child(3){left:23%;animation-duration:12s;animation-delay:-4s}
+.cny-petals i:nth-child(4){left:31%;animation-duration:16s;animation-delay:-11s}
+.cny-petals i:nth-child(5){left:40%;animation-duration:13s;animation-delay:-1s}
+.cny-petals i:nth-child(6){left:49%;animation-duration:15s;animation-delay:-9s}
+.cny-petals i:nth-child(7){left:57%;animation-duration:11.5s;animation-delay:-5s}
+.cny-petals i:nth-child(8){left:65%;animation-duration:14.5s;animation-delay:-12s}
+.cny-petals i:nth-child(9){left:73%;animation-duration:12.5s;animation-delay:-3s}
+.cny-petals i:nth-child(10){left:82%;animation-duration:16.5s;animation-delay:-8s}
+.cny-petals i:nth-child(11){left:90%;animation-duration:13.5s;animation-delay:-6s}
+.cny-petals i:nth-child(12){left:97%;animation-duration:15.5s;animation-delay:-10s}
+@keyframes cnyFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}
+  10%{opacity:.45}
+  88%{opacity:.35}
+  100%{transform:translate3d(34px,105vh,0) rotate(540deg);opacity:0}
+}
+@media(max-width:520px){.cny-lantern{width:36px;height:62px;top:24%}.cny-lantern.l{left:-14px}.cny-lantern.r{right:-14px}}
+@media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
+
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -149,43 +185,43 @@
   <div class="hud-box"><div class="hud-label">生命 / LIVES</div><div class="hud-value" id="livesValue">♥♥♥</div></div>
 </div>
 
-<div id="cheatIndicator">★ 作弊模式 ★</div>
+<div id="cheatIndicator">★ 财神模式 ★</div>
 <div id="touchHint">← 触摸屏幕左右两侧移动 →</div>
 
 <div class="overlay" id="startOverlay">
-  <div class="game-title">霓虹跃迁</div>
-  <div class="game-subtitle">NEON LEAP</div>
+  <div class="game-title">锦鲤跃春</div>
+  <div class="game-subtitle">KOI LEAP</div>
   <button class="btn" id="startBtn">开始游戏</button>
   <div class="instructions">
-    <p><strong>玩法：</strong>操控霓虹小球不断向上弹跳，攀爬无尽高塔！</p>
-    <p>收集 <span class="t">光球</span> 累积连击得分，躲避 <span style="color:#f87171">红色尖刺</span></p>
+    <p><strong>玩法：</strong>操控锦鲤福球不断向上弹跳，攀爬无尽福塔！</p>
+    <p>收集 <span class="t">福球</span> 累积连击得分，躲避 <span style="color:#c8102e">红色尖刺</span></p>
     <p>掉出屏幕底部即结束，飞得越高分数越多</p>
     <p style="margin-top:12px">
       <span class="key-hint">← →</span> / <span class="key-hint">A D</span> 移动<br>
       <span class="key-hint">鼠标 / 触摸拖动</span> 控制位置
     </p>
     <div class="legend">
-      <span><i class="dot" style="background:#22d3ee;color:#22d3ee"></i>普通</span>
-      <span><i class="dot" style="background:#60a5fa;color:#60a5fa"></i>移动</span>
-      <span><i class="dot" style="background:#c084fc;color:#c084fc"></i>易碎</span>
-      <span><i class="dot" style="background:#fbbf24;color:#fbbf24"></i>弹簧</span>
-      <span><i class="dot" style="background:#f87171;color:#f87171"></i>尖刺</span>
+      <span><i class="dot" style="background:#ffd15c;color:#ffd15c"></i>普通</span>
+      <span><i class="dot" style="background:#3fd1a5;color:#3fd1a5"></i>移动</span>
+      <span><i class="dot" style="background:#e63946;color:#e63946"></i>易碎</span>
+      <span><i class="dot" style="background:#ff9f43;color:#ff9f43"></i>弹簧</span>
+      <span><i class="dot" style="background:#c8102e;color:#c8102e"></i>尖刺</span>
     </div>
-    <p style="margin-top:14px;color:#7dd3fc">最高分：<span id="bestScoreDisplay">0</span></p>
+    <p style="margin-top:14px;color:#f6c453">最高分：<span id="bestScoreDisplay">0</span></p>
   </div>
 </div>
 
 <div class="overlay hidden" id="gameOverOverlay">
-  <div class="game-title" style="background:linear-gradient(135deg,#f87171,#a78bfa);-webkit-background-clip:text;background-clip:text;">游戏结束</div>
+  <div class="game-title" style="background:linear-gradient(135deg,#c8102e,#e63946);-webkit-background-clip:text;background-clip:text;">游戏结束</div>
   <div class="final-score">本局得分：<span id="finalScore">0</span></div>
-  <div class="final-score" style="font-size:clamp(14px,3vw,18px);color:#c4b5fd;">攀升高度：<span id="finalHeight">0</span> m</div>
+  <div class="final-score" style="font-size:clamp(14px,3vw,18px);color:#ff8a8a;">攀升高度：<span id="finalHeight">0</span> m</div>
   <div class="final-best">最高分：<span id="finalBest">0</span></div>
   <button class="btn" id="restartBtn">再来一局</button>
 </div>
 
 <script>
 /* ========================================================
-   霓虹跃迁 NEON LEAP — 单文件 HTML 霓虹风格纵向跳跃游戏
+   锦鲤跃春 KOI LEAP — 单文件 HTML 春节风格纵向跳跃游戏
    玩法：自动弹跳平台 + 收集光球 + 躲避尖刺，爬得越高分越多
    ======================================================== */
 const canvas = document.getElementById('gameCanvas');
@@ -203,11 +239,11 @@ const PLAT_W = 78, PLAT_H = 13;
 
 /* 平台类型配色 */
 const PTYPES = {
-  normal:  { color:'#22d3ee', glow:'rgba(34,211,238,' },
-  moving:  { color:'#60a5fa', glow:'rgba(96,165,250,' },
-  fragile: { color:'#c084fc', glow:'rgba(192,132,252,' },
-  spring:  { color:'#fbbf24', glow:'rgba(251,191,36,' },
-  spike:   { color:'#f87171', glow:'rgba(248,113,113,' },
+  normal:  { color:'#ffd15c', glow:'rgba(255, 209, 92, ' },
+  moving:  { color:'#3fd1a5', glow:'rgba(63, 209, 165, ' },
+  fragile: { color:'#e63946', glow:'rgba(230, 57, 70, ' },
+  spring:  { color:'#ff9f43', glow:'rgba(255, 159, 67, ' },
+  spike:   { color:'#c8102e', glow:'rgba(200, 16, 46, ' },
 };
 
 /* ---------- State ---------- */
@@ -228,7 +264,7 @@ let cheatMode = false;
 let bestScore = parseInt(localStorage.getItem('neonLeapBest') || '0');
 let cheatyBuffer = '';
 let lastTime = 0;
-let flashOpacity = 0, flashColor = '#fff';
+let flashOpacity = 0, flashColor = '#fff4e0';
 
 /* ---------- Init / Resize ---------- */
 function resize() {
@@ -324,7 +360,7 @@ function startGame() {
   generateUpTo(cameraY - 200);
 
   document.getElementById('cheatIndicator').classList.remove('active');
-  document.getElementById('livesValue').style.color = '#f87171';
+  document.getElementById('livesValue').style.color = '#c8102e';
   document.getElementById('livesValue').textContent = '♥'.repeat(lives);
   document.getElementById('startOverlay').classList.add('hidden');
   document.getElementById('gameOverOverlay').classList.add('hidden');
@@ -377,8 +413,8 @@ function activateCheat() {
   lives = 99;
   document.getElementById('cheatIndicator').classList.add('active');
   const lv = document.getElementById('livesValue');
-  lv.textContent = '∞'; lv.style.color = '#fbbf24';
-  flashScreen('#fbbf24', 0.5);
+  lv.textContent = '∞'; lv.style.color = '#ff9f43';
+  flashScreen('#ff9f43', 0.5);
   cheatyBuffer = '';
   // 作弊瞬间给一个高弹
   if (ball) ball.vy = SPRING_V;
@@ -475,9 +511,9 @@ function update(dt) {
       const mult = cheatMode ? 10 : 1 + Math.floor(combo / 5) * 0.5;
       const gain = Math.round(10 * mult);
       score += gain;
-      spawnBurst(o.x, worldToScreenY(o.y), '#fde68a', 10);
-      showCombo(o.x, worldToScreenY(o.y), '+' + gain, '#fde68a');
-      flashScreen('#fde68a', 0.06);
+      spawnBurst(o.x, worldToScreenY(o.y), '#ffe29a', 10);
+      showCombo(o.x, worldToScreenY(o.y), '+' + gain, '#ffe29a');
+      flashScreen('#ffe29a', 0.06);
       orbs.splice(i, 1);
       continue;
     }
@@ -555,9 +591,9 @@ function hitSpike(p) {
   invuln = 1500;
   shake = 14;
   ball.vy = SPRING_V * 0.8;
-  spawnBurst(ball.x, worldToScreenY(ball.y), '#f87171', 22);
-  showCombo(ball.x, worldToScreenY(ball.y), '-1 ♥', '#f87171');
-  flashScreen('#f87171', 0.35);
+  spawnBurst(ball.x, worldToScreenY(ball.y), '#c8102e', 22);
+  showCombo(ball.x, worldToScreenY(ball.y), '-1 ♥', '#c8102e');
+  flashScreen('#c8102e', 0.35);
   if (lives <= 0) { gameOver(); }
 }
 
@@ -584,15 +620,15 @@ function render() {
 
   /* 背景渐变 */
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#120631');
-  bg.addColorStop(0.5, '#0a0420');
-  bg.addColorStop(1, '#07071a');
+  bg.addColorStop(0, '#340e16');
+  bg.addColorStop(0.5, '#1c080c');
+  bg.addColorStop(1, '#1e080d');
   ctx.fillStyle = bg;
   ctx.fillRect(-20, -20, W+40, H+40);
 
   /* 远处光晕 */
   const rg = ctx.createRadialGradient(W/2, H*0.3, 0, W/2, H*0.3, Math.max(W,H)*0.7);
-  rg.addColorStop(0, 'rgba(139, 92, 246, 0.18)');
+  rg.addColorStop(0, 'rgba(230,57,70,0.18)');
   rg.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = rg;
   ctx.fillRect(0,0,W,H);
@@ -600,7 +636,7 @@ function render() {
   /* 星星 */
   for (const s of stars) {
     ctx.globalAlpha = s.a;
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = '#e8c9a8';
     ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
@@ -663,7 +699,7 @@ function drawPlatform(p, py) {
 
   if (p.type === 'spring') {
     // 弹簧：顶部画一个小三角指示
-    ctx.fillStyle = '#fff7d6';
+    ctx.fillStyle = '#fff0cc';
     ctx.beginPath();
     ctx.moveTo(x, y - p.h/2 - 8 - Math.sin(p.pulse)*2);
     ctx.lineTo(x - 6, y - p.h/2);
@@ -701,13 +737,13 @@ function drawPlatform(p, py) {
 function drawOrb(o, oy) {
   const r = o.r + Math.sin(o.pulse) * 2;
   const g = ctx.createRadialGradient(o.x, oy, 0, o.x, oy, r*3);
-  g.addColorStop(0, 'rgba(253, 230, 138, 0.8)');
-  g.addColorStop(0.5, 'rgba(251, 191, 36, 0.25)');
-  g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+  g.addColorStop(0, 'rgba(253,230,138,0.8)');
+  g.addColorStop(0.5, 'rgba(251,191,36,0.25)');
+  g.addColorStop(1, 'rgba(251,191,36,0)');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(o.x, oy, r*3, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#fde68a';
-  ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 18;
+  ctx.fillStyle = '#ffe29a';
+  ctx.shadowColor = '#ff9f43'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.arc(o.x, oy, r, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -723,7 +759,7 @@ function drawBall() {
     const a = (i / ball.trail.length) * 0.4;
     const r = BALL_R * (i / ball.trail.length) * 0.9;
     ctx.globalAlpha = a;
-    ctx.fillStyle = cheatMode ? '#fbbf24' : '#67e8f9';
+    ctx.fillStyle = cheatMode ? '#ff9f43' : '#ffd976';
     ctx.beginPath(); ctx.arc(t.x, ty, r, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
@@ -732,9 +768,9 @@ function drawBall() {
   if (invuln > 0 && Math.floor(invuln/90) % 2 === 0) ctx.globalAlpha = 0.4;
 
   // 外发光
-  const col = cheatMode ? '#fbbf24' : '#67e8f9';
+  const col = cheatMode ? '#ff9f43' : '#ffd976';
   const g = ctx.createRadialGradient(ball.x, by, 0, ball.x, by, BALL_R*2.4);
-  g.addColorStop(0, cheatMode ? 'rgba(251,191,36,0.6)' : 'rgba(103,232,249,0.55)');
+  g.addColorStop(0, cheatMode ? 'rgba(251,191,36,0.6)' : 'rgba(255,209,92,0.55)');
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(ball.x, by, BALL_R*2.4, 0, Math.PI*2); ctx.fill();
@@ -742,9 +778,9 @@ function drawBall() {
   // 球体
   ctx.shadowColor = col; ctx.shadowBlur = 22;
   const bg2 = ctx.createRadialGradient(ball.x - 5, by - 5, 2, ball.x, by, BALL_R);
-  bg2.addColorStop(0, '#fff');
+  bg2.addColorStop(0, '#fff4e0');
   bg2.addColorStop(0.4, col);
-  bg2.addColorStop(1, cheatMode ? '#b45309' : '#0e7490');
+  bg2.addColorStop(1, cheatMode ? '#b45309' : '#8f3b1e');
   ctx.fillStyle = bg2;
   ctx.beginPath(); ctx.arc(ball.x, by, BALL_R, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
@@ -791,14 +827,14 @@ function idleRender() {
   // 用一个静态漂亮的背景占位
   ctx.clearRect(0,0,W,H);
   const bg = ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'#120631'); bg.addColorStop(1,'#07071a');
+  bg.addColorStop(0,'#340e16'); bg.addColorStop(1,'#1e080d');
   ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
   // 浮动霓虹球装饰
   const t = performance.now()/1000;
   for (let i=0;i<6;i++){
     const x = W/2 + Math.cos(t*0.5 + i)* (W*0.28);
     const y = H/2 + Math.sin(t*0.7 + i*1.3)* (H*0.18);
-    const c = ['#22d3ee','#a78bfa','#f472b6','#fbbf24'][i%4];
+    const c = ['#ffd15c','#e63946','#ff7b85','#ff9f43'][i%4];
     ctx.shadowColor=c; ctx.shadowBlur=30;
     ctx.fillStyle=c; ctx.globalAlpha=0.25;
     ctx.beginPath(); ctx.arc(x,y,14,0,Math.PI*2); ctx.fill();
@@ -813,5 +849,6 @@ document.getElementById('startBtn').addEventListener('click', startGame);
 document.getElementById('restartBtn').addEventListener('click', startGame);
 idleRender();
 </script>
+<div class="cny-deco" aria-hidden="true"><div class="cny-ribbon"></div><div class="cny-lantern l"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-lantern r"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </body>
 </html>
