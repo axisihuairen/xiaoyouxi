@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#8f0f1c">
-<title>FIRECRACKER PULSE · 爆竹脉冲</title>
+<title>爆竹脉冲</title>
 <style>
   :root{
     --bg-0:#140507;
@@ -206,8 +206,66 @@
 @media(max-width:520px){.cny-lantern{width:36px;height:62px;top:24%}.cny-lantern.l{left:-14px}.cny-lantern.r{right:-14px}}
 @media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
 
+#stage:has(#startOverlay:not(.hidden)){border-color:transparent!important;box-shadow:none!important;background:transparent!important}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
+<style id="cny-uniform-card">
+
+#startOverlay {
+position:fixed !important;
+left:50% !important; top:50% !important;
+transform:translate(-50%,-50%) !important;
+width:min(440px, calc(100vw - 28px)) !important;
+min-height:min(420px, calc(100dvh - 28px)) !important;
+max-height:calc(100dvh - 28px) !important;
+box-sizing:border-box !important;
+flex-direction:column !important;
+align-items:center !important;
+justify-content:center !important;
+gap:10px !important;
+padding:24px 28px !important;
+margin:0 !important;
+border-radius:20px !important;
+border:1px solid rgba(246,196,83,.5) !important;
+background:linear-gradient(160deg, rgba(72,15,22,.97), rgba(26,6,10,.98)) !important;
+box-shadow:0 24px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,170,.14) !important;
+text-align:center !important;
+overflow-y:auto !important;
+z-index:9990 !important;
+}
+#startOverlay .title, #startOverlay h1, #startOverlay .game-title, #startOverlay .logo {
+  font-size:clamp(30px,7vw,38px) !important; line-height:1.18 !important;
+  margin:0 0 2px !important; letter-spacing:.06em !important; font-weight:800 !important;
+  background:linear-gradient(100deg,#ffe7a8,#f6c453 45%,#ff8a72) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  filter:none !important; animation:none !important; text-shadow:none !important;
+}
+#startOverlay .subtitle, #startOverlay .game-subtitle, #startOverlay .sub-zh, #startOverlay .tagline, #startOverlay .kicker {
+  font-size:13.5px !important; color:#ffdca8 !important; margin:0 0 4px !important;
+  letter-spacing:.08em !important; text-transform:none !important;
+}
+#startOverlay .btn, #startOverlay .btn.primary, #startOverlay .big-btn, #startOverlay .primary-btn {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  width:min(220px,100%) !important; min-height:44px !important; margin-top:10px !important;
+  padding:10px 24px !important; border-radius:999px !important;
+  border:1px solid #f6c453 !important;
+  background:linear-gradient(100deg,#d9232e,#e63946) !important;
+  color:#fff3df !important; font-size:15px !important; font-weight:700 !important;
+  letter-spacing:.1em !important; box-shadow:0 8px 26px rgba(217,35,46,.38) !important;
+  text-decoration:none !important;
+}
+#startOverlay .btn.secondary, #startOverlay .btn.ghost {
+  width:min(220px,100%) !important; min-height:40px !important; margin-top:6px !important;
+  border-radius:999px !important; border:1px solid rgba(246,196,83,.4) !important;
+  background:rgba(246,196,83,.06) !important; color:#ffdca8 !important;
+}
+
+#startOverlay .diff-row { display:flex !important; gap:8px !important; justify-content:center !important; width:100% !important; }
+#startOverlay .diff-btn { padding:8px 16px !important; font-size:13px !important; }
+#startOverlay .final-label { font-size:12px !important; color:#ffdca8 !important; margin:4px 0 !important; }
+
+</style>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -217,15 +275,15 @@
   <div id="stage">
     <canvas id="cv"></canvas>
     <div class="hud">
-      <div class="score">SCORE <span id="sc">0</span></div>
+      <div class="score">得分 <span id="sc">0</span></div>
       <div class="combo" id="combo"></div>
-      <div class="bs">BEST <span id="bs">0</span></div>
+      <div class="bs">最高 <span id="bs">0</span></div>
     </div>
     <div class="cheat-badge" id="cheatBadge">✦ 财神模式激活</div>
 
     <!-- 开始界面 -->
     <div class="overlay" id="startOverlay">
-      <div class="title">FIRECRACKER PULSE</div>
+      <div class="title">爆竹脉冲</div>
       <div class="subtitle">爆竹脉冲 · 极速闪躲</div>
       <div class="final-label" style="margin-bottom:10px;">选择难度</div>
       <div class="diff-row">
@@ -243,7 +301,7 @@
 
     <!-- 结束界面 -->
     <div class="overlay hidden" id="endOverlay">
-      <div class="final-label">GAME OVER</div>
+      <div class="final-label">游戏结束</div>
       <div class="final-score" id="finalScore">0</div>
       <div class="final-label" id="newBest" style="color:var(--yellow);display:none;">★ 新纪录 ★</div>
       <button class="big-btn" id="restartBtn" style="margin-top:26px;">再来一局</button>
@@ -252,11 +310,11 @@
 
     <!-- 暂停界面 -->
     <div class="overlay hidden" id="pauseOverlay">
-      <div class="title" style="font-size:clamp(24px,6vw,40px);">PAUSED</div>
+      <div class="title" style="font-size:clamp(24px,6vw,40px);">已暂停</div>
       <button class="big-btn" id="resumeBtn" style="margin-top:20px;">继续</button>
     </div>
   </div>
-  <div class="foot-tip">M · FIRECRACKER PULSE · 2026</div>
+  <div class="foot-tip">新春游乐坊 · 爆竹脉冲</div>
 </div>
 
 <!-- 方向键（移动端） -->
@@ -441,7 +499,7 @@
   function updateHUD(){
     scEl.textContent = Math.floor(score);
     bsEl.textContent = Math.floor(bestScore);
-    if(combo>=2) comboEl.textContent = combo+'x COMBO!';
+    if(combo>=2) comboEl.textContent = '连击 ×'+combo+'！';
     else comboEl.textContent = '';
     cheatBadge.style.display = cheatActive ? 'block' : 'none';
   }

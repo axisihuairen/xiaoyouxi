@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#8f0f1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="年彩流变 FESTIVE FLUX —— 控制彩灯穿越年彩门，切换颜色匹配通行，考验反应与节奏的春节小游戏。">
-<title>FESTIVE FLUX · 年彩流变</title>
+<meta name="description" content="年彩流变 —— 控制彩灯穿越年彩门，切换颜色匹配通行，考验反应与节奏的春节小游戏。">
+<title>年彩流变</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
@@ -133,6 +133,63 @@
 @media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
 
 </style>
+<style id="cny-uniform-card">
+
+#startOverlay {
+position:fixed !important;
+left:50% !important; top:50% !important;
+transform:translate(-50%,-50%) !important;
+width:min(440px, calc(100vw - 28px)) !important;
+min-height:min(420px, calc(100dvh - 28px)) !important;
+max-height:calc(100dvh - 28px) !important;
+box-sizing:border-box !important;
+flex-direction:column !important;
+align-items:center !important;
+justify-content:center !important;
+gap:10px !important;
+padding:24px 28px !important;
+margin:0 !important;
+border-radius:20px !important;
+border:1px solid rgba(246,196,83,.5) !important;
+background:linear-gradient(160deg, rgba(72,15,22,.97), rgba(26,6,10,.98)) !important;
+box-shadow:0 24px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,170,.14) !important;
+text-align:center !important;
+overflow-y:auto !important;
+z-index:9990 !important;
+}
+#startOverlay .title, #startOverlay h1, #startOverlay .game-title, #startOverlay .logo {
+  font-size:clamp(30px,7vw,38px) !important; line-height:1.18 !important;
+  margin:0 0 2px !important; letter-spacing:.06em !important; font-weight:800 !important;
+  background:linear-gradient(100deg,#ffe7a8,#f6c453 45%,#ff8a72) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  filter:none !important; animation:none !important; text-shadow:none !important;
+}
+#startOverlay .subtitle, #startOverlay .game-subtitle, #startOverlay .sub-zh, #startOverlay .tagline, #startOverlay .kicker {
+  font-size:13.5px !important; color:#ffdca8 !important; margin:0 0 4px !important;
+  letter-spacing:.08em !important; text-transform:none !important;
+}
+#startOverlay .btn, #startOverlay .btn.primary, #startOverlay .big-btn, #startOverlay .primary-btn {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  width:min(220px,100%) !important; min-height:44px !important; margin-top:10px !important;
+  padding:10px 24px !important; border-radius:999px !important;
+  border:1px solid #f6c453 !important;
+  background:linear-gradient(100deg,#d9232e,#e63946) !important;
+  color:#fff3df !important; font-size:15px !important; font-weight:700 !important;
+  letter-spacing:.1em !important; box-shadow:0 8px 26px rgba(217,35,46,.38) !important;
+  text-decoration:none !important;
+}
+#startOverlay .btn.secondary, #startOverlay .btn.ghost {
+  width:min(220px,100%) !important; min-height:40px !important; margin-top:6px !important;
+  border-radius:999px !important; border:1px solid rgba(246,196,83,.4) !important;
+  background:rgba(246,196,83,.06) !important; color:#ffdca8 !important;
+}
+
+#startOverlay .desc { font-size:12.5px !important; line-height:1.7 !important; color:#e3c19f !important; margin:4px 0 !important; }
+#startOverlay .keys, #startOverlay .key { font-size:11px !important; color:#ffdca8 !important; }
+#startOverlay .key .k { color:#ffd15c !important; }
+
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -141,12 +198,12 @@
 
   <div class="hud">
     <div class="score-box">
-      <div class="label">Score</div>
+      <div class="label">得分</div>
       <div class="score" id="score">0</div>
     </div>
     <div class="right">
-      <div class="best">BEST <span id="best">0</span></div>
-      <button class="pause-btn" id="pauseBtn" aria-label="pause">❚❚</button>
+      <div class="best">最高 <span id="best">0</span></div>
+      <button class="pause-btn" id="pauseBtn" aria-label="暂停">❚❚</button>
     </div>
   </div>
 
@@ -162,15 +219,15 @@
 
   <!-- 移动端触控按钮 -->
   <div class="touch-controls" id="touchControls">
-    <button class="tc-btn" id="tcLeft" aria-label="left">◀</button>
-    <button class="tc-btn tc-switch" id="tcSwitch" aria-label="switch color">切换颜色</button>
-    <button class="tc-btn" id="tcRight" aria-label="right">▶</button>
+    <button class="tc-btn" id="tcLeft" aria-label="左移">◀</button>
+    <button class="tc-btn tc-switch" id="tcSwitch" aria-label="切换颜色">切换颜色</button>
+    <button class="tc-btn" id="tcRight" aria-label="右移">▶</button>
   </div>
 
   <!-- Start overlay -->
   <div class="overlay" id="startOverlay">
-    <div class="brand">SPRING FESTIVAL</div>
-    <div class="title">FESTIVE FLUX</div>
+    <div class="brand">新春游乐坊</div>
+    <div class="title">年彩流变</div>
     <div class="subtitle">年彩流变</div>
     <div class="sub-zh">让彩灯，穿过同色的门</div>
     <div class="desc">
@@ -188,7 +245,7 @@
 
   <!-- Pause overlay -->
   <div class="overlay hidden" id="pauseOverlay">
-    <div class="brand">PAUSED</div>
+    <div class="brand">已暂停</div>
     <div class="title" style="font-size:clamp(30px,7vw,52px)">已暂停</div>
     <div class="sub-zh">深呼吸，稳住节奏</div>
     <button class="btn" id="resumeBtn">继续游戏</button>
@@ -197,11 +254,11 @@
 
   <!-- End overlay -->
   <div class="overlay hidden" id="endOverlay">
-    <div class="brand">GAME OVER</div>
+    <div class="brand">游戏结束</div>
     <div class="title" style="font-size:clamp(30px,7vw,52px);background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent">灯灭了</div>
     <div class="end-stats">
-      <div class="stat"><div class="n s" id="finalScore">0</div><div class="l">Score</div></div>
-      <div class="stat"><div class="n b" id="finalBest">0</div><div class="l">Best</div></div>
+      <div class="stat"><div class="n s" id="finalScore">0</div><div class="l">得分</div></div>
+      <div class="stat"><div class="n b" id="finalBest">0</div><div class="l">最高</div></div>
     </div>
     <div class="new-best hidden" id="newBest">★ 新纪录！</div>
     <button class="btn" id="restartBtn">再来一次</button>
@@ -560,7 +617,7 @@
     // 背景渐变
     const bg = ctx.createRadialGradient(W/2, H*0.3, 40, W/2, H*0.5, Math.max(W,H)*0.8);
     bg.addColorStop(0, '#2a0c12');
-    bg.addColorStop(0.6, '#060714');
+    bg.addColorStop(0.6, '#1a070a');
     bg.addColorStop(1, '#120406');
     ctx.fillStyle = bg;
     ctx.fillRect(0,0,W,H);

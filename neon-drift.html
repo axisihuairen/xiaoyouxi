@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#8f0f1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>LANTERN DRIFT · 灯海漂流</title>
+<title>灯海漂流</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -620,6 +620,64 @@
 @media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
 
 </style>
+<style id="cny-uniform-card">
+
+#menu {
+position:fixed !important;
+left:50% !important; top:50% !important;
+transform:translate(-50%,-50%) !important;
+width:min(440px, calc(100vw - 28px)) !important;
+min-height:min(420px, calc(100dvh - 28px)) !important;
+max-height:calc(100dvh - 28px) !important;
+box-sizing:border-box !important;
+flex-direction:column !important;
+align-items:center !important;
+justify-content:center !important;
+gap:10px !important;
+padding:24px 28px !important;
+margin:0 !important;
+border-radius:20px !important;
+border:1px solid rgba(246,196,83,.5) !important;
+background:linear-gradient(160deg, rgba(72,15,22,.97), rgba(26,6,10,.98)) !important;
+box-shadow:0 24px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,170,.14) !important;
+text-align:center !important;
+overflow-y:auto !important;
+z-index:9990 !important;
+}
+#menu .title, #menu h1, #menu .game-title, #menu .logo {
+  font-size:clamp(30px,7vw,38px) !important; line-height:1.18 !important;
+  margin:0 0 2px !important; letter-spacing:.06em !important; font-weight:800 !important;
+  background:linear-gradient(100deg,#ffe7a8,#f6c453 45%,#ff8a72) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  filter:none !important; animation:none !important; text-shadow:none !important;
+}
+#menu .subtitle, #menu .game-subtitle, #menu .sub-zh, #menu .tagline, #menu .kicker {
+  font-size:13.5px !important; color:#ffdca8 !important; margin:0 0 4px !important;
+  letter-spacing:.08em !important; text-transform:none !important;
+}
+#menu .btn, #menu .btn.primary, #menu .big-btn, #menu .primary-btn {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  width:min(220px,100%) !important; min-height:44px !important; margin-top:10px !important;
+  padding:10px 24px !important; border-radius:999px !important;
+  border:1px solid #f6c453 !important;
+  background:linear-gradient(100deg,#d9232e,#e63946) !important;
+  color:#fff3df !important; font-size:15px !important; font-weight:700 !important;
+  letter-spacing:.1em !important; box-shadow:0 8px 26px rgba(217,35,46,.38) !important;
+  text-decoration:none !important;
+}
+#menu .btn.secondary, #menu .btn.ghost {
+  width:min(220px,100%) !important; min-height:40px !important; margin-top:6px !important;
+  border-radius:999px !important; border:1px solid rgba(246,196,83,.4) !important;
+  background:rgba(246,196,83,.06) !important; color:#ffdca8 !important;
+}
+
+#menu .corner, #menu .aurora { display:none !important; }
+#menu .brand { width:100% !important; }
+#menu .hints, #menu .best-line { font-size:12px !important; color:#e3c19f !important; margin-top:4px !important; }
+#menu .cheat-tag { font-size:11px !important; }
+
+</style>
 </head>
 <body data-mode="menu">
 <div id="app">
@@ -629,7 +687,7 @@
   <div class="hud" id="hud">
     <div class="hud-top">
       <div class="hud-block">
-        <div class="hud-label">SHIELDS</div>
+        <div class="hud-label">护盾</div>
         <div class="shields" id="shields">
           <span class="shield"></span>
           <span class="shield"></span>
@@ -638,7 +696,7 @@
       </div>
       <div class="hud-center">
         <div class="score" id="score">0</div>
-        <div class="combo" id="combo">COMBO ×1</div>
+        <div class="combo" id="combo">连击 ×1</div>
       </div>
       <div class="hud-actions">
         <button class="icon-btn" id="btnSound" aria-label="声音开关" title="声音">
@@ -658,7 +716,7 @@
       </div>
     </div>
     <div class="hud-bottom">
-      <div class="cheat-badge" id="cheatBadge">CHEAT MODE</div>
+      <div class="cheat-badge" id="cheatBadge">财神模式</div>
       <div class="status-chips" id="statusChips"></div>
     </div>
   </div>
@@ -667,16 +725,16 @@
   <div class="screen" id="menu">
     <div class="aurora a1"></div>
     <div class="aurora a2"></div>
-    <div class="corner tl">SYS.ONLINE</div>
-    <div class="corner tr">60 FPS</div>
-    <div class="corner bl">ARCADE // 001</div>
-    <div class="corner br">FESTIVAL LAB</div>
+    <div class="corner tl">系统在线</div>
+    <div class="corner tr">流畅运行</div>
+    <div class="corner bl">新春游乐 · 壹</div>
+    <div class="corner br">新春工坊</div>
 
     <div class="brand" id="brand">
-      <div class="kicker">SPRING FESTIVAL ARCADE</div>
-      <h1 class="title">LANTERN<br><span class="title-2">DRIFT</span></h1>
+      <div class="kicker">新春游乐坊</div>
+      <h1 class="title">灯海<br><span class="title-2">漂流</span></h1>
       <p class="subtitle">灯海漂流 · 收集福气，躲开星石</p>
-      <div class="cheat-tag" id="cheatTag">CHEAT MODE ON</div>
+      <div class="cheat-tag" id="cheatTag">财神模式 开</div>
     </div>
 
     <button class="btn primary" id="btnStart">
@@ -689,17 +747,17 @@
       <div class="hint"><span class="dot cyan"></span>福气 +分 <span class="dot pink"></span>星石 -护盾</div>
     </div>
 
-    <div class="best-line">BEST <b id="menuBest">0</b></div>
+    <div class="best-line">最高 <b id="menuBest">0</b></div>
   </div>
 
   <!-- Game over -->
   <div class="screen hidden" id="over">
     <div class="card">
-      <div class="card-kicker">SIGNAL LOST</div>
+      <div class="card-kicker">信号中断</div>
       <h2 class="card-title">游戏结束</h2>
       <div class="final-score" id="finalScore">0</div>
-      <div class="record" id="record">NEW RECORD</div>
-      <div class="final-meta">HIGH SCORE <b id="finalBest">0</b></div>
+      <div class="record" id="record">新纪录</div>
+      <div class="final-meta">最高分 <b id="finalBest">0</b></div>
       <div class="card-actions">
         <button class="btn primary" id="btnAgain">再来一局</button>
         <button class="btn ghost" id="btnHome">返回主页</button>
@@ -710,7 +768,7 @@
   <!-- Pause -->
   <div class="screen hidden" id="pause">
     <div class="card compact">
-      <div class="card-kicker">SYSTEM PAUSED</div>
+      <div class="card-kicker">系统暂停</div>
       <h2 class="card-title">已暂停</h2>
       <div class="card-actions">
         <button class="btn primary" id="btnResume">继续游戏</button>
@@ -949,9 +1007,9 @@
     ui.cheatBadge.classList.toggle('show', S.cheat);
     if (on) {
       sfx.cheat();
-      showToast('CHEAT MODE 已激活 · 无敌 + 磁吸');
+      showToast('财神模式 已激活 · 无敌 + 磁吸');
     } else {
-      showToast('CHEAT MODE 已关闭');
+      showToast('财神模式 已关闭');
     }
   }
 
@@ -968,7 +1026,7 @@
       hudLast.score = score;
     }
     if (force || hudLast.mult !== S.multiplier) {
-      ui.combo.textContent = 'COMBO ×' + S.multiplier;
+      ui.combo.textContent = '连击 ×' + S.multiplier;
       ui.combo.classList.toggle('on', S.combo >= 3);
       hudLast.mult = S.multiplier;
     }
