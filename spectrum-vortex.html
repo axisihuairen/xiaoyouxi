@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0a0a1a">
-<title>光谱漩涡 · Spectrum Vortex</title>
+<meta name="theme-color" content="#8f0f1c">
+<title>团圆漩涡 · Reunion Vortex</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { 
     width: 100%; height: 100%; overflow: hidden;
-    background: #0a0a1a;
+    background: #22090e;
     font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    color: #fff;
+    color: #fff4e0;
     touch-action: none;
     user-select: none;
   }
   body {
-    background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0a1a 70%);
+    background: radial-gradient(ellipse at center, #1a0a2e 0%, #22090e 70%);
   }
   #gameCanvas {
     display: block;
@@ -33,30 +33,30 @@
     z-index: 10;
   }
   .hud-box {
-    background: rgba(15, 5, 35, 0.75);
-    border: 1px solid rgba(180, 100, 255, 0.35);
+    background: rgba(70,14,22,0.75);
+    border: 1px solid rgba(230,57,70,0.35);
     border-radius: 12px;
     padding: 8px 16px;
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 20px rgba(150, 80, 255, 0.15);
+    box-shadow: 0 0 20px rgba(230,57,70,0.15);
   }
   .hud-label {
-    font-size: 10px; letter-spacing: 2px; color: #a78bfa; text-transform: uppercase;
+    font-size: 10px; letter-spacing: 2px; color: #e63946; text-transform: uppercase;
   }
   .hud-value {
     font-size: 22px; font-weight: 700;
     text-shadow: 0 0 10px currentColor;
   }
-  #scoreValue { color: #f0abfc; }
-  #comboValue { color: #fbbf24; }
-  #livesValue { color: #f87171; }
+  #scoreValue { color: #ff9aa0; }
+  #comboValue { color: #ffd15c; }
+  #livesValue { color: #e83535; }
 
   /* ===== Overlays ===== */
   .overlay {
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    background: rgba(5, 2, 15, 0.88);
+    background: rgba(5,2,15,0.88);
     backdrop-filter: blur(12px);
     z-index: 100;
     padding: 20px;
@@ -66,7 +66,7 @@
   .game-title {
     font-size: clamp(36px, 8vw, 72px);
     font-weight: 900;
-    background: linear-gradient(135deg, #f472b6, #a78bfa, #60a5fa, #34d399, #fbbf24);
+    background: linear-gradient(135deg, #ff7b85, #e63946, #e63946, #3fd1a5, #ffd15c);
     background-size: 300% 300%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -82,55 +82,55 @@
   }
   .game-subtitle {
     font-size: clamp(12px, 2.5vw, 16px);
-    color: #a78bfa;
+    color: #e63946;
     letter-spacing: 4px;
     text-transform: uppercase;
     margin-bottom: 32px;
   }
 
   .btn {
-    background: linear-gradient(135deg, #7c3aed, #ec4899);
-    color: #fff; border: none;
+    background: linear-gradient(135deg, #b81424, #e63946);
+    color: #fff4e0; border: none;
     padding: 14px 48px;
     font-size: 18px; font-weight: 700;
     border-radius: 50px;
     cursor: pointer;
     letter-spacing: 2px;
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 30px rgba(230,57,70,0.5);
     transition: transform 0.2s, box-shadow 0.2s;
     pointer-events: auto;
   }
-  .btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(168, 85, 247, 0.8); }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(230,57,70,0.8); }
   .btn:active { transform: scale(0.98); }
 
   .instructions {
     margin-top: 28px;
     text-align: center;
-    color: #94a3b8;
+    color: #c9a88f;
     font-size: clamp(12px, 2.5vw, 15px);
     line-height: 1.8;
     max-width: 480px;
   }
-  .instructions strong { color: #e0e7ff; }
+  .instructions strong { color: #fff0d9; }
   .key-hint {
     display: inline-block;
-    background: rgba(167, 139, 250, 0.15);
-    border: 1px solid rgba(167, 139, 250, 0.4);
+    background: rgba(230,57,70,0.15);
+    border: 1px solid rgba(230,57,70,0.4);
     border-radius: 6px;
     padding: 2px 10px;
     margin: 2px;
     font-size: 13px;
-    color: #c4b5fd;
+    color: #ff8a8a;
   }
 
   .final-score {
     font-size: clamp(20px, 4vw, 28px);
-    color: #f0abfc;
+    color: #ff9aa0;
     margin-bottom: 6px;
   }
   .final-best {
     font-size: clamp(14px, 2.5vw, 18px);
-    color: #fbbf24;
+    color: #ffd15c;
     margin-bottom: 24px;
   }
 
@@ -156,7 +156,7 @@
     position: relative;
   }
   .color-btn.active {
-    border-color: #fff;
+    border-color: #fff4e0;
     transform: scale(1.15);
     box-shadow: 0 0 30px currentColor, 0 0 50px currentColor;
   }
@@ -168,11 +168,11 @@
   #cheatIndicator {
     position: absolute;
     top: 80px; right: 18px;
-    background: rgba(251, 191, 36, 0.2);
-    border: 1px solid #fbbf24;
+    background: rgba(251,191,36,0.2);
+    border: 1px solid #ffd15c;
     border-radius: 10px;
     padding: 6px 14px;
-    font-size: 12px; color: #fbbf24;
+    font-size: 12px; color: #ffd15c;
     letter-spacing: 2px;
     z-index: 15;
     display: none;
@@ -207,7 +207,43 @@
     .color-btn { width: 44px; height: 44px; }
     #colorSwitcher { gap: 8px; bottom: 14px; }
   }
+
+/* ===== 新春主题装饰（纯装饰，pointer-events:none，不改变任何玩法与交互） ===== */
+.cny-deco{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cny-ribbon{position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#8f0f1c,#d9232e 18%,#f6c453 50%,#d9232e 82%,#8f0f1c);
+  box-shadow:0 2px 12px rgba(246,196,83,.45)}
+.cny-lantern{position:absolute;top:26%;width:48px;height:82px;transform-origin:50% 0;
+  animation:cnySwing 4.6s ease-in-out infinite alternate;opacity:.92}
+.cny-lantern.l{left:-15px}.cny-lantern.r{right:-15px;animation-delay:-2.3s}
+.cny-lantern svg{width:100%;height:100%;filter:drop-shadow(0 4px 16px rgba(230,57,70,.48))}
+@keyframes cnySwing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cny-petals i{position:absolute;top:-18px;width:7px;height:7px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fff0c0,#f6c453);opacity:0;
+  animation:cnyFall linear infinite}
+.cny-petals i:nth-child(1){left:6%;animation-duration:11s;animation-delay:-2s}
+.cny-petals i:nth-child(2){left:14%;animation-duration:14s;animation-delay:-7s}
+.cny-petals i:nth-child(3){left:23%;animation-duration:12s;animation-delay:-4s}
+.cny-petals i:nth-child(4){left:31%;animation-duration:16s;animation-delay:-11s}
+.cny-petals i:nth-child(5){left:40%;animation-duration:13s;animation-delay:-1s}
+.cny-petals i:nth-child(6){left:49%;animation-duration:15s;animation-delay:-9s}
+.cny-petals i:nth-child(7){left:57%;animation-duration:11.5s;animation-delay:-5s}
+.cny-petals i:nth-child(8){left:65%;animation-duration:14.5s;animation-delay:-12s}
+.cny-petals i:nth-child(9){left:73%;animation-duration:12.5s;animation-delay:-3s}
+.cny-petals i:nth-child(10){left:82%;animation-duration:16.5s;animation-delay:-8s}
+.cny-petals i:nth-child(11){left:90%;animation-duration:13.5s;animation-delay:-6s}
+.cny-petals i:nth-child(12){left:97%;animation-duration:15.5s;animation-delay:-10s}
+@keyframes cnyFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}
+  10%{opacity:.45}
+  88%{opacity:.35}
+  100%{transform:translate3d(34px,105vh,0) rotate(540deg);opacity:0}
+}
+@media(max-width:520px){.cny-lantern{width:36px;height:62px;top:24%}.cny-lantern.l{left:-14px}.cny-lantern.r{right:-14px}}
+@media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
+
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -229,30 +265,30 @@
   </div>
 </div>
 
-<div id="cheatIndicator">★ 作弊模式 ★</div>
+<div id="cheatIndicator">★ 财神模式 ★</div>
 
 <!-- Mobile color switcher -->
 <div id="colorSwitcher"></div>
 
 <!-- Start Screen -->
 <div class="overlay" id="startOverlay">
-  <div class="game-title">光谱漩涡</div>
-  <div class="game-subtitle">SPECTRUM VORTEX</div>
+  <div class="game-title">团圆漩涡</div>
+  <div class="game-subtitle">REUNION VORTEX</div>
   <button class="btn" id="startBtn">开始游戏</button>
   <div class="instructions">
-    <p><strong>玩法：</strong>控制彩色漩涡，吸收<span style="color:#6ee7b7">相同颜色</span>的光点得分！</p>
-    <p>避开<span style="color:#f87171">不同颜色</span>的光点，否则扣分扣生命</p>
+    <p><strong>玩法：</strong>控制团圆漩涡，吸收<span style="color:#3fd1a5">相同颜色</span>的汤圆得分！</p>
+    <p>避开<span style="color:#e83535">不同颜色</span>的汤圆，否则扣分扣生命</p>
     <p style="margin-top:12px">
       <span class="key-hint">鼠标移动</span> 或 <span class="key-hint">触摸拖动</span> 控制漩涡<br>
       <span class="key-hint">1-4</span> / <span class="key-hint">Q W E R</span> 切换颜色
     </p>
-    <p style="margin-top:12px;color:#a78bfa">最高分：<span id="bestScoreDisplay">0</span></p>
+    <p style="margin-top:12px;color:#e63946">最高分：<span id="bestScoreDisplay">0</span></p>
   </div>
 </div>
 
 <!-- Game Over Screen -->
 <div class="overlay hidden" id="gameOverOverlay">
-  <div class="game-title" style="background: linear-gradient(135deg, #f87171, #a78bfa); -webkit-background-clip: text; background-clip: text;">游戏结束</div>
+  <div class="game-title" style="background: linear-gradient(135deg, #e83535, #e63946); -webkit-background-clip: text; background-clip: text;">游戏结束</div>
   <div class="final-score">本局得分：<span id="finalScore">0</span></div>
   <div class="final-best">最高分：<span id="finalBest">0</span></div>
   <button class="btn" id="restartBtn">再来一局</button>
@@ -269,10 +305,10 @@ const ctx = canvas.getContext('2d');
 
 /* ---------- Constants ---------- */
 const COLORS = [
-  { name: 'pink',    hex: '#f472b6', glow: 'rgba(244, 114, 182, ' },
-  { name: 'blue',    hex: '#60a5fa', glow: 'rgba(96, 165, 250, ' },
-  { name: 'green',   hex: '#34d399', glow: 'rgba(52, 211, 153, ' },
-  { name: 'yellow',  hex: '#fbbf24', glow: 'rgba(251, 191, 36, ' },
+  { name: 'pink',    hex: '#ff7b85', glow: 'rgba(255, 123, 133, ' },
+  { name: 'blue',    hex: '#e63946', glow: 'rgba(230, 57, 70, ' },
+  { name: 'green',   hex: '#3fd1a5', glow: 'rgba(63, 209, 165, ' },
+  { name: 'yellow',  hex: '#ffd15c', glow: 'rgba(255, 209, 92, ' },
 ];
 const VORTEX_RADIUS = 45;
 const PARTICLE_RADIUS_MIN = 12;
@@ -371,10 +407,10 @@ function activateCheat() {
   lives = 99;
   document.getElementById('cheatIndicator').classList.add('active');
   document.getElementById('livesValue').textContent = '∞';
-  document.getElementById('livesValue').style.color = '#fbbf24';
+  document.getElementById('livesValue').style.color = '#ffd15c';
   spawnInterval = Math.max(200, spawnInterval);
   // Flash effect
-  flashScreen('#fbbf24');
+  flashScreen('#ffd15c');
   cheatyBuffer = '';
 }
 
@@ -481,8 +517,8 @@ function update(dt) {
         combo = 0;
         score = Math.max(0, score - 5);
         lives--;
-        showCombo(p.x, p.y, '-5', '#f87171');
-        flashScreen('#f87171', 0.3);
+        showCombo(p.x, p.y, '-5', '#e83535');
+        flashScreen('#e83535', 0.3);
         if (lives <= 0) {
           gameOver();
           return;
@@ -519,14 +555,14 @@ function update(dt) {
 /* ---------- Render ---------- */
 function render() {
   // Clear
-  ctx.fillStyle = '#0a0a1a';
+  ctx.fillStyle = '#22090e';
   ctx.fillRect(0, 0, W, H);
 
   // Background radial glow
   const bgGrad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)/2);
-  bgGrad.addColorStop(0, 'rgba(88, 28, 135, 0.25)');
-  bgGrad.addColorStop(0.5, 'rgba(30, 10, 60, 0.1)');
-  bgGrad.addColorStop(1, 'rgba(10, 10, 26, 0)');
+  bgGrad.addColorStop(0, 'rgba(158,53,120,0.25)');
+  bgGrad.addColorStop(0.5, 'rgba(85,14,22,0.1)');
+  bgGrad.addColorStop(1, 'rgba(65,14,22,0)');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
@@ -539,7 +575,7 @@ function render() {
   }
 
   // Grid lines (subtle)
-  ctx.strokeStyle = 'rgba(147, 51, 234, 0.07)';
+  ctx.strokeStyle = 'rgba(230,57,70,0.07)';
   ctx.lineWidth = 1;
   const grid = 60;
   ctx.beginPath();
@@ -628,7 +664,7 @@ function render() {
   // Center core
   ctx.shadowBlur = 30;
   const coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, VORTEX_RADIUS * 0.6);
-  coreGrad.addColorStop(0, '#fff');
+  coreGrad.addColorStop(0, '#fff4e0');
   coreGrad.addColorStop(0.4, c.hex);
   coreGrad.addColorStop(1, c.glow + '0.3)');
   ctx.fillStyle = coreGrad;
@@ -652,7 +688,7 @@ function showCombo(x, y, text, color) {
   setTimeout(() => el.remove(), 1000);
 }
 
-let flashOpacity = 0, flashColor = '#fff';
+let flashOpacity = 0, flashColor = '#fff4e0';
 function flashScreen(color, intensity = 0.3) {
   flashColor = color;
   flashOpacity = intensity;
@@ -693,7 +729,7 @@ function startGame() {
   gameTime = 0;
   cheatMode = false;
   document.getElementById('cheatIndicator').classList.remove('active');
-  document.getElementById('livesValue').style.color = '#f87171';
+  document.getElementById('livesValue').style.color = '#e83535';
   document.getElementById('livesValue').textContent = '♥'.repeat(lives);
   document.getElementById('colorSwitcher').classList.add('visible');
   setColor(0);
@@ -731,5 +767,6 @@ function idleRender() {
 idleRender();
 
 </script>
+<div class="cny-deco" aria-hidden="true"><div class="cny-ribbon"></div><div class="cny-lantern l"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-lantern r"><svg viewBox='0 0 48 82' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='0' x2='24' y2='10' stroke='#f6c453' stroke-width='2'/><rect x='13' y='9' width='22' height='5' rx='2' fill='#f6c453'/><ellipse cx='24' cy='34' rx='19' ry='21' fill='#d9232e' stroke='#f6c453' stroke-width='1.6'/><ellipse cx='24' cy='34' rx='10' ry='21' fill='none' stroke='#ffbc78' stroke-width='1' opacity='.7'/><text x='24' y='40' text-anchor='middle' font-size='14' font-weight='700' fill='#ffe7a8' font-family='serif'>福</text><rect x='13' y='53' width='22' height='5' rx='2' fill='#f6c453'/><line x1='24' y1='58' x2='24' y2='73' stroke='#f6c453' stroke-width='2'/><path d='M20 73h8M21 78h6' stroke='#f6c453' stroke-width='1.5' stroke-linecap='round'/></svg></div><div class="cny-petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </body>
 </html>
