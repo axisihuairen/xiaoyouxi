@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#8f0f1c">
-<meta name="description" content="双灯和鸣 LANTERN CHORD —— 按住外扩、松开内收，让双灯用彩带接住夜空飘落的年音。">
-<title>双灯和鸣 · LANTERN CHORD</title>
+<meta name="description" content="双灯和鸣 —— 按住外扩、松开内收，让双灯用彩带接住夜空飘落的年音。">
+<title>双灯和鸣</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='18' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Crect x='21' y='11' width='22' height='5' rx='2' fill='%23f6c453'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
@@ -139,6 +139,76 @@
 @media(prefers-reduced-motion:reduce){.cny-deco *{animation:none!important}.cny-petals{display:none}}
 
 </style>
+<style id="cny-uniform-card">
+
+#menuScreen .menu-card {
+position:fixed !important;
+left:50% !important; top:50% !important;
+transform:translate(-50%,-50%) !important;
+width:min(440px, calc(100vw - 28px)) !important;
+min-height:min(420px, calc(100dvh - 28px)) !important;
+max-height:calc(100dvh - 28px) !important;
+box-sizing:border-box !important;
+flex-direction:column !important;
+align-items:center !important;
+justify-content:center !important;
+gap:10px !important;
+padding:24px 28px !important;
+margin:0 !important;
+border-radius:20px !important;
+border:1px solid rgba(246,196,83,.5) !important;
+background:linear-gradient(160deg, rgba(72,15,22,.97), rgba(26,6,10,.98)) !important;
+box-shadow:0 24px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,170,.14) !important;
+text-align:center !important;
+overflow-y:auto !important;
+z-index:9990 !important;
+}
+#menuScreen .menu-card .title, #menuScreen .menu-card h1, #menuScreen .menu-card .game-title, #menuScreen .menu-card .logo {
+  font-size:clamp(30px,7vw,38px) !important; line-height:1.18 !important;
+  margin:0 0 2px !important; letter-spacing:.06em !important; font-weight:800 !important;
+  background:linear-gradient(100deg,#ffe7a8,#f6c453 45%,#ff8a72) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  filter:none !important; animation:none !important; text-shadow:none !important;
+}
+#menuScreen .menu-card .subtitle, #menuScreen .menu-card .game-subtitle, #menuScreen .menu-card .sub-zh, #menuScreen .menu-card .tagline, #menuScreen .menu-card .kicker {
+  font-size:13.5px !important; color:#ffdca8 !important; margin:0 0 4px !important;
+  letter-spacing:.08em !important; text-transform:none !important;
+}
+#menuScreen .menu-card .btn, #menuScreen .menu-card .btn.primary, #menuScreen .menu-card .big-btn, #menuScreen .menu-card .primary-btn {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  width:min(220px,100%) !important; min-height:44px !important; margin-top:10px !important;
+  padding:10px 24px !important; border-radius:999px !important;
+  border:1px solid #f6c453 !important;
+  background:linear-gradient(100deg,#d9232e,#e63946) !important;
+  color:#fff3df !important; font-size:15px !important; font-weight:700 !important;
+  letter-spacing:.1em !important; box-shadow:0 8px 26px rgba(217,35,46,.38) !important;
+  text-decoration:none !important;
+}
+#menuScreen .menu-card .btn.secondary, #menuScreen .menu-card .btn.ghost {
+  width:min(220px,100%) !important; min-height:40px !important; margin-top:6px !important;
+  border-radius:999px !important; border:1px solid rgba(246,196,83,.4) !important;
+  background:rgba(246,196,83,.06) !important; color:#ffdca8 !important;
+}
+
+#menuScreen .menu-card { display:flex !important; flex-direction:column !important; }
+#menuScreen .menu-card .intro { width:100% !important; }
+#menuScreen .menu-card::before { display:none !important; }
+#menuScreen .menu-card .intro, #menuScreen .menu-card h1, #menuScreen .menu-card .brand, #menuScreen .menu-card .tagline { text-align:center !important; }
+#menuScreen .menu-card .how {
+  display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:8px !important;
+  width:100% !important; margin:10px 0 0 !important; padding:12px 0 0 !important;
+  border:0 !important; border-top:1px solid rgba(246,196,83,.25) !important; text-align:center !important;
+}
+#menuScreen .how .how-title { display:none !important; }
+#menuScreen .step { display:block !important; margin:0 !important; text-align:center !important; }
+#menuScreen .step-icon { margin:0 auto 6px !important; width:26px !important; height:26px !important; color:#ffd15c !important; }
+#menuScreen .step h2 { font-size:11px !important; }
+#menuScreen .step p { display:none !important; }
+#menuScreen .start-row { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:6px !important; margin-top:10px !important; }
+#menuScreen .best-line { font-size:11px !important; }
+
+</style>
 </head>
 <body data-state="menu">
 <div id="app">
@@ -154,7 +224,7 @@
   </div>
 
   <div class="hud">
-    <div class="score-box"><div class="eyebrow">和鸣值 / SCORE</div><div id="score">0</div></div>
+    <div class="score-box"><div class="eyebrow">和鸣值</div><div id="score">0</div></div>
     <div class="health"><div class="eyebrow">灯芯稳定度</div><div class="health-dots" id="healthDots"><i class="health-dot"></i><i class="health-dot"></i><i class="health-dot"></i></div><div id="multiplier">和鸣 ×1</div></div>
     <div class="run-info"><span id="timer">00:00</span><i></i><span id="phase">乐章 01</span></div>
     <div class="cheat-badge">财神模式 · 自动和鸣</div>
@@ -162,14 +232,14 @@
 
   <div class="play-ui">
     <div class="lane-switch"><span class="lane active" id="laneInner">内轨</span><span class="lane" id="laneOuter">外轨</span></div>
-    <div class="control-hint"><b>按住</b> 屏幕 / <span class="key">SPACE</span> 外扩 · <b>松开</b> 内收</div>
+    <div class="control-hint"><b>按住</b> 屏幕 / <span class="key">空格</span> 外扩 · <b>松开</b> 内收</div>
   </div>
 
   <section class="screen show" id="menuScreen" aria-label="主页面">
     <div class="menu-card">
       <div class="intro">
-        <div class="brand"><span class="brand-mark"></span>A SPRING FESTIVAL RHYTHM GAME</div>
-        <h1>双灯和鸣<span>LANTERN CHORD</span></h1>
+        <div class="brand"><span class="brand-mark"></span>新春节奏小游戏</div>
+        <h1>双灯和鸣<span>新春节奏</span></h1>
         <p class="tagline">两盏灯，一根红的彩带。<strong>接住散落的年音，避开猩红裂隙</strong>，让新春的夜空回荡起喜庆的乐声。</p>
         <div class="start-row">
           <button class="primary-btn" id="startBtn">开始和鸣<svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5l5 5-5 5"/></svg></button>
@@ -186,16 +256,16 @@
   </section>
   <div class="menu-foot" id="menuFoot">
     <button class="text-btn" id="secretBtn" aria-label="打开隐藏指令输入">隐藏指令</button>
-    <button class="text-btn hidden" id="cheatToggle">财神模式 ON</button>
+    <button class="text-btn hidden" id="cheatToggle">财神模式 开</button>
   </div>
   <div class="secret-box hidden" id="secretBox"><input id="secretInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入指令后回车" aria-label="隐藏指令"><button id="secretClose" aria-label="关闭">关闭</button></div>
 
   <section class="screen" id="pauseScreen" aria-label="暂停菜单">
-    <div class="dialog"><div class="overline">INTERLUDE</div><h2>让花灯歇一会</h2><p class="sub">当前的回声已为你保留。</p><button class="primary-btn" id="resumeBtn">继续共鸣</button><button class="secondary-btn" id="restartPauseBtn">重新开始</button><button class="secondary-btn" id="homePauseBtn">返回主页面</button></div>
+    <div class="dialog"><div class="overline">中场休息</div><h2>让花灯歇一会</h2><p class="sub">当前的回声已为你保留。</p><button class="primary-btn" id="resumeBtn">继续和鸣</button><button class="secondary-btn" id="restartPauseBtn">重新开始</button><button class="secondary-btn" id="homePauseBtn">返回主菜单</button></div>
   </section>
 
   <section class="screen" id="endScreen" aria-label="游戏结算">
-    <div class="dialog"><div class="overline">THE ECHO REMAINS</div><h2>余音绕梁</h2><div class="final-score" id="finalScore">0</div><div id="newBest" class="hidden">新的最佳和鸣</div><div class="result-grid"><div><b id="finalNotes">0</b><span>接住音符</span></div><div><b id="finalCombo">0</b><span>最长连击</span></div><div><b id="finalTime">0:00</b><span>共鸣时长</span></div></div><button class="primary-btn" id="restartBtn">再奏一次</button><button class="secondary-btn" id="homeBtn">返回主页面</button></div>
+    <div class="dialog"><div class="overline">余音绕梁</div><h2>余音绕梁</h2><div class="final-score" id="finalScore">0</div><div id="newBest" class="hidden">新的最佳和鸣</div><div class="result-grid"><div><b id="finalNotes">0</b><span>接住音符</span></div><div><b id="finalCombo">0</b><span>最长连击</span></div><div><b id="finalTime">0:00</b><span>共鸣时长</span></div></div><button class="primary-btn" id="restartBtn">再奏一次</button><button class="secondary-btn" id="homeBtn">返回主菜单</button></div>
   </section>
   <div class="toast" id="toast" role="status"></div>
 </div>
@@ -245,7 +315,7 @@
     const value=cheatActive?cheatBest:best;$('menuBest').textContent=value.toLocaleString();
     document.body.classList.toggle('cheat-on',cheatActive);
     $('cheatToggle').classList.toggle('hidden',!cheatUnlocked);
-    $('cheatToggle').textContent='财神模式 '+(cheatActive?'ON':'OFF');
+    $('cheatToggle').textContent='财神模式 '+(cheatActive?'开':'关');
   }
   function updateHUD(){
     $('score').textContent=score.toLocaleString();$('timer').textContent=fmtTime(elapsed);
