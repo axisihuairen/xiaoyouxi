@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#8f0f1c" />
+<meta name="description" content="福运消消 —— 新春益智三消小游戏，滑动交换福牌，点燃烟花与聚宝盆，手机与电脑即点即玩。" />
+<title>福运消消 · FORTUNE MATCH</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='%23d9232e' stroke='%23f6c453' stroke-width='3'/%3E%3Cpath d='M14 22h36' stroke='%23f6c453' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='20' font-weight='700' fill='%23ffe7a8' font-family='serif'%3E福%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--bg:#180609;--ink:#fff3df;--muted:#e3c19f;--gold:#ffd15c;--red:#d9232e;--line:rgba(255,209,92,.18);
+--font:ui-sans-serif,system-ui,-apple-system,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(120% 85% at 50% -10%,#5c1420 0%,#240a10 48%,#140507 100%) fixed;touch-action:manipulation}
+.ribbon{position:fixed;top:0;left:0;right:0;height:5px;z-index:5;background:linear-gradient(90deg,#8f0f1c,#d9232e 18%,#f6c453 50%,#d9232e 82%,#8f0f1c);box-shadow:0 2px 12px rgba(246,196,83,.45)}
+.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;opacity:.35;animation:float 20s ease-in-out infinite alternate}
+.b1{width:55vmax;height:55vmax;left:-22vmax;top:-20vmax;background:#b81424}
+.b2{width:48vmax;height:48vmax;right:-20vmax;bottom:-24vmax;background:#e08a2e;animation-delay:-9s}
+.b3{width:36vmax;height:36vmax;left:55%;top:40%;background:#3fd1a5;opacity:.12;animation-delay:-14s}
+@keyframes float{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(4vmax,-3vmax,0) scale(1.08)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,209,92,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,209,92,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(75% 65% at 50% 40%,#000 10%,transparent 80%)}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:clamp(26px,5vw,44px) clamp(14px,4vw,24px) 36px}
+.hero{text-align:center;margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(65,14,22,.6);font-size:11px;font-weight:600;letter-spacing:.18em;color:#d9b38e}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+#title{margin:12px 0 6px;font-size:clamp(30px,7.5vw,46px);line-height:1.15;font-weight:800;letter-spacing:.02em;
+background:linear-gradient(100deg,#ffd15c,#ffb84d 42%,#ff6b7a);-webkit-background-clip:text;background-clip:text;color:transparent;
+display:inline-block;position:relative;user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:none;padding:2px 12px;border-radius:14px}
+#title.holding{filter:drop-shadow(0 0 16px rgba(255,209,92,.7))}
+#title::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:3px;border-radius:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:0}
+#title.holding::after{opacity:1;animation:hold 1.2s linear forwards}
+@keyframes hold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:14px 0 10px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(71,14,22,.85),rgba(52,11,18,.9));box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat .lbl{font-size:10px;letter-spacing:.14em;color:#d9b38e;text-transform:uppercase}
+.stat .val{font-size:clamp(17px,4.5vw,22px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat.center{text-align:center}.stat.right{text-align:right}
+.stat .val small{font-size:12px;font-weight:600;color:var(--muted)}
+#time.low{color:#ff6b7a;animation:pulse .7s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.progress{height:7px;border-radius:9px;background:rgba(255,243,223,.1);overflow:hidden;margin-bottom:12px;border:1px solid rgba(255,209,92,.12)}
+.progress i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#e63946,#ffd15c);box-shadow:0 0 14px rgba(255,209,92,.55);transition:width .35s ease}
+.boardwrap{position:relative;width:min(100%,460px);margin:0 auto;padding:10px;border-radius:24px;border:1px solid rgba(255,209,92,.28);
+background:linear-gradient(160deg,rgba(92,20,32,.92),rgba(40,8,14,.96));box-shadow:0 22px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,243,223,.12)}
+body.cheat .boardwrap{border-color:rgba(255,209,92,.9);box-shadow:0 0 38px rgba(255,209,92,.35),0 22px 60px rgba(0,0,0,.5)}
+canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;border-radius:16px;cursor:pointer}
+.cheatbar{display:none;align-items:center;justify-content:space-between;gap:8px;margin:10px auto 0;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,209,92,.55);
+background:linear-gradient(90deg,rgba(143,15,28,.9),rgba(217,35,46,.55));font-size:12px;font-weight:700;color:#ffe7a8}
+body.cheat .cheatbar{display:flex}
+.cheatbar .tag{display:inline-flex;align-items:center;gap:6px}
+.cheatbar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;color:#4a0810;background:linear-gradient(135deg,#ffe7a8,#ffd15c);box-shadow:0 3px 12px rgba(255,209,92,.35)}
+.cheatbar button:active{transform:scale(.96)}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 0;max-width:460px}
+.btn{flex:1 1 100px;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);
+background:linear-gradient(180deg,rgba(78,17,27,.9),rgba(52,11,18,.95));color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,border-color .2s,background .2s}
+.btn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn .n{font-size:10px;opacity:.75;font-weight:600}
+.btn.primary{border-color:rgba(255,209,92,.55);background:linear-gradient(135deg,#d9232e,#a71120);color:#ffe7a8}
+.tip{margin:14px auto 0;max-width:460px;text-align:center;color:#cfa989;font-size:11.5px;line-height:1.75}
+.tip code{background:rgba(255,209,92,.12);border:1px solid rgba(255,209,92,.25);border-radius:5px;padding:1px 5px;color:#ffe7a8;font-family:ui-monospace,monospace}
+.back{display:inline-block;margin:12px auto 0;color:#e3c19f;font-size:12px;text-decoration:none;border-bottom:1px solid rgba(255,209,92,.3);padding-bottom:2px}
+.center{text-align:center}
+.overlay{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;padding:18px;border-radius:24px;background:rgba(18,4,8,.82);backdrop-filter:blur(8px)}
+.overlay.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel{width:100%;max-width:320px;text-align:center;padding:24px 20px;border-radius:20px;border:1px solid rgba(255,209,92,.4);
+background:linear-gradient(170deg,#5a1420,#2a0810);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.panel .ico{font-size:38px;line-height:1;margin-bottom:10px;font-weight:800;color:#ffd15c;font-family:serif;text-shadow:0 0 22px rgba(255,209,92,.5)}
+.panel h3{margin:0 0 8px;font-size:22px;color:#ffd15c}
+.panel p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.7}
+.panel .btn{width:100%;flex:1 1 auto}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-18px);z-index:9;pointer-events:none;opacity:0;
+padding:9px 18px;border-radius:999px;border:1px solid rgba(255,209,92,.55);background:rgba(94,16,28,.95);color:#ffe7a8;
+font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:400px){.wrap{padding-left:10px;padding-right:10px}.hud{padding:10px 11px}.boardwrap{padding:7px}.btn{min-height:42px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="scene" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="grid"></div></div>
+<div class="toast" id="toast"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge"><span class="dot"></span>新春益智 · 福牌消除</div>
+    <div><h1 id="title" title="按住不放可触发隐藏彩蛋">福运消消</h1></div>
+    <p>交换相邻福牌，三连即消；凑出四连点燃烟花，五连召唤聚宝盆！</p>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><span class="lbl">关卡</span><span class="val" id="level">1</span></div>
+    <div class="stat center"><span class="lbl">福气值 / 目标</span><span class="val"><span id="score">0</span> <small>/ <span id="target">800</span></small></span></div>
+    <div class="stat right"><span class="lbl">倒计时</span><span class="val" id="time">75</span></div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <div class="boardwrap">
+    <canvas id="board" aria-label="福运消消棋盘"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="panel">
+        <div class="ico" id="ovIco">福</div>
+        <h3 id="ovTitle">福运消消</h3>
+        <p id="ovText">点击或滑动交换相邻福牌，连成三个及以上即可消除得分。限时达成目标即可进入下一关！</p>
+        <button class="btn primary" id="ovBtn">开始接福</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cheatbar"><span class="tag">★ 福神护体 · 无限时间 · 得分 ×5</span><button id="godBtn">福神降临</button></div>
+
+  <div class="controls">
+    <button class="btn" id="hintBtn">✦ 福签提示 <span class="n" id="hintN">3</span></button>
+    <button class="btn" id="shuffleBtn">⇄ 洗牌 <span class="n" id="shuffleN">1</span></button>
+    <button class="btn primary" id="restartBtn">↻ 重新开始</button>
+  </div>
+
+  <p class="tip">玩法：点击两块相邻福牌，或按住向上下左右滑动；四连生成清行/清列烟花，五连生成 3×3 聚宝盆。<br />隐藏彩蛋：电脑依次键入 <code>axisihuairen</code> · 手机长按上方标题 1.2 秒开启 / 关闭作弊模式。</p>
+  <div class="center"><a class="back" href="./index.html">← 返回新春游乐坊</a></div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const canvas = $('board'), ctx = canvas.getContext('2d');
+  const N = 7, TYPES = 6, SECRET = 'axisihuairen';
+  const COLORS = ['#e63946','#ffd15c','#ff8a5b','#3fd1a5','#c792ea','#5ec8ff'];
+  const NAMES  = ['红包','元宝','灯笼','铜钱','烟花','锦鲤'];
+  let W = 0, cell = 0, dpr = 1;
+  let grid = [], phase = 'ready', level = 1, score = 0, target = 800, time = 75;
+  let combo = 0, cheat = false, busy = false, hintLeft = 3, shuffleLeft = 1;
+  let sel = null, hintPair = null, hintTimer = 0;
+  let particles = [], floats = [], ripple = [], lastTs = 0, shake = 0, clock = 0;
+
+  const key = (r,c) => r + ',' + c;
+  const inB = (r,c) => r >= 0 && r < N && c >= 0 && c < N;
+  const rand = n => Math.floor(Math.random() * n);
+
+  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(()=>t.classList.remove('show'), 1900); }
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(240, rect.width); cell = W / N;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(W * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function newTile(t){ return { t: t === undefined ? rand(TYPES) : t, sp: null, off: 0, scale: 1 }; }
+
+  function findMatches(g){
+    const hits = new Map(); // key -> {len, dir}
+    for (let r = 0; r < N; r++){
+      let c = 0;
+      while (c < N){
+        let e = c + 1;
+        while (e < N && g[r][e] && g[r][c] && g[r][e].t === g[r][c].t) e++;
+        const len = e - c;
+        if (len >= 3) for (let k = c; k < e; k++) hits.set(key(r,k), {len, dir:'row'});
+        c = e;
+      }
+    }
+    for (let c = 0; c < N; c++){
+      let r = 0;
+      while (r < N){
+        let e = r + 1;
+        while (e < N && g[e][c] && g[r][c] && g[e][c].t === g[r][c].t) e++;
+        const len = e - r;
+        if (len >= 3) for (let k = r; k < e; k++){
+          const kk = key(k,c), old = hits.get(kk);
+          hits.set(kk, {len: Math.max(len, old ? old.len : 0), dir: old ? 'both' : 'col'});
+        }
+        r = e;
+      }
+    }
+    return hits;
+  }
+  function swapCopy(g, a, b){
+    const h = g[a.r][a.c]; g[a.r][a.c] = g[b.r][b.c]; g[b.r][b.c] = h;
+  }
+  function wouldMatch(g, a, b){
+    swapCopy(g, a, b);
+    const ok = findMatches(g).size > 0 || (g[a.r][a.c].sp && g[a.r][a.c].sp === 'bomb') || (g[b.r][b.c].sp && g[b.r][b.c].sp === 'bomb');
+    swapCopy(g, a, b);
+    return ok;
+  }
+  function bestMove(){
+    let best = null, bestScore = -1;
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++){
+      for (const [dr,dc] of [[0,1],[1,0]]){
+        const a = {r,c}, b = {r:r+dr,c:c+dc};
+        if (!inB(b.r,b.c)) continue;
+        swapCopy(grid, a, b);
+        const m = findMatches(grid);
+        let val = m.size * 10;
+        if (grid[a.r][a.c].sp === 'bomb' || grid[b.r][b.c].sp === 'bomb') val += 60;
+        for (const info of m.values()) if (info.len >= 5) val += 40; else if (info.len === 4) val += 20;
+        swapCopy(grid, a, b);
+        if (val > 0 && val > bestScore){ bestScore = val; best = [a,b]; }
+      }
+    }
+    return best;
+  }
+  function fillFresh(){
+    grid = Array.from({length:N}, ()=>Array(N).fill(null));
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++){
+      let t;
+      do { t = rand(TYPES); }
+      while ((c >= 2 && grid[r][c-1].t === t && grid[r][c-2].t === t) ||
+             (r >= 2 && grid[r-1][c].t === t && grid[r-2][c].t === t));
+      grid[r][c] = newTile(t);
+    }
+    if (!bestMove()) fillFresh();
+  }
+  function shuffleBoard(auto){
+    let tries = 0;
+    do {
+      const flat = grid.flat();
+      for (let i = flat.length - 1; i > 0; i--){ const j = rand(i+1); [flat[i],flat[j]] = [flat[j],flat[i]]; }
+      let k = 0; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) grid[r][c] = flat[k++];
+      tries++;
+    } while ((findMatches(grid).size > 0 || !bestMove()) && tries < 60);
+    if (findMatches(grid).size > 0 || !bestMove()) fillFresh();
+    ripple.push({x:W/2, y:W/2, r:0, max:W*.75, color:'#ffd15c'});
+    toast(auto ? '无路可走，福气自动洗牌！' : '福牌已重新洗过～');
+    if (!auto) shuffleLeft--;
+    updateHUD();
+  }
+  function burst(r,c,color,count){
+    const x = (c+.5)*cell, y = (r+.5)*cell;
+    for (let i = 0; i < count; i++){
+      const ang = Math.random()*Math.PI*2, spd = 1.2 + Math.random()*3.6;
+      particles.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd - 1,life:1,color,size:2+Math.random()*3});
+    }
+    ripple.push({x,y,r:cell*.2,max:cell*1.35,color});
+  }
+  function floatText(txt,x,y,color,size){
+    floats.push({txt,x,y,vy:-.9,life:1,color,size:size||18});
+  }
+  function expandSpecials(set){
+    const q = [...set];
+    while (q.length){
+      const k = q.pop(), [r,c] = k.split(',').map(Number), sp = grid[r][c] && grid[r][c].sp;
+      if (!sp) continue;
+      const add = (rr,cc) => { if (inB(rr,cc) && !set.has(key(rr,cc))){ set.add(key(rr,cc)); q.push(key(rr,cc)); } };
+      if (sp === 'row') { for (let i = 0; i < N; i++) add(r,i); burst(r,c,'#ffd15c',14); }
+      else if (sp === 'col') { for (let i = 0; i < N; i++) add(i,c); burst(r,c,'#ff8a5b',14); }
+      else if (sp === 'bomb') { for (let dr=-1;dr<=1;dr++) for (let dc=-1;dc<=1;dc++) add(r+dr,c+dc); burst(r,c,'#c792ea',20); }
+    }
+  }
+  function settle(dest, specials){
+    for (let c = 0; c < N; c++){
+      let write = N - 1;
+      for (let r = N - 1; r >= 0; r--){
+        if (dest[r][c]){
+          const tile = dest[r][c];
+          if (write !== r){ tile.off = (r - write); } // 下落动画偏移（负数=从上方来）
+          dest[write][c] = tile;
+          if (write !== r) dest[r][c] = null;
+          write--;
+        }
+      }
+      for (let r = write; r >= 0; r--) dest[r][c] = newTile();
+    }
+    for (const [k,sp] of specials){ const [r,c] = k.split(',').map(Number); if (dest[r][c]) dest[r][c].sp = sp; }
+  }
+  async function resolve(a, b){
+    busy = true; sel = null; hintPair = null;
+    let chain = 0;
+    while (true){
+      const hits = findMatches(grid);
+      if (!hits.size) break;
+      chain++;
+      const mult = cheat ? 5 : 1;
+      const gain = Math.round(hits.size * 20 * (1 + (chain-1)*.5) * mult);
+      score += gain;
+      const spec = new Map();
+      for (const [k, info] of hits){
+        if (info.len >= 5 || spec.get(k) === 'bomb') spec.set(k, 'bomb');
+        else if (info.len === 4) spec.set(k, info.dir === 'col' ? 'col' : 'row');
+      }
+      // 玩家交换点优先承载特殊块
+      let target = null;
+      if (a && b){ for (const p of [b,a]) if (spec.has(key(p.r,p.c))) target = p; }
+      if (spec.size && target){
+        const tk = key(target.r,target.c), chosen = spec.get(tk);
+        spec.clear(); spec.set(tk, chosen);
+      } else if (spec.size){ const first = spec.keys().next().value; const chosen = spec.get(first); spec.clear(); spec.set(first, chosen); }
+      const clear = new Set(hits.keys());
+      expandSpecials(clear);
+      for (const k of clear){
+        const [r,c] = k.split(',').map(Number);
+        burst(r,c,COLORS[grid[r][c].t],5);
+        grid[r][c] = null;
+      }
+      const cx = (a ? a.c + (b ? b.c : a.c) : N-1)/2 * cell + cell/2;
+      const cy = (a ? a.r + (b ? b.r : a.r) : N-1)/2 * cell + cell/2;
+      floatText('+' + gain + (chain>1 ? ' 连击×'+chain : ''), cx, cy, chain>1 ? '#ff8a5b' : '#ffe7a8', chain>1 ? 22 : 19);
+      shake = Math.min(8, 3 + chain * 1.5);
+      settle(grid, spec);
+      updateHUD();
+      await sleep(240);
+      a = null; b = null;
+      if (score >= target){ levelClear(); busy = false; return; }
+    }
+    combo = chain;
+    if (!bestMove()) await sleep(260), shuffleBoard(true);
+    busy = false;
+    updateHUD();
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  function levelClear(){
+    phase = 'levelup';
+    const bonus = cheat ? 0 : Math.round(time * 10);
+    score += bonus;
+    updateHUD();
+    showOverlay('旺', '第 ' + level + ' 关接福成功！',
+      (bonus ? '时间奖励 +' + bonus + ' 福气值。<br />' : '') + '下一关目标 ' + Math.round(target * 1.45) + '，准备好了吗？',
+      '进入第 ' + (level+1) + ' 关', () => {
+        level++; target = Math.round(target * 1.45); time = Math.min(90, 75 + level * 5);
+        hintLeft = 3; shuffleLeft = 1; phase = 'playing'; hideOverlay(); updateHUD();
+        toast('第 ' + level + ' 关开始，加油！');
+      });
+  }
+  function gameOver(){
+    phase = 'over';
+    showOverlay('吉', '时间到啦！', '本局到达第 ' + level + ' 关，累计 ' + score + ' 福气值。<br />再来一局，试试连出五连聚宝盆！', '再玩一次', startGame);
+  }
+  function showOverlay(ico, title, text, btn, fn){
+    $('ovIco').textContent = ico; $('ovTitle').textContent = title; $('ovText').innerHTML = text;
+    const b = $('ovBtn'); b.textContent = btn; b.onclick = fn;
+    $('overlay').classList.add('show');
+  }
+  function hideOverlay(){ $('overlay').classList.remove('show'); }
+  function updateHUD(){
+    $('level').textContent = level; $('score').textContent = score; $('target').textContent = target;
+    $('time').textContent = cheat ? '∞' : Math.max(0, Math.ceil(time));
+    $('time').classList.toggle('low', !cheat && time <= 15 && phase === 'playing');
+    $('bar').style.width = Math.min(100, score / target * 100) + '%';
+    $('hintN').textContent = hintLeft; $('shuffleN').textContent = shuffleLeft;
+    $('hintBtn').disabled = hintLeft <= 0 || phase !== 'playing' || busy;
+    $('shuffleBtn').disabled = shuffleLeft <= 0 || phase !== 'playing' || busy;
+  }
+  function startGame(){
+    level = 1; score = 0; target = 800; time = 75; combo = 0;
+    hintLeft = 3; shuffleLeft = 1; busy = false; sel = null; hintPair = null;
+    particles = []; floats = []; ripple = [];
+    fillFresh(); phase = 'playing'; hideOverlay(); updateHUD();
+    toast('开工！交换相邻福牌凑三连～');
+  }
+  function toggleCheat(force){
+    cheat = typeof force === 'boolean' ? force : !cheat;
+    document.body.classList.toggle('cheat', cheat);
+    updateHUD();
+    toast(cheat ? '★ 作弊模式已开启：无限时间 · 得分 ×5 · 福神降临' : '✕ 作弊模式已关闭');
+    if (cheat) showHint(true);
+  }
+  function showHint(free){
+    if (phase !== 'playing' || busy) return;
+    const m = bestMove();
+    if (!m) return;
+    hintPair = m; hintTimer = free ? 6 : 3;
+    if (!free){ hintLeft--; updateHUD(); toast('福签指路：高亮处可连消！'); }
+  }
+
+  /* ---------- 输入：点击 + 滑动 ---------- */
+  let downCell = null, downPos = null, dragged = false;
+  function cellAt(ev){
+    const rect = canvas.getBoundingClientRect();
+    const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+    if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return null;
+    return { r: Math.floor(y / cell), c: Math.floor(x / cell) };
+  }
+  async function attempt(a, b){
+    if (busy || phase !== 'playing' || !inB(a.r,a.c) || !inB(b.r,b.c)) return;
+    if (!wouldMatch(grid, a, b)){
+      shake = 5; toast('这一手凑不成三连哦～'); sel = null; return;
+    }
+    busy = true; sel = null; hintPair = null;
+    swapCopy(grid, a, b);
+    await sleep(150);
+    await resolve(a, b);
+  }
+  canvas.addEventListener('pointerdown', ev => {
+    if (phase !== 'playing' || busy) return;
+    canvas.setPointerCapture(ev.pointerId);
+    downCell = cellAt(ev); downPos = {x:ev.clientX,y:ev.clientY}; dragged = false;
+  });
+  canvas.addEventListener('pointermove', ev => {
+    if (!downCell || !downPos || dragged || busy || phase !== 'playing') return;
+    const dx = ev.clientX - downPos.x, dy = ev.clientY - downPos.y;
+    if (Math.hypot(dx,dy) < Math.max(16, cell * .32)) return;
+    const b = Math.abs(dx) > Math.abs(dy) ? {r:downCell.r, c:downCell.c + (dx>0?1:-1)} : {r:downCell.r + (dy>0?1:-1), c:downCell.c};
+    if (inB(b.r,b.c)){ dragged = true; attempt(downCell, b); }
+  });
+  canvas.addEventListener('pointerup', ev => {
+    if (!downCell || dragged) { downCell = null; downPos = null; return; }
+    const p = cellAt(ev);
+    if (p && inB(p.r,p.c)){
+      if (!sel) sel = p;
+      else if (sel.r === p.r && sel.c === p.c) sel = null;
+      else if (Math.abs(sel.r-p.r) + Math.abs(sel.c-p.c) === 1) attempt(sel, p);
+      else sel = p;
+    }
+    downCell = null; downPos = null;
+  });
+  canvas.addEventListener('pointercancel', ()=>{ downCell=null; downPos=null; });
+
+  /* ---------- 作弊码：键盘 + 手机长按标题 ---------- */
+  let buf = '';
+  window.addEventListener('keydown', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const ch = ev.key.toLowerCase();
+    if (!/^[a-z]$/.test(ch)) return;
+    buf = (buf + ch).slice(-SECRET.length);
+    if (buf === SECRET){ buf = ''; toggleCheat(); }
+  });
+  const title = $('title');
+  let holdTimer = null, holdStart = null;
+  function cancelHold(){ clearTimeout(holdTimer); holdTimer = null; holdStart = null; title.classList.remove('holding'); }
+  title.addEventListener('pointerdown', ev => {
+    holdStart = {x:ev.clientX,y:ev.clientY};
+    title.classList.add('holding');
+    holdTimer = setTimeout(() => {
+      title.classList.remove('holding'); holdTimer = null;
+      if (navigator.vibrate) navigator.vibrate(40);
+      toggleCheat();
+    }, 1200);
+  });
+  title.addEventListener('pointermove', ev => {
+    if (holdStart && Math.hypot(ev.clientX-holdStart.x, ev.clientY-holdStart.y) > 14) cancelHold();
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(e => title.addEventListener(e, cancelHold));
+  title.addEventListener('contextmenu', ev => ev.preventDefault());
+
+  /* ---------- 按钮 ---------- */
+  $('hintBtn').onclick = () => showHint(false);
+  $('shuffleBtn').onclick = () => { if (phase === 'playing' && !busy && shuffleLeft > 0) shuffleBoard(false); };
+  $('restartBtn').onclick = startGame;
+  $('godBtn').onclick = async () => {
+    if (!cheat || phase !== 'playing' || busy) return;
+    const m = bestMove();
+    if (m){ await attempt(m[0], m[1]); }
+    else shuffleBoard(true);
+    if (phase === 'playing'){ score += 120; updateHUD(); floatText('+120 福神赐福', W/2, W/2, '#ffd15c', 22); }
+    if (score >= target && phase === 'playing') levelClear();
+  };
+
+  /* ---------- 绘制 ---------- */
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function drawIcon(t, x, y, s){
+    const cx = x + s/2, cy = y + s/2, u = s * .5;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+    if (t === 0){ // 红包
+      const g = ctx.createLinearGradient(cx-u*.7, cy-u*.9, cx+u*.7, cy+u*.9);
+      g.addColorStop(0,'#ff5a67'); g.addColorStop(1,'#c8102e');
+      ctx.fillStyle = g; roundRect(cx-u*.72,cy-u*.92,u*1.44,u*1.84,u*.18); ctx.fill();
+      ctx.shadowColor='transparent';
+      ctx.strokeStyle='#ffd15c'; ctx.lineWidth=Math.max(1.5,s*.035); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx-u*.72,cy-u*.42); ctx.quadraticCurveTo(cx,cy-u*.02,cx+u*.72,cy-u*.42);
+      ctx.fillStyle='rgba(255,209,92,.28)'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#ffe7a8'; ctx.font='700 '+Math.round(s*.42)+'px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('福',cx,cy+u*.24);
+    } else if (t === 1){ // 金元宝
+      const g = ctx.createLinearGradient(cx,cy-u, cx,cy+u);
+      g.addColorStop(0,'#fff0b0'); g.addColorStop(.55,'#ffd15c'); g.addColorStop(1,'#d98b1e');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.moveTo(cx-u*.85,cy+u*.42);
+      ctx.quadraticCurveTo(cx-u*.9,cy-u*.18,cx-u*.5,cy-u*.3);
+      ctx.quadraticCurveTo(cx,cy-u*.05,cx+u*.5,cy-u*.3);
+      ctx.quadraticCurveTo(cx+u*.9,cy-u*.18,cx+u*.85,cy+u*.42);
+      ctx.quadraticCurveTo(cx,cy+u*.78,cx-u*.85,cy+u*.42); ctx.closePath(); ctx.fill();
+      ctx.shadowColor='transparent'; ctx.strokeStyle='#fff3c4'; ctx.lineWidth=s*.03; ctx.stroke();
+      ctx.fillStyle='#fff6cf'; ctx.beginPath(); ctx.ellipse(cx,cy-u*.35,u*.42,u*.26,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#c98216'; ctx.lineWidth=s*.025; ctx.stroke();
+    } else if (t === 2){ // 灯笼
+      ctx.strokeStyle='#ffd15c'; ctx.lineWidth=s*.04;
+      ctx.beginPath(); ctx.moveTo(cx,cy-u*.95); ctx.lineTo(cx,cy-u*.7); ctx.stroke();
+      ctx.fillStyle='#ffd15c'; ctx.fillRect(cx-u*.42,cy-u*.76,u*.84,u*.15);
+      const g = ctx.createRadialGradient(cx-u*.2,cy-u*.2,s*.05,cx,cy,u*.85);
+      g.addColorStop(0,'#ffb07c'); g.addColorStop(.65,'#ff704d'); g.addColorStop(1,'#d6362e');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(cx,cy-u*.02,u*.72,u*.66,0,0,Math.PI*2); ctx.fill();
+      ctx.shadowColor='transparent'; ctx.strokeStyle='rgba(255,231,168,.65)'; ctx.lineWidth=s*.025; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx-u*.32,cy-u*.6); ctx.quadraticCurveTo(cx-u*.48,cy,cx-u*.32,cy+u*.56);
+      ctx.moveTo(cx+u*.32,cy-u*.6); ctx.quadraticCurveTo(cx+u*.48,cy,cx+u*.32,cy+u*.56); ctx.stroke();
+      ctx.fillStyle='#ffd15c'; ctx.fillRect(cx-u*.42,cy+u*.58,u*.84,u*.14);
+      ctx.beginPath(); ctx.moveTo(cx,cy+u*.72); ctx.lineTo(cx,cy+u*.95); ctx.stroke();
+    } else if (t === 3){ // 翡翠铜钱
+      const g = ctx.createLinearGradient(cx-u,cy-u,cx+u,cy+u);
+      g.addColorStop(0,'#8df5cd'); g.addColorStop(1,'#1f9e7a');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,u*.82,0,Math.PI*2); ctx.fill();
+      ctx.shadowColor='transparent'; ctx.strokeStyle='#e6fff3'; ctx.lineWidth=s*.035; ctx.stroke();
+      ctx.fillStyle='rgba(24,6,9,.75)'; ctx.fillRect(cx-u*.3,cy-u*.3,u*.6,u*.6);
+      ctx.strokeStyle='#d9fff0'; ctx.lineWidth=s*.025; ctx.strokeRect(cx-u*.3,cy-u*.3,u*.6,u*.6);
+      ctx.strokeStyle='rgba(255,255,255,.45)'; ctx.lineWidth=s*.02;
+      ctx.beginPath(); ctx.arc(cx,cy,u*.56,-2.4,-1.2); ctx.stroke();
+    } else if (t === 4){ // 紫金烟花
+      const g = ctx.createRadialGradient(cx,cy,s*.04,cx,cy,u*.9);
+      g.addColorStop(0,'#fff0ff'); g.addColorStop(.35,'#e3a8ff'); g.addColorStop(1,'#9b4fd6');
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      for (let i = 0; i < 16; i++){
+        const ang = i * Math.PI / 8, rr = i % 2 === 0 ? u*.92 : u*.38;
+        const px = cx + Math.cos(ang)*rr, py = cy + Math.sin(ang)*rr;
+        i ? ctx.lineTo(px,py) : ctx.moveTo(px,py);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.shadowColor='transparent'; ctx.fillStyle='#ffd15c'; ctx.beginPath(); ctx.arc(cx,cy,u*.2,0,Math.PI*2); ctx.fill();
+    } else { // 锦鲤
+      const g = ctx.createLinearGradient(cx-u,cy-u,cx+u,cy+u);
+      g.addColorStop(0,'#b8f0ff'); g.addColorStop(.5,'#5ec8ff'); g.addColorStop(1,'#2b7fd4');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.moveTo(cx-u*.78,cy);
+      ctx.quadraticCurveTo(cx-u*.25,cy-u*.68,cx+u*.42,cy-u*.3);
+      ctx.quadraticCurveTo(cx+u*.72,cy-u*.12,cx+u*.88,cy-u*.45);
+      ctx.lineTo(cx+u*.78,cy); ctx.lineTo(cx+u*.88,cy+u*.45);
+      ctx.quadraticCurveTo(cx+u*.72,cy+u*.12,cx+u*.42,cy+u*.3);
+      ctx.quadraticCurveTo(cx-u*.25,cy+u*.68,cx-u*.78,cy); ctx.closePath(); ctx.fill();
+      ctx.shadowColor='transparent'; ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=s*.025; ctx.stroke();
+      ctx.fillStyle='#13283f'; ctx.beginPath(); ctx.arc(cx-u*.45,cy-u*.12,u*.1,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(cx+u*.05,cy-u*.12,u*.16,0,Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawSpecial(sp, x, y, s){
+    ctx.save();
+    if (sp === 'bomb'){
+      ctx.strokeStyle='#ffe7a8'; ctx.lineWidth=Math.max(2,s*.055);
+      ctx.beginPath(); ctx.arc(x+s/2,y+s/2,s*.4,0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle='#c792ea'; ctx.lineWidth=Math.max(1.5,s*.035);
+      ctx.setLineDash([s*.08,s*.07]); ctx.beginPath(); ctx.arc(x+s/2,y+s/2,s*.46,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    } else {
+      ctx.strokeStyle='#fff0b8'; ctx.lineWidth=Math.max(2,s*.06); ctx.lineCap='round';
+      const cx=x+s/2, cy=y+s/2;
+      if (sp === 'row'){ ctx.beginPath(); ctx.moveTo(cx-s*.3,cy); ctx.lineTo(cx+s*.3,cy); ctx.moveTo(cx+s*.18,cy-s*.11); ctx.lineTo(cx+s*.3,cy); ctx.lineTo(cx+s*.18,cy+s*.11); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.moveTo(cx,cy-s*.3); ctx.lineTo(cx,cy+s*.3); ctx.moveTo(cx-s*.11,cy+s*.18); ctx.lineTo(cx,cy+s*.3); ctx.lineTo(cx+s*.11,cy+s*.18); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  function render(ts){
+    const dt = Math.min(.05, (ts - lastTs)/1000 || .016); lastTs = ts; clock += dt;
+    ctx.clearRect(0,0,W,W);
+    if (shake > .1){ ctx.save(); ctx.translate((Math.random()-.5)*shake, (Math.random()-.5)*shake); shake *= .85; }
+    const pad = 2, gap = Math.max(3, cell*.055), s = cell - gap - pad;
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++){
+      const x = c*cell + gap/2 + pad/2, y = r*cell + gap/2 + pad/2;
+      const isSel = sel && sel.r === r && sel.c === c;
+      const isHint = hintPair && hintPair.some(p => p.r === r && p.c === c);
+      ctx.fillStyle = isSel ? 'rgba(255,209,92,.28)' : isHint ? 'rgba(255,209,92,'+(.12+.08*Math.sin(clock*7))+')' : 'rgba(255,243,223,.055)';
+      roundRect(x,y,s,s,s*.22); ctx.fill();
+      ctx.strokeStyle = isSel ? '#ffd15c' : isHint ? 'rgba(255,209,92,.8)' : 'rgba(255,209,92,.11)';
+      ctx.lineWidth = isSel || isHint ? 2 : 1; ctx.stroke();
+      const tile = grid[r][c];
+      if (tile){
+        if (tile.off) tile.off = Math.max(0, tile.off - dt * 14);
+        const ty = y - tile.off * (cell - gap);
+        ctx.save(); if (tile.off > 0) ctx.beginPath(), ctx.rect(x-2,0,s+4,W), ctx.clip();
+        drawIcon(tile.t, x+s*.08, ty+s*.08, s*.84);
+        if (tile.sp) drawSpecial(tile.sp, x, ty, s);
+        ctx.restore();
+      }
+    }
+    for (const p of particles){
+      p.x += p.vx; p.y += p.vy; p.vy += .12; p.life -= dt*1.8;
+      if (p.life > 0){ ctx.globalAlpha = Math.min(1,p.life); ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    for (const rp of ripple){
+      rp.r += (rp.max - rp.r) * Math.min(1, dt*7);
+      ctx.strokeStyle = rp.color; ctx.globalAlpha = Math.max(0, .55 - rp.r/rp.max*.5);
+      ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(rp.x,rp.y,rp.r,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    for (const f of floats){
+      f.y += f.vy; f.life -= dt*1.1;
+      if (f.life > 0){ ctx.globalAlpha = Math.min(1,f.life*1.4); ctx.fillStyle = f.color;
+        ctx.font = '800 '+f.size+'px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textAlign = 'center'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=6;
+        ctx.fillText(f.txt,f.x,f.y); ctx.shadowBlur=0; }
+    }
+    ctx.globalAlpha = 1;
+    if (shake > .1) ctx.restore();
+    particles = particles.filter(p => p.life > 0);
+    floats = floats.filter(f => f.life > 0);
+    ripple = ripple.filter(rp => rp.r < rp.max - 2);
+    if (hintTimer > 0){ hintTimer -= dt; if (hintTimer <= 0 && !cheat) hintPair = null; }
+    if (phase === 'playing' && !cheat && !busy){
+      time -= dt;
+      if (time <= 0){ time = 0; gameOver(); }
+      $('time').textContent = Math.ceil(time);
+      $('time').classList.toggle('low', time <= 15);
+    }
+    requestAnimationFrame(render);
+  }
+  // 供自动化测试读取的只读状态接口
+  window.__fortune = {
+    get state(){ return {phase,level,score,target,time,cheat,busy,hintLeft,shuffleLeft,bestMove:bestMove()}; },
+    get grid(){ return grid.map(row => row.map(t => t ? {t:t.t,sp:t.sp} : null)); }
+  };
+  window.addEventListener('resize', resize);
+  resize(); fillFresh(); updateHUD();
+  showOverlay('🧧','福运消消','点击或滑动交换相邻福牌，三连即消；四连点燃烟花清行/清列，五连召唤聚宝盆炸开 3×3。限时达成目标即可进阶！','开始接福',startGame);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
