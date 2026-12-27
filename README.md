@@ -10,4 +10,6 @@
 - [霓虹跃迁 · NEON LEAP](./neon-leap.html) —— 弹跳攀爬无尽高塔，收集光球、躲避尖刺，键盘 / 鼠标 / 触屏均可玩
 - [弦星回响 · ORBITAL CHORD](./orbital-chord.html) —— 按住外扩、松开内收，让双星用光束接住音符并躲开猩红裂隙
 
+- [福运消消 · FORTUNE MATCH](./fortune-match.html) —— 新春益智三消，滑动交换福牌，四连烟花、五连聚宝盆，限时闯关
+
 > 🔓 所有游戏共用同一个隐藏作弊码：在游戏主页依次键入 `axisihuairen` 开启作弊模式（无敌 + 自动吸附 / 高分）
