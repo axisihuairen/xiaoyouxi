@@ -13,3 +13,5 @@
 - [福运消消 · FORTUNE MATCH](./fortune-match.html) —— 新春益智三消，滑动交换福牌，四连烟花、五连聚宝盆，限时闯关
 
 > 🔓 所有游戏共用同一个隐藏作弊码：在游戏主页依次键入 `axisihuairen` 开启作弊模式（无敌 + 自动吸附 / 高分）
+
+> 🌐 在线试玩（GitHub Pages）：<https://axisihuairen.github.io/xiaoyouxi/>
