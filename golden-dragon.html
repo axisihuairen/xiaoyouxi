@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#8f0f1c" />
+<meta name="description" content="金龙戏珠 —— 新春舞龙纳福小游戏，驾驭金龙吞食福珠与元宝、灵巧避开爆竹，手机与电脑即点即玩。" />
+<title>金龙戏珠 · GOLDEN DRAGON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f0f1c'/%3E%3Cpath d='M12 40q12-18 28-10 8 4 12-8-2 16-14 18-14 2-26 0z' fill='%23ffd15c' stroke='%23fff0b0' stroke-width='2'/%3E%3Ccircle cx='46' cy='20' r='7' fill='%23d9232e' stroke='%23ffd15c' stroke-width='2.5'/%3E%3C/svg%3E" />
+<style>
+:root{--bg:#180609;--ink:#fff3df;--muted:#e3c19f;--gold:#ffd15c;--red:#d9232e;--line:rgba(255,209,92,.18);
+--font:ui-sans-serif,system-ui,-apple-system,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(120% 85% at 50% -10%,#5c1420 0%,#240a10 48%,#140507 100%) fixed;touch-action:manipulation}
+.ribbon{position:fixed;top:0;left:0;right:0;height:5px;z-index:5;background:linear-gradient(90deg,#8f0f1c,#d9232e 18%,#f6c453 50%,#d9232e 82%,#8f0f1c);box-shadow:0 2px 12px rgba(246,196,83,.45)}
+.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;opacity:.35;animation:float 20s ease-in-out infinite alternate}
+.b1{width:55vmax;height:55vmax;left:-22vmax;top:-20vmax;background:#b81424}
+.b2{width:48vmax;height:48vmax;right:-20vmax;bottom:-24vmax;background:#e08a2e;animation-delay:-9s}
+.b3{width:36vmax;height:36vmax;left:55%;top:40%;background:#3fd1a5;opacity:.12;animation-delay:-14s}
+@keyframes float{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(4vmax,-3vmax,0) scale(1.08)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,209,92,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,209,92,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(75% 65% at 50% 40%,#000 10%,transparent 80%)}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:clamp(24px,5vw,42px) clamp(14px,4vw,24px) 36px}
+.hero{text-align:center;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(65,14,22,.6);font-size:11px;font-weight:600;letter-spacing:.18em;color:#d9b38e}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+#title{margin:12px 0 6px;font-size:clamp(30px,7.5vw,46px);line-height:1.15;font-weight:800;letter-spacing:.02em;
+background:linear-gradient(100deg,#ffd15c,#ffb84d 42%,#ff6b7a);-webkit-background-clip:text;background-clip:text;color:transparent;
+display:inline-block;position:relative;user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:none;padding:2px 12px;border-radius:14px}
+#title.holding{filter:drop-shadow(0 0 16px rgba(255,209,92,.7))}
+#title::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:3px;border-radius:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:0}
+#title.holding::after{opacity:1;animation:hold 1.2s linear forwards}
+@keyframes hold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;margin:14px 0 10px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(71,14,22,.85),rgba(52,11,18,.9));box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat .lbl{font-size:10px;letter-spacing:.14em;color:#d9b38e;text-transform:uppercase}
+.stat .val{font-size:clamp(17px,4.5vw,22px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat.center{text-align:center}.stat.right{text-align:right}
+.stat .val small{font-size:12px;font-weight:600;color:var(--muted)}
+#lives{letter-spacing:2px;color:#ff6b7a;font-size:17px}
+.progress{height:7px;border-radius:9px;background:rgba(255,243,223,.1);overflow:hidden;margin-bottom:12px;border:1px solid rgba(255,209,92,.12)}
+.progress i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#e63946,#ffd15c);box-shadow:0 0 14px rgba(255,209,92,.55);transition:width .3s ease}
+.boardwrap{position:relative;width:min(100%,480px);margin:0 auto;padding:10px;border-radius:24px;border:1px solid rgba(255,209,92,.28);
+background:linear-gradient(160deg,rgba(92,20,32,.92),rgba(40,8,14,.96));box-shadow:0 22px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,243,223,.12)}
+body.cheat .boardwrap{border-color:rgba(255,209,92,.9);box-shadow:0 0 38px rgba(255,209,92,.35),0 22px 60px rgba(0,0,0,.5)}
+canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;border-radius:16px}
+.cheatbar{display:none;align-items:center;justify-content:space-between;gap:8px;margin:10px auto 0;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,209,92,.55);
+background:linear-gradient(90deg,rgba(143,15,28,.9),rgba(217,35,46,.55));font-size:12px;font-weight:700;color:#ffe7a8}
+body.cheat .cheatbar{display:flex}
+.cheatbar .tag{display:inline-flex;align-items:center;gap:6px}
+.cheatbar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;color:#4a0810;background:linear-gradient(135deg,#ffe7a8,#ffd15c);box-shadow:0 3px 12px rgba(255,209,92,.35)}
+.cheatbar button:active{transform:scale(.96)}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 0;max-width:480px}
+.btn{flex:1 1 100px;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);
+background:linear-gradient(180deg,rgba(78,17,27,.9),rgba(52,11,18,.95));color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,border-color .2s,background .2s}
+.btn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.primary{border-color:rgba(255,209,92,.55);background:linear-gradient(135deg,#d9232e,#a71120);color:#ffe7a8}
+.pad{display:none;margin:14px auto 0;width:196px;grid-template-columns:repeat(3,1fr);gap:8px;touch-action:none}
+.pad button{height:52px;border-radius:14px;border:1px solid rgba(255,209,92,.28);
+background:linear-gradient(180deg,rgba(86,19,30,.9),rgba(52,11,18,.95));color:#ffe7a8;font-size:20px;font-weight:800;cursor:pointer;touch-action:none;
+box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.pad button:active,.pad button.active{background:linear-gradient(135deg,#d9232e,#a71120);border-color:var(--gold);transform:scale(.95)}
+.pad .empty{visibility:hidden}
+.tip{margin:14px auto 0;max-width:480px;text-align:center;color:#cfa989;font-size:11.5px;line-height:1.75}
+.tip code{background:rgba(255,209,92,.12);border:1px solid rgba(255,209,92,.25);border-radius:5px;padding:1px 5px;color:#ffe7a8;font-family:ui-monospace,monospace}
+.back{display:inline-block;margin:12px auto 0;color:#e3c19f;font-size:12px;text-decoration:none;border-bottom:1px solid rgba(255,209,92,.3);padding-bottom:2px}
+.center{text-align:center}
+.overlay{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;padding:18px;border-radius:24px;background:rgba(18,4,8,.82);backdrop-filter:blur(8px)}
+.overlay.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel{width:100%;max-width:330px;text-align:center;padding:24px 20px;border-radius:20px;border:1px solid rgba(255,209,92,.4);
+background:linear-gradient(170deg,#5a1420,#2a0810);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.panel .ico{font-size:38px;line-height:1;margin-bottom:10px;font-weight:800;color:#ffd15c;font-family:serif;text-shadow:0 0 22px rgba(255,209,92,.5)}
+.panel h3{margin:0 0 8px;font-size:22px;color:#ffd15c}
+.panel p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.7}
+.panel .btn{width:100%;flex:1 1 auto}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-18px);z-index:9;pointer-events:none;opacity:0;
+padding:9px 18px;border-radius:999px;border:1px solid rgba(255,209,92,.55);background:rgba(94,16,28,.95);color:#ffe7a8;
+font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px),(pointer:coarse){.pad{display:grid}}
+@media(max-width:400px){.wrap{padding-left:10px;padding-right:10px}.hud{padding:10px 11px}.boardwrap{padding:7px}.btn{min-height:42px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="scene" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="grid"></div></div>
+<div class="toast" id="toast"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge"><span class="dot"></span>新春舞龙 · 纳福接珠</div>
+    <div><h1 id="title" title="按住不放可触发隐藏彩蛋">金龙戏珠</h1></div>
+    <p>驾驭金龙吞福珠、抢元宝，灵巧绕开爆竹，舞出满堂年味！</p>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><span class="lbl">福气分</span><span class="val" id="score">0</span></div>
+    <div class="stat center"><span class="lbl">福珠 <span id="pearls">0</span>/20</span><span class="val" id="len">3</span><small> 节</small></div>
+    <div class="stat right"><span class="lbl">龙息</span><span class="val" id="lives">♥♥♥</span></div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <div class="boardwrap">
+    <canvas id="board" aria-label="金龙戏珠棋盘"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="panel">
+        <div class="ico" id="ovIco">龙</div>
+        <h3 id="ovTitle">金龙戏珠</h3>
+        <p id="ovText">方向键 / WASD 或滑动操控金龙，吞下红光福珠与金元宝变长加分，避开爆竹；集齐 20 颗福珠即「金龙献瑞」！</p>
+        <button class="btn primary" id="ovBtn">起舞迎春</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cheatbar"><span class="tag">★ 龙神护体 · 穿墙无敌 · 得分 ×2</span><button id="godBtn">福珠引路</button></div>
+
+  <div class="controls">
+    <button class="btn" id="pauseBtn">⏸ 暂停</button>
+    <button class="btn primary" id="restartBtn">↻ 重新开始</button>
+  </div>
+
+  <div class="pad" id="pad" aria-label="触屏方向键">
+    <span class="empty"></span><button data-dir="up" aria-label="上">▲</button><span class="empty"></span>
+    <button data-dir="left" aria-label="左">◀</button><button data-dir="down" aria-label="下">▼</button><button data-dir="right" aria-label="右">▶</button>
+  </div>
+
+  <p class="tip">玩法：方向键 / WASD 或在棋盘上滑动转向；手机也可用下方十字键。撞墙、撞自身或碰爆竹会损失一条龙息，共 3 条。<br />隐藏彩蛋：电脑依次键入 <code>axisihuairen</code> · 手机长按上方标题 1.2 秒开启 / 关闭作弊模式。</p>
+  <div class="center"><a class="back" href="./index.html">← 返回新春游乐坊</a></div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const canvas = $('board'), ctx = canvas.getContext('2d');
+  const N = 18, SECRET = 'axisihuairen', GOAL = 20;
+  const DIRS = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
+  let W = 0, cell = 0, dpr = 1;
+  let dragon = [], dir = {x:1,y:0}, queue = [], bombs = [], pearl = null, ingot = null;
+  let phase = 'ready', score = 0, best = 0, pearls = 0, lives = 3, cheat = false;
+  let stepMs = 155, acc = 0, lastTs = 0, clock = 0, safe = 0, ingotTimer = 0, won = false;
+  let particles = [], floats = [], shake = 0, flash = 0;
+
+  try { best = Number(localStorage.getItem('golden-dragon-best')) || 0; } catch(_) {}
+  const key = p => p.x + ',' + p.y;
+  const inside = p => p.x >= 0 && p.x < N && p.y >= 0 && p.y < N;
+  const eq = (a,b) => a && b && a.x === b.x && a.y === b.y;
+
+  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(()=>t.classList.remove('show'), 1900); }
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(240, rect.width); cell = W / N;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(W * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function occupied(){
+    const set = new Set(dragon.map(key));
+    bombs.forEach(b => set.add(key(b)));
+    if (pearl) set.add(key(pearl));
+    if (ingot) set.add(key(ingot));
+    return set;
+  }
+  function emptyCell(){
+    const used = occupied();
+    const free = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!used.has(x+','+y)) free.push({x,y});
+    return free.length ? free[Math.floor(Math.random() * free.length)] : null;
+  }
+  function spawnPearl(){ pearl = emptyCell(); }
+  function spawnIngot(){ ingot = emptyCell(); ingotTimer = 9; }
+  function spawnBombs(){
+    bombs = [];
+    let guard = 0;
+    while (bombs.length < 4 && guard++ < 200){
+      const p = emptyCell();
+      if (!p) break;
+      // 不要紧贴龙头，给玩家起步空间
+      if (dragon.length && Math.abs(p.x - dragon[0].x) + Math.abs(p.y - dragon[0].y) < 3) continue;
+      bombs.push(p);
+    }
+  }
+  function resetDragon(){
+    const cx = Math.floor(N/2), cy = Math.floor(N/2);
+    dragon = [{x:cx,y:cy},{x:cx-1,y:cy},{x:cx-2,y:cy}];
+    dir = {x:1,y:0}; queue = []; acc = 0; safe = 1.2;
+    spawnBombs(); spawnPearl();
+  }
+  function updateHUD(){
+    $('score').textContent = score; $('pearls').textContent = pearls; $('len').textContent = dragon.length;
+    $('lives').textContent = cheat ? '∞' : (lives > 0 ? '♥'.repeat(lives) + '♡'.repeat(3-lives) : '♡♡♡');
+    $('bar').style.width = Math.min(100, pearls / GOAL * 100) + '%';
+    $('pauseBtn').textContent = phase === 'playing' ? '⏸ 暂停' : phase === 'paused' ? '▶ 继续' : '⏸ 暂停';
+  }
+  function burst(x, y, color, count){
+    const px = (x+.5)*cell, py = (y+.5)*cell;
+    for (let i = 0; i < count; i++){
+      const a = Math.random()*Math.PI*2, sp = 1 + Math.random()*3.4;
+      particles.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,color,size:2+Math.random()*2.8});
+    }
+  }
+  function floatText(txt, x, y, color, size){
+    floats.push({txt,x:(x+.5)*cell,y:(y+.5)*cell,vy:-.8,life:1,color,size:size||17});
+  }
+  function showOverlay(ico, title, text, btn, fn){
+    $('ovIco').textContent = ico; $('ovTitle').textContent = title; $('ovText').innerHTML = text;
+    const b = $('ovBtn'); b.textContent = btn; b.onclick = fn;
+    $('overlay').classList.add('show');
+  }
+  function hideOverlay(){ $('overlay').classList.remove('show'); }
+  function blurFocus(){
+    if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+  }
+  function startGame(){
+    blurFocus();
+    score = 0; pearls = 0; lives = 3; won = false; ingot = null; ingotTimer = 6;
+    particles = []; floats = []; flash = 0; shake = 0;
+    stepMs = 155; resetDragon(); phase = 'playing'; hideOverlay(); updateHUD();
+    toast('金龙起舞！吞福珠、抢元宝、躲爆竹～');
+  }
+  function pauseToggle(){
+    blurFocus();
+    if (phase === 'playing'){ phase = 'paused'; updateHUD(); toast('已暂停，按空格或点击继续'); }
+    else if (phase === 'paused'){ phase = 'playing'; updateHUD(); }
+  }
+  function gameOver(){
+    phase = 'over';
+    if (score > best){ best = score; try { localStorage.setItem('golden-dragon-best', String(best)); } catch(_) {} }
+    showOverlay('福', '龙息耗尽', '这一局舞出 ' + score + ' 福气分、吞下 ' + pearls + ' 颗福珠（最高 ' + best + ' 分）。<br />再试一次，把金龙舞得更长！', '再舞一局', startGame);
+  }
+  function winGame(){
+    won = true; phase = 'won';
+    if (score > best){ best = score; try { localStorage.setItem('golden-dragon-best', String(best)); } catch(_) {} }
+    showOverlay('瑞', '金龙献瑞！', '集齐 20 颗福珠，满堂生辉！当前 ' + score + ' 福气分。<br />可以继续无尽舞龙，挑战更高分。', '继续舞龙', () => {
+      phase = 'playing'; hideOverlay(); toast('无尽模式开启，继续接福！');
+    });
+  }
+  function turn(d){
+    if (!DIRS[d]) return;
+    const nd = DIRS[d];
+    // 不允许 180° 掉头；队列最多缓存 2 个转向，防止连按自撞
+    const ref = queue.length ? queue[queue.length-1] : dir;
+    if (nd.x === -ref.x && nd.y === -ref.y) return;
+    if (nd.x === ref.x && nd.y === ref.y) return;
+    if (queue.length < 2) queue.push(nd);
+  }
+  function hit(){ // 碰撞：扣龙息并重整阵型
+    lives--; flash = 1; shake = 10;
+    burst(dragon[0].x, dragon[0].y, '#ff6b7a', 18);
+    floatText(lives > 0 ? '龙息 -1' : '龙息耗尽', dragon[0].x, dragon[0].y, '#ff8a9a', 20);
+    if (lives <= 0){ updateHUD(); gameOver(); return; }
+    resetDragon(); updateHUD();
+    toast('碰到了！剩余 ' + lives + ' 条龙息，稳住阵脚～');
+  }
+  function step(){
+    if (queue.length) dir = queue.shift();
+    let nx = dragon[0].x + dir.x, ny = dragon[0].y + dir.y;
+    if (!inside({x:nx,y:ny})){
+      if (cheat){ nx = (nx + N) % N; ny = (ny + N) % N; }
+      else { hit(); return; }
+    }
+    const head = {x:nx,y:ny};
+    const eatPearl = eq(head, pearl), eatIngot = eq(head, ingot);
+    const grow = eatPearl || eatIngot;
+    // 尾格在本步会空出，除非正在进食
+    const body = grow ? dragon : dragon.slice(0, -1);
+    if (!cheat && safe <= 0 && body.some(s => eq(s, head))){ hit(); return; }
+    const bomb = bombs.find(b => eq(b, head));
+    if (!cheat && safe <= 0 && bomb){ hit(); return; }
+
+    dragon.unshift(head);
+    if (!grow) dragon.pop();
+    const mult = cheat ? 2 : 1;
+    if (eatPearl){
+      pearls++; score += 10 * mult;
+      burst(nx, ny, '#ff6b7a', 14); floatText('+' + (10*mult) + ' 福', nx, ny, '#ffe7a8');
+      stepMs = Math.max(96, 155 - Math.floor(score / 70) * 6);
+      spawnPearl();
+      if (ingot && eq(ingot, pearl)) spawnIngot();
+      if (pearls >= GOAL && !won){ winGame(); }
+    }
+    if (eatIngot){
+      score += 30 * mult;
+      burst(nx, ny, '#ffd15c', 22); floatText('+' + (30*mult) + ' 元宝！', nx, ny, '#ffd15c', 20);
+      ingot = null; ingotTimer = 0;
+    }
+    updateHUD();
+  }
+  function toggleCheat(force){
+    cheat = typeof force === 'boolean' ? force : !cheat;
+    document.body.classList.toggle('cheat', cheat);
+    if (cheat){ safe = Math.max(safe, 1); if (!ingot) spawnIngot(); }
+    updateHUD();
+    toast(cheat ? '★ 作弊模式已开启：穿墙无敌 · 得分 ×2 · 元宝常驻' : '✕ 作弊模式已关闭');
+  }
+
+  /* ---------- 输入：键盘 + 滑动 + 虚拟方向键 ---------- */
+  const KEYMAP = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right', w:'up', s:'down', a:'left', d:'right' };
+  let buf = '';
+  window.addEventListener('keydown', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const ch = ev.key.toLowerCase();
+    if (/^[a-z]$/.test(ch)){
+      buf = (buf + ch).slice(-SECRET.length);
+      if (buf === SECRET){ buf = ''; toggleCheat(); return; }
+      // 正在输入隐藏彩蛋序列时，不把字母当作游戏快捷键（避免 'r' 误重开、'a'/'s' 误转向）
+      if (buf.length > 1 && SECRET.startsWith(buf)) return;
+    }
+    if (ch === ' '){ ev.preventDefault(); if (phase === 'playing' || phase === 'paused') pauseToggle(); return; }
+    if (ch === 'r'){ startGame(); return; }
+    const d = KEYMAP[ev.key] || KEYMAP[ch];
+    if (d){
+      ev.preventDefault();
+      if (ev.key.startsWith('Arrow') && (phase === 'ready' || phase === 'over' || phase === 'won')) startGame();
+      turn(d);
+    }
+  });
+  let touchStart = null;
+  canvas.addEventListener('pointerdown', ev => {
+    canvas.setPointerCapture(ev.pointerId);
+    touchStart = {x:ev.clientX, y:ev.clientY};
+  });
+  canvas.addEventListener('pointerup', ev => {
+    if (!touchStart) return;
+    const dx = ev.clientX - touchStart.x, dy = ev.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.hypot(dx, dy) < 18) return;
+    const d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    if (phase === 'ready' || phase === 'over' || phase === 'won') startGame();
+    turn(d);
+  });
+  canvas.addEventListener('pointercancel', ()=>{ touchStart = null; });
+  $('pad').addEventListener('pointerdown', ev => {
+    const b = ev.target.closest('button[data-dir]');
+    if (!b) return;
+    ev.preventDefault();
+    b.classList.add('active'); setTimeout(()=>b.classList.remove('active'), 140);
+    if (phase === 'ready' || phase === 'over' || phase === 'won') startGame();
+    turn(b.dataset.dir);
+  });
+
+  /* ---------- 作弊码：手机长按标题 1.2 秒 ---------- */
+  const title = $('title');
+  let holdTimer = null, holdStart = null;
+  function cancelHold(){ clearTimeout(holdTimer); holdTimer = null; holdStart = null; title.classList.remove('holding'); }
+  title.addEventListener('pointerdown', ev => {
+    holdStart = {x:ev.clientX, y:ev.clientY};
+    title.classList.add('holding');
+    holdTimer = setTimeout(() => {
+      title.classList.remove('holding'); holdTimer = null;
+      if (navigator.vibrate) navigator.vibrate(40);
+      toggleCheat();
+    }, 1200);
+  });
+  title.addEventListener('pointermove', ev => {
+    if (holdStart && Math.hypot(ev.clientX-holdStart.x, ev.clientY-holdStart.y) > 14) cancelHold();
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(e => title.addEventListener(e, cancelHold));
+  title.addEventListener('contextmenu', ev => ev.preventDefault());
+
+  /* ---------- 按钮 ---------- */
+  $('pauseBtn').onclick = () => { if (phase === 'playing' || phase === 'paused') pauseToggle(); };
+  $('restartBtn').onclick = startGame;
+  $('godBtn').onclick = () => {
+    if (!cheat || phase !== 'playing') return;
+    score += 50; burst(dragon[0].x, dragon[0].y, '#ffd15c', 14);
+    floatText('+50 龙神赐福', dragon[0].x, dragon[0].y, '#ffd15c', 18);
+    if (!ingot) spawnIngot();
+    updateHUD();
+  };
+
+  /* ---------- 绘制 ---------- */
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function drawPearl(x,y,t){
+    const cx = (x+.5)*cell, cy = (y+.5)*cell, pulse = 1 + .09*Math.sin(t*6);
+    const r = cell*.34*pulse;
+    ctx.save();
+    const g = ctx.createRadialGradient(cx-r*.3,cy-r*.35,r*.1,cx,cy,r*1.5);
+    g.addColorStop(0,'#fff2d0'); g.addColorStop(.4,'#ff7b7b'); g.addColorStop(1,'rgba(217,35,46,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,r*1.5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#ffd15c'; ctx.lineWidth = Math.max(1.2,cell*.055); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(cx-r*.3,cy-r*.32,r*.22,0,Math.PI*2); ctx.fill();
+    if (cheat){
+      ctx.strokeStyle = 'rgba(255,209,92,'+(.35+.3*Math.sin(t*8))+')';
+      ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(cx,cy,r*1.7,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawIngot(x,y,t){
+    const cx = (x+.5)*cell, cy = (y+.5)*cell, u = cell*.42, bob = Math.sin(t*5)*cell*.05;
+    ctx.save(); ctx.translate(0,bob);
+    const glow = ctx.createRadialGradient(cx,cy,2,cx,cy,u*1.7);
+    glow.addColorStop(0,'rgba(255,209,92,.5)'); glow.addColorStop(1,'rgba(255,209,92,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx,cy,u*1.7,0,Math.PI*2); ctx.fill();
+    const g = ctx.createLinearGradient(cx,cy-u,cx,cy+u);
+    g.addColorStop(0,'#fff0b0'); g.addColorStop(.55,'#ffd15c'); g.addColorStop(1,'#d98b1e');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(cx-u,cy+u*.45);
+    ctx.quadraticCurveTo(cx-u*1.05,cy-u*.2,cx-u*.55,cy-u*.34);
+    ctx.quadraticCurveTo(cx,cy-u*.05,cx+u*.55,cy-u*.34);
+    ctx.quadraticCurveTo(cx+u*1.05,cy-u*.2,cx+u,cy+u*.45);
+    ctx.quadraticCurveTo(cx,cy+u*.85,cx-u,cy+u*.45); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#fff3c4'; ctx.lineWidth=Math.max(1,cell*.028); ctx.stroke();
+    ctx.fillStyle='#fff6cf'; ctx.beginPath(); ctx.ellipse(cx,cy-u*.38,u*.45,u*.25,0,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function drawBomb(x,y,t){
+    const cx = (x+.5)*cell, cy = (y+.5)*cell, u = cell*.34;
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(cx,cy+u*.85,u*.9,u*.22,0,0,Math.PI*2); ctx.fill();
+    const g = ctx.createLinearGradient(cx-u,cy-u,cx+u,cy+u);
+    g.addColorStop(0,'#ff5a5a'); g.addColorStop(.45,'#c8102e'); g.addColorStop(1,'#7d0a1c');
+    ctx.fillStyle = g; roundRect(cx-u*.72,cy-u*.7,u*1.44,u*1.5,u*.28); ctx.fill();
+    ctx.strokeStyle = '#ffd15c'; ctx.lineWidth = Math.max(1,cell*.04); ctx.stroke();
+    ctx.fillStyle = '#ffd15c'; ctx.fillRect(cx-u*.58,cy-u*.92,u*1.16,u*.2);
+    ctx.strokeStyle = '#ffe7a8'; ctx.lineWidth = Math.max(1.2,cell*.05); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(cx,cy-u*.92); ctx.quadraticCurveTo(cx+u*.45,cy-u*1.45,cx+u*.2,cy-u*1.6); ctx.stroke();
+    const sp = 1 + .3*Math.sin(t*18);
+    ctx.fillStyle = '#ffd15c'; ctx.shadowColor='#ff9f43'; ctx.shadowBlur=8;
+    ctx.beginPath(); ctx.arc(cx+u*.2,cy-u*1.6,cell*.09*sp,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function drawDragon(){
+    if (!dragon.length) return;
+    // 龙身连线，让整条龙更连贯
+    ctx.save();
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.strokeStyle = 'rgba(255,209,92,.55)';
+    ctx.lineWidth = cell*.42;
+    ctx.beginPath();
+    dragon.forEach((p,i) => {
+      const x=(p.x+.5)*cell, y=(p.y+.5)*cell;
+      i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+    });
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(217,35,46,.75)';
+    ctx.lineWidth = cell*.28; ctx.stroke();
+    ctx.restore();
+
+    // 从尾到头绘制龙节
+    for (let i = dragon.length - 1; i >= 0; i--){
+      const p = dragon[i], x = p.x*cell + cell*.1, y = p.y*cell + cell*.1, s = cell*.8;
+      const cx = x+s/2, cy = y+s/2, isHead = i === 0;
+      ctx.save();
+      if (cheat){ ctx.shadowColor='rgba(255,209,92,.7)'; ctx.shadowBlur=12; }
+      const g = ctx.createLinearGradient(x,y,x+s,y+s);
+      if (isHead){ g.addColorStop(0,'#fff0b0'); g.addColorStop(.5,'#ffd15c'); g.addColorStop(1,'#e08a2e'); }
+      else { const k = i / Math.max(1,dragon.length-1); g.addColorStop(0, k>.6?'#ff8a5b':'#ffd15c'); g.addColorStop(1, k>.6?'#c8102e':'#e08a2e'); }
+      ctx.fillStyle = g; roundRect(x,y,s,s,s*.34); ctx.fill();
+      ctx.strokeStyle = isHead ? '#fff4c4' : 'rgba(255,231,168,.65)';
+      ctx.lineWidth = Math.max(1,cell*.045); ctx.stroke();
+      if (!isHead){
+        // 龙鳞纹
+        ctx.strokeStyle = 'rgba(143,15,28,.35)'; ctx.lineWidth = Math.max(1,cell*.03);
+        ctx.beginPath(); ctx.arc(cx,cy,s*.22,0,Math.PI*2); ctx.stroke();
+      } else {
+        ctx.shadowBlur = 0;
+        // 眼睛与龙角，随朝向旋转
+        const ang = Math.atan2(dir.y, dir.x);
+        ctx.translate(cx,cy); ctx.rotate(ang);
+        ctx.fillStyle = '#8f0f1c';
+        ctx.beginPath(); ctx.arc(s*.16,-s*.18,s*.085,0,Math.PI*2); ctx.arc(s*.16,s*.18,s*.085,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#fff7e2';
+        ctx.beginPath(); ctx.arc(s*.19,-s*.20,s*.032,0,Math.PI*2); ctx.arc(s*.19,s*.16,s*.032,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#fff0b0'; ctx.lineWidth = Math.max(1.2,cell*.045); ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(-s*.08,-s*.32); ctx.lineTo(-s*.36,-s*.56);
+        ctx.moveTo(-s*.08,s*.32); ctx.lineTo(-s*.36,s*.56); ctx.stroke();
+        ctx.strokeStyle = '#ff6b7a'; ctx.lineWidth = Math.max(1,cell*.03);
+        ctx.beginPath(); ctx.moveTo(s*.36,0); ctx.lineTo(s*.55,-s*.16); ctx.moveTo(s*.36,0); ctx.lineTo(s*.55,s*.16); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  function render(ts){
+    const dt = Math.min(.05, (ts - lastTs)/1000 || .016); lastTs = ts; clock += dt;
+    ctx.clearRect(0,0,W,W);
+    if (shake > .1){ ctx.save(); ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake); shake *= .85; }
+    // 棋盘底纹
+    const bg = ctx.createRadialGradient(W*.5,W*.38,W*.1,W*.5,W*.5,W*.78);
+    bg.addColorStop(0,'rgba(92,20,32,.82)'); bg.addColorStop(1,'rgba(28,6,11,.92)');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,W);
+    ctx.strokeStyle = 'rgba(255,209,92,.07)'; ctx.lineWidth = 1;
+    for (let i = 1; i < N; i++){
+      ctx.beginPath(); ctx.moveTo(i*cell,0); ctx.lineTo(i*cell,W); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0,i*cell); ctx.lineTo(W,i*cell); ctx.stroke();
+    }
+    for (const b of bombs) drawBomb(b.x,b.y,clock);
+    if (pearl) drawPearl(pearl.x,pearl.y,clock);
+    if (ingot) drawIngot(ingot.x,ingot.y,clock);
+    drawDragon();
+
+    for (const p of particles){
+      p.x += p.vx; p.y += p.vy; p.vy += .1; p.life -= dt*1.9;
+      if (p.life > 0){ ctx.globalAlpha = Math.min(1,p.life); ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    for (const f of floats){
+      f.y += f.vy; f.life -= dt*1.1;
+      if (f.life > 0){ ctx.globalAlpha = Math.min(1,f.life*1.4); ctx.fillStyle = f.color;
+        ctx.font = '800 '+f.size+'px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textAlign='center'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=6;
+        ctx.fillText(f.txt,f.x,f.y); ctx.shadowBlur=0; }
+    }
+    ctx.globalAlpha = 1;
+    if (flash > .01){
+      ctx.fillStyle = 'rgba(255,92,108,'+(flash*.28)+')'; ctx.fillRect(0,0,W,W);
+      flash = Math.max(0, flash - dt*2.8);
+    }
+    if (shake > .1) ctx.restore();
+    particles = particles.filter(p => p.life > 0);
+    floats = floats.filter(f => f.life > 0);
+
+    if (phase === 'playing'){
+      safe = Math.max(0, safe - dt);
+      acc += dt * 1000;
+      if (ingot){
+        ingotTimer -= dt;
+        if (ingotTimer <= 0){ ingot = null; }
+      } else if (dragon.length && Math.random() < dt * .18){ spawnIngot(); }
+      while (acc >= stepMs){ acc -= stepMs; if (phase === 'playing') step(); }
+    }
+    requestAnimationFrame(render);
+  }
+  // 供自动化测试读取的只读状态接口
+  window.__dragon = {
+    get state(){ return {phase, score, best, pearls, lives, len:dragon.length, cheat, dir:{...dir}, head:dragon[0]?{...dragon[0]}:null, body:dragon.map(p=>({...p})), pearl:pearl?{...pearl}:null, ingot:ingot?{...ingot}:null, bombs:bombs.map(b=>({...b})), stepMs, won}; }
+  };
+  window.addEventListener('resize', resize);
+  resize(); resetDragon(); updateHUD();
+  showOverlay('龙','金龙戏珠','方向键 / WASD 或在棋盘上滑动操控金龙，吞红光福珠与金元宝变长加分，灵巧绕开爆竹；集齐 20 颗福珠即「金龙献瑞」！共 3 条龙息。','起舞迎春',startGame);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
