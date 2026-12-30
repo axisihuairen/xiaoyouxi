@@ -9,9 +9,11 @@
 - [光谱漩涡 · Spectrum Vortex](./spectrum-vortex.html) —— 操控彩色漩涡吸收同色光点得分，躲避异色光点
 - [霓虹跃迁 · NEON LEAP](./neon-leap.html) —— 弹跳攀爬无尽高塔，收集光球、躲避尖刺，键盘 / 鼠标 / 触屏均可玩
 - [弦星回响 · ORBITAL CHORD](./orbital-chord.html) —— 按住外扩、松开内收，让双星用光束接住音符并躲开猩红裂隙
-
 - [福运消消 · FORTUNE MATCH](./fortune-match.html) —— 新春益智三消，滑动交换福牌，四连烟花、五连聚宝盆，限时闯关
+- [金龙戏珠 · GOLDEN DRAGON](./golden-dragon.html) —— 驾驭金龙吞珠成长，灵巧绕开爆竹，集齐福珠舞出金龙献瑞
+- [福灯连缘 · LANTERN LINK](./lantern-link.html) —— 最多两次转折连线消除相同年味图标，限时闯关点灯纳福
+- [烟花贺岁 · FIREWORK FESTIVAL](./firework-festival.html) —— 拖动瞄准发射烟花，参考含风偏的预测轨迹点亮灯笼，引爆爆竹串连锁齐放，五关点满满城灯火
 
-> 🔓 所有游戏共用同一个隐藏作弊码：在游戏主页依次键入 `axisihuairen` 开启作弊模式（无敌 + 自动吸附 / 高分）
+> 🔓 所有游戏共用同一个隐藏作弊码：依次键入 `axisihuairen` 开启作弊模式；《福运消消》《金龙戏珠》《福灯连缘》《烟花贺岁》手机端长按标题 1.2 秒亦可开启 / 关闭
 
 > 🌐 在线试玩（GitHub Pages）：<https://axisihuairen.github.io/xiaoyouxi/>
