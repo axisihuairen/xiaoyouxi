@@ -13,7 +13,8 @@
 - [金龙戏珠 · GOLDEN DRAGON](./golden-dragon.html) —— 驾驭金龙吞珠成长，灵巧绕开爆竹，集齐福珠舞出金龙献瑞
 - [福灯连缘 · LANTERN LINK](./lantern-link.html) —— 最多两次转折连线消除相同年味图标，限时闯关点灯纳福
 - [烟花贺岁 · FIREWORK FESTIVAL](./firework-festival.html) —— 拖动瞄准发射烟花，参考含风偏的预测轨迹点亮灯笼，引爆爆竹串连锁齐放，五关点满满城灯火
+- [琉璃光阵 · GLASS CIRCUIT](./glass-circuit.html) —— 旋转青色琉璃镜折射金色光束，让光线穿过回廊点亮所有花灯，八关渐进式光影益智
 
-> 🔓 所有游戏共用同一个隐藏作弊码：依次键入 `axisihuairen` 开启作弊模式；《福运消消》《金龙戏珠》《福灯连缘》《烟花贺岁》手机端长按标题 1.2 秒亦可开启 / 关闭
+> 🔓 所有游戏共用同一个隐藏作弊码：依次键入 `axisihuairen` 开启作弊模式；《福运消消》《金龙戏珠》《福灯连缘》《烟花贺岁》《琉璃光阵》手机端长按标题 1.2 秒亦可开启 / 关闭
 
 > 🌐 在线试玩（GitHub Pages）：<https://axisihuairen.github.io/xiaoyouxi/>

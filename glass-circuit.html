@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#120a1f" />
+<meta name="description" content="琉璃光阵 · GLASS CIRCUIT —— 旋转琉璃镜面，让金光穿过回廊点亮全部花灯。8 关渐进式光影益智小游戏，手机与电脑即点即玩。" />
+<title>琉璃光阵 · GLASS CIRCUIT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120a1f'/%3E%3Cpath d='M10 44L54 20' stroke='%23ffd15c' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 12L50 46' stroke='%2365e8ff' stroke-width='4' stroke-linecap='round' opacity='.9'/%3E%3Ccircle cx='54' cy='20' r='5' fill='%23fff3c4'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#0d0818;
+    --ink:#f8f1ff;
+    --muted:#b6a9d2;
+    --gold:#ffd15c;
+    --cyan:#65e8ff;
+    --rose:#ff6b7a;
+    --line:rgba(255,209,92,.16);
+    --card:rgba(30,19,52,.72);
+    --font:ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);
+    background:
+      radial-gradient(85% 55% at 18% 0%, rgba(178,42,92,.28), transparent 62%),
+      radial-gradient(70% 55% at 88% 12%, rgba(38,136,178,.22), transparent 60%),
+      radial-gradient(90% 70% at 50% 100%, rgba(96,42,140,.24), transparent 65%),
+      var(--bg);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .scene .stars{
+    position:absolute;inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,240,200,.65), transparent),
+      radial-gradient(1.2px 1.2px at 78% 24%, rgba(160,235,255,.6), transparent),
+      radial-gradient(1.6px 1.6px at 42% 72%, rgba(255,209,92,.45), transparent),
+      radial-gradient(1px 1px at 88% 66%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.3px 1.3px at 26% 86%, rgba(255,180,200,.5), transparent);
+    background-size:340px 340px;
+    opacity:.8;
+  }
+  .scene .glow{
+    position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(90px);
+    opacity:.24;mix-blend-mode:screen;animation:float 20s ease-in-out infinite alternate;
+  }
+  .glow.a{left:-22vmax;top:-20vmax;background:#b81f5a}
+  .glow.b{right:-20vmax;bottom:-22vmax;background:#1d7fa8;animation-delay:-9s}
+  @keyframes float{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(3vmax,-3vmax,0) scale(1.12)}}
+
+  .app{
+    position:relative;z-index:1;
+    max-width:660px;margin:0 auto;
+    padding:calc(18px + env(safe-area-inset-top)) clamp(14px,4vw,28px) calc(30px + env(safe-area-inset-bottom));
+  }
+  .top{text-align:center;margin-bottom:14px}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;width:fit-content;margin:0 auto;
+    padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,209,92,.06);color:#e8c98f;
+    font-size:11px;letter-spacing:.18em;font-weight:600;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  h1#title{
+    display:block;width:fit-content;margin:14px auto 6px;
+    font-size:clamp(28px,6.2vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#fff4d2,#ffd15c 42%,#ff8f9c 78%,#8fe9ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+    touch-action:manipulation;cursor:pointer;position:relative;
+    padding:2px 8px;
+    transition:filter .2s ease;
+  }
+  h1#title.holding{filter:brightness(1.35) drop-shadow(0 0 18px rgba(255,209,92,.7))}
+  h1#title small{
+    display:block;margin-top:4px;font-size:11px;font-weight:600;letter-spacing:.26em;
+    color:#b9a7d8;-webkit-text-fill-color:#b9a7d8;
+  }
+  .tagline{margin:2px 0 0;color:var(--muted);font-size:clamp(12px,2.6vw,14px);line-height:1.7}
+
+  .cheatbar{
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;
+    margin:10px auto 12px;padding:9px 12px;border-radius:14px;
+    border:1px solid rgba(255,209,92,.45);
+    background:linear-gradient(90deg,rgba(255,209,92,.14),rgba(255,107,122,.12));
+    box-shadow:0 0 26px rgba(255,209,92,.14);
+    font-size:12px;font-weight:600;color:#ffe6a8;
+  }
+  .cheatbar[hidden]{display:none}
+  .cheatbar button{
+    border:0;border-radius:999px;padding:7px 14px;min-height:34px;
+    background:linear-gradient(135deg,#ffd15c,#ff9b54);color:#3a1a06;
+    font-weight:800;font-size:12px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(255,180,70,.3);
+  }
+
+  .hud{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px;
+  }
+  .stat{
+    padding:10px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.09);
+    background:var(--card);backdrop-filter:blur(10px);text-align:center;
+  }
+  .stat span{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+  .stat strong{
+    display:block;margin-top:3px;font-size:clamp(16px,4vw,20px);font-weight:800;
+    color:var(--gold);font-variant-numeric:tabular-nums;
+  }
+  .stat strong.warn{color:var(--rose)}
+
+  .stage{
+    position:relative;width:min(100%,500px);margin:0 auto;
+    border-radius:22px;padding:10px;
+    border:1px solid rgba(255,209,92,.2);
+    background:linear-gradient(160deg,rgba(38,22,64,.9),rgba(18,10,34,.94));
+    box-shadow:0 22px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  canvas#board{
+    display:block;width:100%;aspect-ratio:1/1;border-radius:15px;
+    touch-action:manipulation;cursor:pointer;
+  }
+  .win{
+    position:absolute;inset:10px;border-radius:15px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:radial-gradient(circle at 50% 45%,rgba(48,22,66,.86),rgba(12,7,24,.94));
+    backdrop-filter:blur(4px);text-align:center;padding:20px;
+    animation:fadeIn .3s ease both;
+  }
+  .win[hidden]{display:none}
+  .win .icon{font-size:clamp(34px,9vw,48px);filter:drop-shadow(0 0 18px rgba(255,209,92,.7))}
+  .win h2{margin:0;font-size:clamp(22px,5vw,28px);color:var(--gold)}
+  .win p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+  .win button{
+    margin-top:6px;border:0;border-radius:999px;padding:11px 26px;min-height:44px;
+    background:linear-gradient(135deg,#ffd15c,#ff8f6b);color:#321405;
+    font-size:14px;font-weight:800;cursor:pointer;
+    box-shadow:0 8px 24px rgba(255,160,70,.32);
+  }
+  @keyframes fadeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+
+  .dots{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0 12px}
+  .dot{
+    width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05);color:var(--muted);
+    font-size:12px;font-weight:700;cursor:pointer;
+    transition:transform .18s,border-color .18s,background .18s,color .18s;
+  }
+  .dot.active{border-color:var(--gold);background:rgba(255,209,92,.2);color:#fff2c8;transform:translateY(-2px)}
+  .dot.cleared{border-color:rgba(101,232,255,.45);color:#9ff0ff}
+
+  .controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .btn{
+    min-height:44px;padding:0 16px;border-radius:13px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);color:var(--ink);
+    font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .btn:hover{background:rgba(255,209,92,.14);border-color:rgba(255,209,92,.4)}
+  .btn:active{transform:scale(.96)}
+  .btn.primary{border-color:rgba(101,232,255,.4);background:rgba(101,232,255,.12);color:#bff6ff}
+  .help{
+    margin:16px auto 0;max-width:520px;text-align:center;
+    color:#9d90bb;font-size:12px;line-height:1.8;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    z-index:20;padding:10px 18px;border-radius:999px;
+    background:rgba(30,18,52,.94);border:1px solid rgba(255,209,92,.35);
+    color:#ffe6a8;font-size:13px;font-weight:600;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    box-shadow:0 12px 30px rgba(0,0,0,.4);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:400px){
+    .hud{gap:6px}
+    .stat{padding:8px 4px}
+    .stage{padding:7px;border-radius:18px}
+    .win{inset:7px}
+    .dot{width:31px;height:31px}
+  }
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="stars"></div><div class="glow a"></div><div class="glow b"></div></div>
+
+<main class="app">
+  <header class="top">
+    <div class="eyebrow"><span class="dot"></span>新春游乐坊 · 光影益智</div>
+    <h1 id="title" title="按住不放，或许会有惊喜">琉璃光阵<small>GLASS CIRCUIT</small></h1>
+    <p class="tagline">旋转琉璃镜面，引一束金光穿过回廊，点亮所有花灯</p>
+  </header>
+
+  <div class="cheatbar" id="cheatbar" hidden>
+    <span>作弊模式 · 无限步数 · 透视提示</span>
+    <button id="solveBtn" type="button">一键点亮</button>
+  </div>
+
+  <div class="hud">
+    <div class="stat"><span>关卡</span><strong id="hudLevel">1 / 8</strong></div>
+    <div class="stat"><span>步数</span><strong id="hudSteps">0 / 5</strong></div>
+    <div class="stat"><span>点亮花灯</span><strong id="hudLamps">0 / 2</strong></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="board" aria-label="琉璃光阵棋盘"></canvas>
+    <div class="win" id="winOverlay" hidden>
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 72" width="62" height="70" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="winLamp" cx="38%" cy="32%" r="70%">
+              <stop offset="0" stop-color="#fff6d2"/><stop offset=".55" stop-color="#ffd15c"/><stop offset="1" stop-color="#f0644a"/>
+            </radialGradient>
+          </defs>
+          <line x1="32" y1="2" x2="32" y2="10" stroke="#ffd15c" stroke-width="2.5"/>
+          <rect x="20" y="9" width="24" height="5" rx="2" fill="#ffd15c"/>
+          <ellipse cx="32" cy="34" rx="22" ry="22" fill="url(#winLamp)" stroke="#fff0c0" stroke-width="1.6"/>
+          <ellipse cx="32" cy="34" rx="11" ry="22" fill="none" stroke="#fff3d0" stroke-width="1" opacity=".7"/>
+          <text x="32" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#a63318" font-family="serif">福</text>
+          <rect x="20" y="55" width="24" height="5" rx="2" fill="#ffd15c"/>
+          <line x1="32" y1="60" x2="32" y2="69" stroke="#ffd15c" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2 id="winTitle">满城灯火！</h2>
+      <p id="winDesc">光束贯通所有花灯</p>
+      <button id="nextBtn" type="button">下一关 →</button>
+    </div>
+  </div>
+
+  <div class="dots" id="dots" aria-label="关卡选择"></div>
+
+  <div class="controls">
+    <button class="btn primary" id="hintBtn" type="button">透视提示</button>
+    <button class="btn" id="resetBtn" type="button">重来本关</button>
+    <button class="btn" id="muteBtn" type="button">音效：开</button>
+  </div>
+
+  <p class="help">点击 / 触摸青色琉璃镜翻转方向 · 方向键移动、空格翻转、R 重来<br />让金色光束经过全部花灯即可过关，镜面次数有限，慢慢思考～</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const LEVELS=[
+{N:6,limit:5,cells:[[4,0,'D'],[0,4,'#'],[1,2,'M'],[4,2,'M'],[3,1,'M'],[1,1,'T'],[2,2,'T']],init:{'1,2':0,'4,2':1,'3,1':1},sol:{'1,2':1,'3,1':1,'4,2':0}},
+{N:6,limit:6,cells:[[0,0,'R'],[1,2,'#'],[1,4,'#'],[2,4,'M'],[3,0,'M'],[3,4,'M'],[1,0,'T'],[2,5,'T']],init:{'2,4':1,'3,0':0,'3,4':1},sol:{'2,4':0,'3,0':1,'3,4':0}},
+{N:6,limit:6,cells:[[5,0,'L'],[4,5,'#'],[3,3,'#'],[4,4,'M'],[0,4,'M'],[1,0,'M'],[1,4,'M'],[4,0,'T'],[0,0,'T']],init:{'4,4':1,'0,4':0,'1,0':1,'1,4':1},sol:{'0,4':1,'1,0':0,'1,4':0,'4,4':1}},
+{N:7,limit:7,cells:[[6,6,'L'],[4,2,'#'],[1,5,'#'],[0,1,'F'],[4,6,'M'],[2,5,'M'],[4,5,'M'],[2,1,'M'],[3,1,'T'],[4,1,'T']],init:{'4,6':0,'2,5':0,'4,5':0,'2,1':1},sol:{'2,1':0,'2,5':1,'4,5':1,'4,6':1}},
+{N:7,limit:7,cells:[[0,2,'R'],[0,3,'#'],[6,6,'#'],[1,5,'M'],[2,2,'M'],[1,1,'M'],[2,5,'M'],[1,2,'T'],[1,4,'T'],[0,1,'T']],init:{'1,5':0,'2,2':0,'1,1':0,'2,5':1},sol:{'1,1':1,'1,5':1,'2,2':1,'2,5':0}},
+{N:7,limit:8,cells:[[2,0,'D'],[1,2,'#'],[0,2,'#'],[0,1,'#'],[6,3,'F'],[5,5,'M'],[3,4,'M'],[2,5,'M'],[3,1,'M'],[5,1,'M'],[6,4,'T'],[4,5,'T']],init:{'5,5':1,'3,4':0,'2,5':0,'3,1':1,'5,1':0},sol:{'2,5':1,'3,1':0,'3,4':1,'5,1':1,'5,5':0}},
+{N:7,limit:8,cells:[[6,5,'L'],[2,5,'#'],[1,2,'#'],[3,6,'#'],[5,2,'F'],[3,5,'M'],[3,1,'M'],[5,0,'M'],[5,1,'M'],[3,0,'M'],[4,5,'T'],[0,1,'T'],[4,0,'T']],init:{'3,5':0,'3,1':1,'5,0':0,'5,1':1,'3,0':1},sol:{'3,0':0,'3,1':0,'3,5':1,'5,0':1,'5,1':0}},
+{N:7,limit:9,cells:[[0,4,'R'],[6,6,'#'],[0,5,'#'],[0,3,'#'],[5,5,'F'],[3,0,'M'],[3,4,'M'],[3,1,'M'],[1,0,'M'],[3,5,'M'],[5,1,'M'],[1,2,'T'],[1,1,'T'],[5,4,'T']],init:{'3,0':0,'3,4':0,'3,1':0,'1,0':1,'3,5':0,'5,1':0},sol:{'1,0':0,'3,0':1,'3,1':1,'3,4':1,'3,5':1,'5,1':1}}
+];
+
+  const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+  const REFLECT = { '/': [1, 0, 3, 2], '\\': [3, 2, 1, 0] };
+  const CODE = 'axisihuairen';
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('board'), ctx = canvas.getContext('2d');
+  const titleEl = $('title'), cheatbar = $('cheatbar'), winOverlay = $('winOverlay');
+  const toastEl = $('toast');
+
+  let levelIdx = 0, N = 6, grid = {}, mirrorState = {}, targetKeys = [];
+  let used = 0, cheat = false, hintUsed = false, hintCell = null, won = false;
+  let cursor = { x: 0, y: 0 }, size = 400, dpr = 1;
+  let particles = [], sparks = [], rotFX = {}, muted = false, audio = null;
+  let cleared = new Set(), lastLit = new Set(), toastTimer = null;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('glassCircuitCleared') || '[]');
+    if (Array.isArray(saved)) cleared = new Set(saved);
+  } catch (_) {}
+  function saveCleared() {
+    try { localStorage.setItem('glassCircuitCleared', JSON.stringify([...cleared])); } catch (_) {}
+  }
+
+  function key(x, y) { return x + ',' + y; }
+  function lv() { return LEVELS[levelIdx]; }
+  function limit() { return cheat ? Infinity : lv().limit; }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function tone(freq, dur = 0.08, type = 'sine', vol = 0.06, delay = 0) {
+    if (muted) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, audio.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(vol, audio.currentTime + delay + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + delay + dur);
+      o.connect(g); g.connect(audio.destination);
+      o.start(audio.currentTime + delay); o.stop(audio.currentTime + delay + dur + 0.02);
+    } catch (_) {}
+  }
+
+  function loadLevel(i) {
+    levelIdx = Math.max(0, Math.min(LEVELS.length - 1, i));
+    const L = lv();
+    N = L.N;
+    grid = {};
+    mirrorState = {};
+    targetKeys = [];
+    for (const [x, y, c] of L.cells) {
+      const k = key(x, y);
+      grid[k] = c;
+      if (c === 'T') targetKeys.push(k);
+    }
+    for (const k in L.init) mirrorState[k] = L.init[k];
+    used = 0; won = false; hintUsed = false; hintCell = null;
+    particles = []; sparks = []; rotFX = {};
+    lastLit = new Set(traceLight().lit);
+    const firstMirror = Object.keys(mirrorState)[0] || '0,0';
+    cursor = { x: +firstMirror.split(',')[0], y: +firstMirror.split(',')[1] };
+    winOverlay.hidden = true;
+    buildDots();
+    updateHUD();
+  }
+
+  function traceLight() {
+    let src = null;
+    for (const k in grid) if ('URDL'.includes(grid[k])) { src = k; break; }
+    if (!src) return { points: [], lit: new Set() };
+    let [x, y] = src.split(',').map(Number);
+    let d = 'URDL'.indexOf(grid[src]);
+    const points = [{ x, y, dir: d }];
+    const seen = new Set(), lit = new Set();
+    for (let step = 0; step < 180; step++) {
+      const stateKey = x + ',' + y + ',' + d;
+      if (seen.has(stateKey)) break;
+      seen.add(stateKey);
+      const nx = x + DX[d], ny = y + DY[d];
+      if (nx < 0 || ny < 0 || nx >= N || ny >= N) break;
+      x = nx; y = ny;
+      const k = key(x, y), c = grid[k] || '.';
+      if (c === '#') { points.push({ x, y, dir: d, wall: true }); break; }
+      if (c === 'T') lit.add(k);
+      if (c === 'M' || c === 'F') {
+        const mirror = c === 'F' ? '/' : (mirrorState[k] === 0 ? '/' : '\\');
+        d = REFLECT[mirror][d];
+        points.push({ x, y, dir: d, mirror: true, k });
+        continue;
+      }
+      points.push({ x, y, dir: d });
+    }
+    return { points, lit };
+  }
+
+  function nextHint() {
+    const L = lv();
+    for (const k in L.sol) {
+      if (mirrorState[k] !== L.sol[k]) return k;
+    }
+    return null;
+  }
+
+  function burst(cx, cy, count, colors) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 0.6 + Math.random() * 2.6;
+      particles.push({
+        x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: 0.014 + Math.random() * 0.018,
+        r: 1.4 + Math.random() * 2.4,
+        color: colors[i % colors.length]
+      });
+    }
+  }
+
+  function updateHUD() {
+    const L = lv();
+    const { lit } = traceLight();
+    $('hudLevel').textContent = (levelIdx + 1) + ' / ' + LEVELS.length;
+    const stepEl = $('hudSteps');
+    stepEl.textContent = cheat ? (used + ' / ∞') : (used + ' / ' + L.limit);
+    stepEl.classList.toggle('warn', !cheat && L.limit - used <= 1 && !won);
+    $('hudLamps').textContent = lit.size + ' / ' + targetKeys.length;
+    $('cheatbar').hidden = !cheat;
+    $('hintBtn').textContent = cheat ? '透视提示 · 常亮' : (hintUsed ? '提示已用' : '透视提示');
+  }
+
+  function buildDots() {
+    const box = $('dots');
+    box.innerHTML = '';
+    LEVELS.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot' + (i === levelIdx ? ' active' : '') + (cleared.has(i) ? ' cleared' : '');
+      b.textContent = i + 1;
+      b.title = '第 ' + (i + 1) + ' 关';
+      b.addEventListener('click', () => { tone(460, 0.06); loadLevel(i); });
+      box.appendChild(b);
+    });
+  }
+
+  function checkResult() {
+    if (won) return;
+    const { lit } = traceLight();
+    for (const k of lit) {
+      if (!lastLit.has(k)) {
+        const [x, y] = k.split(',').map(Number);
+        burst((x + .5) * size / N, (y + .5) * size / N, 14, ['#ffd15c', '#fff3c4', '#ff8f6b']);
+        tone(880, 0.12, 'triangle', 0.05);
+      }
+    }
+    lastLit = lit;
+    if (lit.size === targetKeys.length) {
+      won = true;
+      cleared.add(levelIdx); saveCleared();
+      for (const k of targetKeys) {
+        const [x, y] = k.split(',').map(Number);
+        burst((x + .5) * size / N, (y + .5) * size / N, 26, ['#ffd15c', '#65e8ff', '#ff6b7a', '#fff3c4']);
+      }
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.06, i * 0.09));
+      const last = levelIdx === LEVELS.length - 1;
+      $('winTitle').textContent = last ? '八阵全明 · 灯火圆满！' : '满城灯火！';
+      $('winDesc').textContent = '用了 ' + used + ' 步点亮全部花灯' + (cheat ? '（作弊模式）' : '');
+      $('nextBtn').textContent = last ? '从第一关再玩 ↻' : '下一关 →';
+      winOverlay.hidden = false;
+      buildDots();
+    } else if (!cheat && used >= lv().limit) {
+      toast('步数用完啦，点「重来本关」再试一次～');
+      tone(220, 0.22, 'sawtooth', 0.04);
+    }
+    updateHUD();
+  }
+
+  function rotateMirror(x, y) {
+    if (won) return;
+    const k = key(x, y);
+    if (grid[k] !== 'M') return;
+    if (!cheat && used >= lv().limit) { toast('步数已用完，请重来本关'); return; }
+    mirrorState[k] ^= 1;
+    rotFX[k] = performance.now();
+    used++;
+    cursor = { x, y };
+    tone(mirrorState[k] ? 620 : 520, 0.07, 'triangle', 0.055);
+    checkResult();
+  }
+
+  function useHint() {
+    if (won) return;
+    if (!cheat && hintUsed) { toast('本关的免费提示已用完'); return; }
+    const k = nextHint();
+    if (!k) { toast('当前镜面已经正确，再点一下花灯试试'); return; }
+    hintCell = k;
+    if (!cheat) hintUsed = true;
+    const [x, y] = k.split(',').map(Number);
+    burst((x + .5) * size / N, (y + .5) * size / N, 10, ['#65e8ff', '#fff3c4']);
+    toast('高亮的琉璃镜需要翻转一次');
+    tone(740, 0.1, 'sine', 0.05);
+    updateHUD();
+  }
+
+  function toggleCheat() {
+    cheat = !cheat;
+    if (cheat) {
+      hintCell = nextHint();
+      toast('作弊模式已开启：无限步数 + 一键点亮');
+      tone(660, 0.1, 'sine', 0.06); tone(990, 0.14, 'sine', 0.06, 0.09);
+    } else {
+      hintCell = hintUsed ? hintCell : null;
+      toast('作弊模式已关闭');
+      tone(420, 0.1, 'sine', 0.05);
+    }
+    updateHUD();
+  }
+
+  // 电脑端：依次键入 axisihuairen
+  let buf = '';
+  window.addEventListener('keydown', e => {
+    if (e.key && e.key.length === 1) {
+      buf = (buf + e.key.toLowerCase()).slice(-CODE.length);
+      if (buf === CODE) { buf = ''; toggleCheat(); return; }
+      // 正在输入作弊码前缀时，不触发 r/h/方向键等游戏快捷键
+      if (CODE.startsWith(buf)) return;
+    }
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'arrowup' || k === 'w') { cursor.y = (cursor.y + N - 1) % N; e.preventDefault(); }
+    else if (k === 'arrowdown' || k === 's') { cursor.y = (cursor.y + 1) % N; e.preventDefault(); }
+    else if (k === 'arrowleft' || k === 'a') { cursor.x = (cursor.x + N - 1) % N; e.preventDefault(); }
+    else if (k === 'arrowright' || k === 'd') { cursor.x = (cursor.x + 1) % N; e.preventDefault(); }
+    else if (k === ' ' || k === 'enter') { e.preventDefault(); rotateMirror(cursor.x, cursor.y); }
+    else if (k === 'r') { loadLevel(levelIdx); toast('本关已重置'); }
+    else if (k === 'h') { useHint(); }
+    else if (k === 'n' && won) { $('nextBtn').click(); }
+  });
+
+  // 手机端：长按标题 1.2 秒开启 / 关闭作弊模式
+  let holdTimer = null, holdOrigin = null;
+  function cancelHold() {
+    clearTimeout(holdTimer); holdTimer = null; holdOrigin = null;
+    titleEl.classList.remove('holding');
+  }
+  titleEl.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    cancelHold();
+    holdOrigin = { x: e.clientX, y: e.clientY };
+    titleEl.classList.add('holding');
+    holdTimer = setTimeout(() => { cancelHold(); toggleCheat(); }, 1200);
+  });
+  titleEl.addEventListener('pointermove', e => {
+    if (holdOrigin && Math.hypot(e.clientX - holdOrigin.x, e.clientY - holdOrigin.y) > 14) cancelHold();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => titleEl.addEventListener(ev, cancelHold));
+  titleEl.addEventListener('contextmenu', e => e.preventDefault());
+
+  // 棋盘点击 / 触摸
+  function cellFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.floor((e.clientX - rect.left) / rect.width * N);
+    const y = Math.floor((e.clientY - rect.top) / rect.height * N);
+    if (x < 0 || y < 0 || x >= N || y >= N) return null;
+    return { x, y };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    const cell = cellFromEvent(e);
+    if (cell) rotateMirror(cell.x, cell.y);
+  });
+
+  $('resetBtn').addEventListener('click', () => { loadLevel(levelIdx); toast('本关已重置'); tone(440, 0.07); });
+  $('hintBtn').addEventListener('click', useHint);
+  $('muteBtn').addEventListener('click', () => {
+    muted = !muted;
+    $('muteBtn').textContent = muted ? '音效：关' : '音效：开';
+    if (!muted) tone(660, 0.08);
+  });
+  $('solveBtn').addEventListener('click', () => {
+    if (!cheat) return;
+    // 一键把镜面设为正解并点亮全部花灯
+    for (const k in lv().sol) mirrorState[k] = lv().sol[k];
+    hintCell = null;
+    burst(size / 2, size / 2, 30, ['#ffd15c', '#65e8ff', '#ff6b7a']);
+    checkResult();
+  });
+  $('nextBtn').addEventListener('click', () => {
+    loadLevel(levelIdx === LEVELS.length - 1 ? 0 : levelIdx + 1);
+  });
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    size = Math.max(200, rect.width);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawLantern(cx, cy, r, lit, t) {
+    const pulse = lit ? 1 + Math.sin(t * 0.005 + cx) * 0.06 : 1;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(pulse, pulse);
+    if (lit) {
+      const g = ctx.createRadialGradient(0, 0, r * .2, 0, 0, r * 2.2);
+      g.addColorStop(0, 'rgba(255,209,92,.55)');
+      g.addColorStop(1, 'rgba(255,209,92,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, r * 2.2, 0, 7); ctx.fill();
+    }
+    // 灯笼提手
+    ctx.strokeStyle = lit ? '#ffd15c' : 'rgba(255,209,92,.35)';
+    ctx.lineWidth = Math.max(1.4, r * .12);
+    ctx.beginPath(); ctx.moveTo(0, -r * 1.25); ctx.lineTo(0, -r * .85); ctx.stroke();
+    // 灯身
+    const bg = ctx.createRadialGradient(-r * .25, -r * .25, r * .1, 0, 0, r * 1.1);
+    if (lit) { bg.addColorStop(0, '#fff8d8'); bg.addColorStop(.55, '#ffd15c'); bg.addColorStop(1, '#ff7b54'); }
+    else { bg.addColorStop(0, '#7c3142'); bg.addColorStop(1, '#3d1b2e'); }
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * .82, r * .95, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = lit ? '#fff2c4' : 'rgba(255,209,92,.4)';
+    ctx.lineWidth = Math.max(1, r * .09); ctx.stroke();
+    // 灯盖与流苏
+    ctx.fillStyle = lit ? '#ffd15c' : 'rgba(255,209,92,.45)';
+    ctx.fillRect(-r * .42, -r * 1.05, r * .84, r * .18);
+    ctx.fillRect(-r * .34, r * .9, r * .68, r * .16);
+    ctx.strokeStyle = lit ? '#ffd15c' : 'rgba(255,209,92,.35)';
+    ctx.beginPath(); ctx.moveTo(0, r * 1.06); ctx.lineTo(0, r * 1.38); ctx.stroke();
+    // 灯芯字
+    ctx.fillStyle = lit ? '#a63318' : 'rgba(255,220,160,.25)';
+    ctx.font = '700 ' + Math.round(r * .82) + 'px serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('福', 0, r * .04);
+    ctx.restore();
+  }
+
+  function drawMirror(cx, cy, cell, state, t, now) {
+    const sl = size / N, r = sl * .33;
+    const isFixed = cell === 'F';
+    // 镜面翻转平滑动画（90° 缓动）
+    let angle = isFixed ? 0 : (state === 0 ? 0 : Math.PI / 2);
+    if (!isFixed && rotFX[cell._k]) {
+      const p = Math.min(1, (now - rotFX[cell._k]) / 180);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const from = (state ^ 1) === 0 ? 0 : Math.PI / 2;
+      angle = from + (angle - from) * ease;
+    }
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    // 镜面底座
+    ctx.fillStyle = isFixed ? 'rgba(255,209,92,.16)' : 'rgba(101,232,255,.15)';
+    roundRect(-r * 1.08, -r * 1.08, r * 2.16, r * 2.16, r * .38);
+    ctx.fill();
+    ctx.strokeStyle = isFixed ? 'rgba(255,209,92,.5)' : 'rgba(101,232,255,.48)';
+    ctx.lineWidth = 1.2; ctx.stroke();
+    // 琉璃镜片（沿 / 方向，即从右下到左上）
+    ctx.shadowColor = isFixed ? '#ffd15c' : '#65e8ff';
+    ctx.shadowBlur = isFixed ? 8 : 14;
+    const grad = ctx.createLinearGradient(-r, r, r, -r);
+    if (isFixed) { grad.addColorStop(0, '#c98a2c'); grad.addColorStop(.5, '#fff2c4'); grad.addColorStop(1, '#d99a34'); }
+    else { grad.addColorStop(0, '#2aa8c8'); grad.addColorStop(.5, '#e2fcff'); grad.addColorStop(1, '#3bd3f0'); }
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = Math.max(4, sl * .095);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-r * .78, r * .78); ctx.lineTo(r * .78, -r * .78); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // 高光小点
+    ctx.fillStyle = '#ffffff';
+    ctx.globalAlpha = .55 + Math.sin(t * 0.004) * .2;
+    ctx.beginPath(); ctx.arc(-r * .35, r * .35, Math.max(1.3, sl * .022), 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  function render(now) {
+    const t = now, sl = size / N, pad = Math.max(2, sl * .06);
+    // 背景
+    const bg = ctx.createLinearGradient(0, 0, size, size);
+    bg.addColorStop(0, '#19102d'); bg.addColorStop(.55, '#120b22'); bg.addColorStop(1, '#1a1029');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+    // 网格线
+    ctx.strokeStyle = 'rgba(255,209,92,.075)'; ctx.lineWidth = 1;
+    for (let i = 1; i < N; i++) {
+      ctx.beginPath(); ctx.moveTo(i * sl, 0); ctx.lineTo(i * sl, size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * sl); ctx.lineTo(size, i * sl); ctx.stroke();
+    }
+    // 光标与提示格
+    if (!won) {
+      const hx = cursor.x, hy = cursor.y;
+      ctx.strokeStyle = 'rgba(101,232,255,.45)'; ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 5]);
+      roundRect(hx * sl + pad, hy * sl + pad, sl - 2 * pad, sl - 2 * pad, sl * .14);
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    const { points, lit } = traceLight();
+    const hintKey = (cheat || hintUsed) ? (hintCell || (cheat ? nextHint() : null)) : null;
+    if (hintKey && !won) {
+      const [hx, hy] = hintKey.split(',').map(Number);
+      const alpha = .35 + Math.sin(t * 0.007) * .2;
+      ctx.fillStyle = 'rgba(101,232,255,' + (alpha * .35) + ')';
+      ctx.strokeStyle = 'rgba(101,232,255,' + alpha + ')';
+      ctx.lineWidth = 2.4;
+      roundRect(hx * sl + pad, hy * sl + pad, sl - 2 * pad, sl - 2 * pad, sl * .16);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // 目标花灯（先画底，光束穿过）
+    for (const k of targetKeys) {
+      const [x, y] = k.split(',').map(Number);
+      drawLantern((x + .5) * sl, (y + .5) * sl, sl * .3, lit.has(k), t);
+    }
+
+    // 光束
+    if (points.length > 1) {
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const path = () => {
+        ctx.beginPath();
+        ctx.moveTo((points[0].x + .5) * sl, (points[0].y + .5) * sl);
+        for (let i = 1; i < points.length; i++) {
+          ctx.lineTo((points[i].x + .5) * sl, (points[i].y + .5) * sl);
+        }
+      };
+      ctx.shadowColor = '#ffd15c'; ctx.shadowBlur = 24;
+      ctx.strokeStyle = 'rgba(255,170,60,.24)'; ctx.lineWidth = sl * .17; path(); ctx.stroke();
+      ctx.shadowBlur = 12;
+      ctx.strokeStyle = 'rgba(255,209,92,.62)'; ctx.lineWidth = sl * .075; path(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#fff8dc'; ctx.lineWidth = Math.max(1.6, sl * .028); path(); ctx.stroke();
+      // 流动光点
+      const segs = [];
+      let total = 0;
+      for (let i = 1; i < points.length; i++) {
+        const ax = (points[i - 1].x + .5) * sl, ay = (points[i - 1].y + .5) * sl;
+        const bx = (points[i].x + .5) * sl, by = (points[i].y + .5) * sl;
+        const len = Math.hypot(bx - ax, by - ay);
+        segs.push({ ax, ay, bx, by, len, start: total });
+        total += len;
+      }
+      if (total > 1) {
+        for (let j = 0; j < 4; j++) {
+          const dist = ((t * 0.14 + j * total / 4) % total);
+          const s = segs.find(g => dist <= g.start + g.len) || segs[segs.length - 1];
+          const p = Math.max(0, Math.min(1, (dist - s.start) / (s.len || 1)));
+          ctx.fillStyle = '#fffdf0';
+          ctx.shadowColor = '#ffd15c'; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(s.ax + (s.bx - s.ax) * p, s.ay + (s.by - s.ay) * p, Math.max(2, sl * .036), 0, 7); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 墙、镜面、光源
+    for (const k in grid) {
+      const [x, y] = k.split(',').map(Number), c = grid[k];
+      const cx = (x + .5) * sl, cy = (y + .5) * sl;
+      if (c === '#') {
+        ctx.fillStyle = '#3a2545';
+        roundRect(x * sl + pad, y * sl + pad, sl - 2 * pad, sl - 2 * pad, sl * .16); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,107,122,.32)'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.08)';
+        ctx.beginPath(); ctx.moveTo(x * sl + pad * 2, cy); ctx.lineTo((x + 1) * sl - pad * 2, cy); ctx.stroke();
+      } else if (c === 'M' || c === 'F') {
+        drawMirror(cx, cy, Object.assign({}, c, { _k: k }), mirrorState[k] || 0, t, now);
+      } else if ('URDL'.includes(c)) {
+        const d = 'URDL'.indexOf(c);
+        const g = ctx.createRadialGradient(cx, cy, sl * .05, cx, cy, sl * .55);
+        g.addColorStop(0, 'rgba(255,209,92,.6)'); g.addColorStop(1, 'rgba(255,209,92,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sl * .55, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffe9a8'; ctx.strokeStyle = '#fff9e4'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cx, cy, sl * .2, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#ffd15c'; ctx.lineWidth = Math.max(2, sl * .045); ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx + DX[d] * sl * .2, cy + DY[d] * sl * .2);
+        ctx.lineTo(cx + DX[d] * sl * .4, cy + DY[d] * sl * .4);
+        ctx.stroke();
+      }
+    }
+
+    // 粒子
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += .025; p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(render);
+  }
+
+  resize();
+  loadLevel(0);
+  requestAnimationFrame(render);
+
+  // 供自动化验收读取的只读状态接口（不影响游玩）
+  window.__glass = {
+    state: () => ({ level: levelIdx, used, limit: limit(), cheat, won, lit: traceLight().lit.size, targets: targetKeys.length, hint: nextHint() }),
+    levels: () => LEVELS.map(l => ({ N: l.N, limit: l.limit, minSteps: Object.keys(l.sol).filter(k => l.init[k] !== l.sol[k]).length }))
+  };
+})();
+</script>
+</body>
+</html>
